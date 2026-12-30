@@ -20,12 +20,12 @@
 
 <br />
 
-<table>
-  <tr>
-    <td><img src="docs/preview-dark.png" alt="โหมดมืด" /></td>
-    <td><img src="docs/preview-light.png" alt="โหมดสว่าง ภาษาไทย" /></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/preview-dark.png" alt="โหมดมืด (ภาษาอังกฤษ)" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/preview-light.png" alt="โหมดสว่าง (ภาษาไทย)" width="100%" />
+</p>
 
 ## วิธีใช้ 3 คลิกจบ
 

@@ -20,12 +20,12 @@
 
 <br />
 
-<table>
-  <tr>
-    <td><img src="docs/preview-dark.png" alt="Dark Mode" /></td>
-    <td><img src="docs/preview-light.png" alt="Light Mode (Thai)" /></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/preview-dark.png" alt="Dark Mode (English)" width="100%" />
+</p>
+<p align="center">
+  <img src="docs/preview-light.png" alt="Light Mode (Thai)" width="100%" />
+</p>
 
 ## 3 Steps & Done
 
