@@ -8,7 +8,7 @@
 
 # Fitgirl Grabber
 
-**Fast, beginner-friendly Windows downloader for FitGirl links with a built-in high-speed engine, MDM, and IDM support.**
+**Simple, fast Windows downloader for FitGirl links. Works right out of the box with a built-in high-speed downloader, plus optional MDM and IDM support.**
 
 <br />
 
@@ -22,15 +22,15 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/rocket5555/fitgirl-grabber/release.yml?branch=main&style=flat-square)](https://github.com/rocket5555/fitgirl-grabber/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-<sub>Direct 1-click download · No installer · No VS Code or compiling needed · Works right out of the box</sub>
+<sub>1-click download · No installation · No coding tools needed · Double-click and use</sub>
 
 </div>
 
 > [!IMPORTANT]
-> **New to GitHub? Read this first (takes 10 seconds):**
-> - Click the big purple **Download Fitgirl Grabber (.exe)** button above to download the ready-to-run program directly (or pick it from the [**Releases**](https://github.com/rocket5555/fitgirl-grabber/releases/latest) page on the right).
-> - **Do NOT click the green `<> Code` → `Download ZIP` button** (that only downloads raw source code for programmers, not the runnable app!).
-> - You do **not** need VS Code, Rust, Python, IDM, or anything else. Just double-click the `.exe` and use it.
+> **New to GitHub? Read this first (10 seconds):**
+> - Click the big purple **Download Fitgirl Grabber (.exe)** button above to download the ready-to-run app right away (or grab it from [**Releases**](https://github.com/rocket5555/fitgirl-grabber/releases/latest) on the right).
+> - **Do NOT click the green `<> Code` → `Download ZIP` button** (that only downloads raw code for programmers, not the runnable app).
+> - You do **not** need VS Code, coding tools, IDM, or any setup. Just double-click the `.exe` and use it.
 
 ---
 
@@ -52,38 +52,38 @@
 ## Quick Start (3 Easy Steps)
 
 ### 1. Download the app
-Click [**Download Fitgirl Grabber (.exe)**](https://github.com/rocket5555/fitgirl-grabber/releases/latest/download/Fitgirl.Grabber.exe). Your browser will immediately download **`Fitgirl.Grabber.exe`** (`~6 MB`).
+Click [**Download Fitgirl Grabber (.exe)**](https://github.com/rocket5555/fitgirl-grabber/releases/latest/download/Fitgirl.Grabber.exe). Your browser will immediately download `Fitgirl.Grabber.exe` (~6 MB).
 
 ### 2. Double-click to open
-Put `Fitgirl.Grabber.exe` anywhere you like (Desktop, Downloads, etc.) and double-click it. No installation required.
+Move `Fitgirl.Grabber.exe` anywhere you like (Desktop, Downloads, etc.) and double-click it. No installation required.
 
 > [!NOTE]
 > **If Windows shows a blue "Windows protected your PC" popup:**
-> Because this is a free open-source app without a paid developer certificate, Windows shows this warning on new indie programs.
+> This is normal for free indie apps that don't pay for a Microsoft publisher certificate.
 > 1. Click **More info**
 > 2. Click **Run anyway**
 >
-> Every release `.exe` is compiled directly from this public source code on GitHub's own servers ([view build logs](https://github.com/rocket5555/fitgirl-grabber/actions)) and comes with a matching `SHA256SUMS.txt` checksum.
+> Every release is automatically built by GitHub straight from the public code here so anyone can verify it is safe ([view build history](https://github.com/rocket5555/fitgirl-grabber/actions)).
 
 ### 3. Paste a link and download
-1. Right-click **`Filehoster: FuckingFast`** on the game page and choose **Copy link** *(or just copy the full FitGirl game page URL; the app finds the links automatically)*.
+1. Right-click **Filehoster: FuckingFast** on the FitGirl page and choose **Copy link** *(or just copy the full FitGirl game page URL; the app finds the links automatically)*.
 2. Click **Paste** inside Fitgirl Grabber (or press `Ctrl+V`).
-3. Pick any **Language Packs** or **Optional Files** you want (optional bonus files are skipped by default to save space).
-4. Choose your download engine:
-   - **Built-in** *(Recommended: works immediately with no extra software, pause & resume anytime)*
+3. Pick any **Language Packs** or **Optional Files** you want (optional bonus files are unchecked by default to save space).
+4. Choose how you want to download:
+   - **Built-in** *(Recommended: works immediately with no extra apps, pause & resume anytime)*
    - **MDM** *(Mister Download Manager)*
    - **IDM** *(Internet Download Manager)*
 5. Click **Download** and you're done!
 
 ---
 
-## Why Use Fitgirl Grabber?
+## What It Does
 
-- **Zero Setup:** Single `~6 MB` standalone Windows app. No Python, no Node.js, no browser extensions, no random Chrome popups.
-- **Fast Built-in Engine:** Multi-connection downloading with dynamic work-stealing, direct disk writes (no 99% rebuild stall), persistent Pause & Resume, auto-refresh for expired links, and smart parallel scheduling (`Auto` or `1–5` files at once).
-- **MDM & IDM Integration:** Auto-detects Mister Download Manager and Internet Download Manager, queues files silently with `1–5` parallel downloads, and tracks total completion percentage.
-- **Total Size & Low-Space Reminder:** Shows the total download size as you toggle files and gently warns you (with a 1-click **Change Folder** button) if your drive does not have enough free space.
-- **Bilingual & Polished UI:** Smooth Liquid Glass design in **Dark** and **Light** modes, instant **English / Thai (`ภาษาไทย`)** switch, Mouse **M4 / M5** Back/Forward navigation, and clean scaling from `900p` to `8K`.
+- **Ready in Seconds:** Just one tiny ~6 MB file. No installer, no browser extensions, and no random Chrome popups.
+- **Fast Built-in Downloader:** Downloads at full speed right out of the box, finishes cleanly with no 99% freeze, lets you pause & resume anytime, refreshes expired links automatically, and downloads 1 to 5 files at once (or picks the best speed automatically).
+- **Works with MDM & IDM Too:** Finds Mister Download Manager and IDM on your PC automatically, queues all files silently with 1 to 5 files at once, and tracks overall progress.
+- **Total Size & Low-Space Warning:** Shows the total download size as you check/uncheck files and gently warns you (with a 1-click **Change Folder** button) if your drive doesn't have enough space.
+- **Clean, Comfortable Interface:** Dark & Light themes, instant English / Thai (`ภาษาไทย`) switch, mouse Back/Forward buttons supported, and looks sharp on any monitor.
 
 ---
 
@@ -92,25 +92,25 @@ Put `Fitgirl.Grabber.exe` anywhere you like (Desktop, Downloads, etc.) and doubl
 <details>
 <summary><strong>Do I need IDM or MDM installed to use this?</strong></summary>
 
-No! The **Built-in** engine is selected by default and downloads at full speed without installing any other software. If you already use **Mister Download Manager (MDM)** or **IDM**, you can switch to them with one click.
+No! The **Built-in** downloader is selected by default and runs at full speed with no extra software needed. If you already use **Mister Download Manager (MDM)** or **IDM**, you can switch to them with one click.
 </details>
 
 <details>
 <summary><strong>The app says a website check is needed. Is that normal?</strong></summary>
 
-Yes. Occasionally the file host asks for a quick browser verification check. Fitgirl Grabber will ask your permission first, open a clean built-in verification window once, and continue downloading automatically after you pass the check.
+Yes. Sometimes the file host asks for a quick browser check to confirm you're human. Fitgirl Grabber asks you first, opens a small verification window once, and continues downloading automatically as soon as you pass it.
 </details>
 
 <details>
 <summary><strong>Where are my downloaded files saved?</strong></summary>
 
-By default they go into your `Downloads\Fitgirl Downloads\<Game Name>` folder. You can change the folder anytime by clicking the folder pill in the app, and click **Folder** to open it immediately.
+By default they go into `Downloads\Fitgirl Downloads\<Game Name>`. You can change the save folder anytime by clicking the folder button in the app, and click **Folder** to open it right away.
 </details>
 
 <details>
 <summary><strong>Nothing happens when I double-click on an older Windows 10 PC</strong></summary>
 
-Windows 11 and updated Windows 10 already include Microsoft Edge WebView2. On very old or stripped-down Windows 10 installs, install the official free [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) (Evergreen Bootstrapper) once and reopen Fitgirl Grabber.
+Windows 11 and up-to-date Windows 10 PCs already have everything needed. On very old or stripped-down Windows 10 installs, install Microsoft's free [Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) once, then open Fitgirl Grabber again.
 </details>
 
 ---
