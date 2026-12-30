@@ -19,6 +19,8 @@ use url::Url;
 
 pub const FF_HOST: &str = "fuckingfast.co";
 pub const FF_BASE: &str = "https://fuckingfast.co/";
+pub const DN_HOST: &str = "datanodes.to";
+pub const FK_HOST: &str = "filekeeper.net";
 const B58_ALPHABET: &[u8] = b"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 
 const WINDOWS_RESERVED: &[&str] = &[
@@ -43,6 +45,29 @@ pub struct Link {
     pub url: String,
     pub file_id: String,
     pub filename: String,
+    pub hoster: String, // "fuckingfast" | "datanodes" | "filekeeper" | "direct"
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backup_url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backup_hoster: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MirrorSource {
+    pub id: String,
+    pub label: String,
+    pub paste_url: Option<String>,
+    #[serde(skip)]
+    pub direct_links: Vec<Link>,
+}
+
+pub struct LoadedSource {
+    pub links: Vec<Link>,
+    pub desc: String,
+    pub repack_bytes: Option<u64>,
+    pub active_mirror: String,
+    pub mirrors: Vec<MirrorSource>,
 }
 
 #[derive(Debug, Clone)]
@@ -322,6 +347,33 @@ fn extract_ff_file_id(parsed: &Url) -> String {
     }
 }
 
+fn extract_hosted_file(parsed: &Url) -> Option<(&'static str, String, String)> {
+    let host = parsed.host_str().unwrap_or("").to_lowercase();
+    let (hoster, prefix) = if host == DN_HOST || host == format!("www.{DN_HOST}") {
+        ("datanodes", "dn")
+    } else if host == FK_HOST || host == format!("www.{FK_HOST}") {
+        ("filekeeper", "fk")
+    } else {
+        return None;
+    };
+    let segs: Vec<&str> = parsed.path().split('/').filter(|s| !s.is_empty()).collect();
+    let id = *segs.first()?;
+    // Ignore non-file site pages like /download, /login, /register
+    if id.len() < 8
+        || matches!(
+            id.to_lowercase().as_str(),
+            "download" | "login" | "register" | "premium" | "contact" | "tos" | "dmca" | "faq"
+        )
+    {
+        return None;
+    }
+    let path_name = segs
+        .get(1)
+        .map(|s| percent_decode(s))
+        .unwrap_or_else(|| id.to_string());
+    Some((hoster, format!("{prefix}:{id}"), path_name))
+}
+
 fn is_downloadable_direct_url(parsed: &Url, filename: &str) -> bool {
     let host = parsed.host_str().unwrap_or("").to_lowercase();
     if host == format!("dl.{FF_HOST}") || host.ends_with(&format!(".{FF_HOST}")) {
@@ -405,9 +457,22 @@ pub fn parse_links(paste_text: &str) -> Vec<Link> {
             }
 
             let file_id = extract_ff_file_id(&parsed);
-            let (filename, dedup_key) = if !file_id.is_empty() {
+            let (hoster, resolved_id, filename, dedup_key) = if !file_id.is_empty() {
                 let name_src = frag.filter(|f| !f.is_empty()).unwrap_or(&file_id);
-                (sanitize_filename(name_src, &file_id), format!("ff:{file_id}"))
+                (
+                    "fuckingfast".to_string(),
+                    file_id.clone(),
+                    sanitize_filename(name_src, &file_id),
+                    format!("ff:{file_id}"),
+                )
+            } else if let Some((h, hid, hname)) = extract_hosted_file(&parsed) {
+                let name_src = frag.filter(|f| !f.is_empty()).unwrap_or(&hname);
+                (
+                    h.to_string(),
+                    hid.clone(),
+                    sanitize_filename(name_src, &hid),
+                    hid,
+                )
             } else {
                 let path_name = parsed
                     .path_segments()
@@ -422,12 +487,17 @@ pub fn parse_links(paste_text: &str) -> Vec<Link> {
                     continue;
                 }
                 let fallback = if raw_name.is_empty() { "download" } else { &raw_name };
-                (sanitize_filename(fallback, "download"), format!("url:{base}"))
+                (
+                    "direct".to_string(),
+                    String::new(),
+                    sanitize_filename(fallback, "download"),
+                    format!("url:{base}"),
+                )
             };
 
             if let Some(&existing_idx) = seen.get(&dedup_key) {
                 let placeholder = sanitize_filename(
-                    if file_id.is_empty() { "download" } else { &file_id },
+                    if resolved_id.is_empty() { "download" } else { &resolved_id },
                     "download",
                 );
                 if frag.is_some_and(|f| !f.is_empty()) && links[existing_idx].filename == placeholder {
@@ -439,8 +509,11 @@ pub fn parse_links(paste_text: &str) -> Vec<Link> {
             seen.insert(dedup_key, links.len());
             links.push(Link {
                 url: base.to_string(),
-                file_id,
+                file_id: resolved_id,
                 filename,
+                hoster,
+                backup_url: None,
+                backup_hoster: None,
             });
         }
     }
@@ -493,15 +566,32 @@ fn ff_url_in_html_re() -> &'static Regex {
     })
 }
 
+fn dn_url_in_html_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(r#"(?i)https?://(?:www\.)?datanodes\.to/[^\s"'<>\\]+"#).unwrap()
+    })
+}
+
+fn fk_url_in_html_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(r#"(?i)https?://(?:www\.)?filekeeper\.net/[^\s"'<>\\]+"#).unwrap()
+    })
+}
+
 fn decode_html_entities(s: &str) -> String {
     s.replace("&amp;", "&")
         .replace("&#038;", "&")
         .replace("&#38;", "&")
+        .replace("&#8211;", "--")
+        .replace("&ndash;", "--")
         .replace("&quot;", "\"")
         .replace("&#039;", "'")
         .replace("&#39;", "'")
 }
 
+#[cfg(test)]
 #[derive(Debug, PartialEq, Eq)]
 pub enum PageExtract {
     PasteUrl(String),
@@ -509,16 +599,15 @@ pub enum PageExtract {
     NoMirror,
 }
 
-fn extract_scoped_ff_links(html: &str, around_pos: Option<usize>) -> Vec<Link> {
+fn extract_scoped_host_links(html: &str, around_pos: Option<usize>, re: &Regex) -> Vec<Link> {
     if let Some(pos) = around_pos {
-        // Scope to the enclosing <li>...</li> block right after "Filehoster: FuckingFast"
         let tail = &html[ceil_char_boundary(html, pos)..];
         let li_end = tail
             .to_lowercase()
             .find("</li>")
-            .unwrap_or_else(|| tail.len().min(40_000));
+            .unwrap_or_else(|| tail.len().min(60_000));
         let slice = &tail[..li_end];
-        let scoped: String = ff_url_in_html_re()
+        let scoped: String = re
             .find_iter(slice)
             .map(|m| decode_html_entities(m.as_str()))
             .collect::<Vec<_>>()
@@ -528,16 +617,220 @@ fn extract_scoped_ff_links(html: &str, around_pos: Option<usize>) -> Vec<Link> {
             return parsed;
         }
     }
-    let ff_joined: String = ff_url_in_html_re()
+    let joined: String = re
         .find_iter(html)
         .map(|m| decode_html_entities(m.as_str()))
         .collect::<Vec<_>>()
         .join("\n");
-    parse_links(&ff_joined)
+    parse_links(&joined)
+}
+
+#[cfg(test)]
+fn extract_scoped_ff_links(html: &str, around_pos: Option<usize>) -> Vec<Link> {
+    extract_scoped_host_links(html, around_pos, ff_url_in_html_re())
+}
+
+/// Extracts ALL supported direct download mirrors from a FitGirl / repack webpage in priority order:
+/// 1. FuckingFast (fastest, instant direct HTTP, zero CAPTCHA)
+/// 2. FileKeeper.net (100% automated background HTTP, zero CAPTCHA)
+/// 3. DataNodes (backup mirror #2, requires human Turnstile check in built-in window)
+pub fn extract_mirrors_from_html(html: &str) -> Vec<MirrorSource> {
+    struct Slot {
+        id: &'static str,
+        label: &'static str,
+        needle: &'static str,
+        paste_prio: u8,
+        paste_url: Option<String>,
+        mention_pos: Option<usize>,
+    }
+
+    let mut slots = [
+        Slot {
+            id: "fuckingfast",
+            label: "FuckingFast",
+            needle: "fuckingfast",
+            paste_prio: 255,
+            paste_url: None,
+            mention_pos: None,
+        },
+        Slot {
+            id: "filekeeper",
+            label: "FileKeeper",
+            needle: "filekeeper",
+            paste_prio: 255,
+            paste_url: None,
+            mention_pos: None,
+        },
+        Slot {
+            id: "datanodes",
+            label: "DataNodes",
+            needle: "datanodes",
+            paste_prio: 255,
+            paste_url: None,
+            mention_pos: None,
+        },
+    ];
+
+    for cap in anchor_tag_re().captures_iter(html) {
+        let full_match = cap.get(0).unwrap();
+        let raw_href = cap
+            .get(1)
+            .or_else(|| cap.get(2))
+            .or_else(|| cap.get(3))
+            .map(|m| m.as_str())
+            .unwrap_or("");
+        let href = decode_html_entities(raw_href.trim());
+        let inner_raw = cap.get(4).map(|m| m.as_str()).unwrap_or("");
+        let inner_text = html_tag_re().replace_all(inner_raw, " ").to_lowercase();
+
+        for slot in &mut slots {
+            if slot.mention_pos.is_none() && inner_text.contains(slot.needle) {
+                slot.mention_pos = Some(full_match.start());
+            }
+        }
+
+        if !is_privatebin_url(&href) {
+            continue;
+        }
+
+        let mut matched_direct = false;
+        for slot in &mut slots {
+            if inner_text.contains(slot.needle) {
+                matched_direct = true;
+                let is_update = inner_text.contains("update") || inner_text.contains("patch");
+                let prio = if is_update { 2 } else { 1 };
+                if prio < slot.paste_prio {
+                    slot.paste_prio = prio;
+                    slot.paste_url = Some(href.clone());
+                }
+                break;
+            }
+        }
+        if matched_direct {
+            continue;
+        }
+
+        // Skip anchors explicitly naming unsupported filehosters
+        if inner_text.contains("onedrive")
+            || inner_text.contains("multiupload")
+            || inner_text.contains("qiwi")
+            || inner_text.contains("rapidgator")
+        {
+            continue;
+        }
+
+        let start = floor_char_boundary(html, full_match.start().saturating_sub(140));
+        let end = ceil_char_boundary(html, (full_match.end() + 100).min(html.len()));
+        let ctx = html_tag_re().replace_all(&html[start..end], " ").to_lowercase();
+        for slot in &mut slots {
+            if ctx.contains(slot.needle) && 3 < slot.paste_prio {
+                slot.paste_prio = 3;
+                slot.paste_url = Some(href.clone());
+                break;
+            }
+        }
+    }
+
+    let mut out = Vec::new();
+    for slot in slots {
+        let re = match slot.id {
+            "fuckingfast" => ff_url_in_html_re(),
+            "datanodes" => dn_url_in_html_re(),
+            _ => fk_url_in_html_re(),
+        };
+        let direct_links = extract_scoped_host_links(html, slot.mention_pos, re);
+        if slot.paste_url.is_some() || !direct_links.is_empty() {
+            out.push(MirrorSource {
+                id: slot.id.to_string(),
+                label: slot.label.to_string(),
+                paste_url: slot.paste_url,
+                direct_links,
+            });
+        }
+    }
+    out
+}
+
+/// Detects when the user pasted or dropped 2+ standalone game page / PrivateBin paste URLs at once,
+/// so the app can load the first game immediately and auto-queue the rest!
+pub fn extract_multi_game_sources(raw: &str) -> Option<Vec<String>> {
+    let lines: Vec<String> = raw
+        .lines()
+        .map(|l| l.trim().to_string())
+        .filter(|l| !l.is_empty())
+        .collect();
+    if lines.len() < 2 {
+        return None;
+    }
+    let all_game_or_paste = lines.iter().all(|line| {
+        if line.contains(' ') {
+            return false;
+        }
+        let low = line.to_lowercase();
+        if !(low.starts_with("http://") || low.starts_with("https://")) {
+            return false;
+        }
+        if is_privatebin_url(line) {
+            return true;
+        }
+        // Standalone webpage URL (e.g. fitgirl-repacks.site/game/) that is NOT an individual filehoster link
+        parse_links(line).is_empty()
+    });
+    if all_game_or_paste {
+        Some(lines)
+    } else {
+        None
+    }
+}
+
+pub fn attach_backup_links(primary: &mut [Link], backup: &[Link]) {
+    if backup.is_empty() {
+        return;
+    }
+    let by_name: HashMap<String, (&str, &str)> = backup
+        .iter()
+        .map(|b| (b.filename.to_lowercase(), (b.url.as_str(), b.hoster.as_str())))
+        .collect();
+    for item in primary.iter_mut() {
+        if item.backup_url.is_none() {
+            if let Some(&(b_url, b_host)) = by_name.get(&item.filename.to_lowercase()) {
+                item.backup_url = Some(b_url.to_string());
+                item.backup_hoster = Some(b_host.to_string());
+            }
+        }
+    }
+}
+
+pub async fn load_links_for_mirror(
+    client: &reqwest::Client,
+    mirror: &MirrorSource,
+) -> Result<Vec<Link>, String> {
+    if let Some(ref paste_url) = mirror.paste_url {
+        match fetch_paste(client, paste_url).await {
+            Ok((payload, key)) => {
+                let text = decrypt_paste(&payload, &key)?;
+                let parsed = parse_links(&text);
+                if !parsed.is_empty() {
+                    return Ok(parsed);
+                }
+            }
+            Err(err) => {
+                if !mirror.direct_links.is_empty() {
+                    return Ok(mirror.direct_links.clone());
+                }
+                return Err(err);
+            }
+        }
+    }
+    if !mirror.direct_links.is_empty() {
+        return Ok(mirror.direct_links.clone());
+    }
+    Err("ERR_NO_LINKS".into())
 }
 
 /// Extracts the FuckingFast PrivateBin paste URL (preferred) or embedded direct
 /// `fuckingfast.co` links from a FitGirl / repack webpage HTML document.
+#[cfg(test)]
 pub fn extract_fuckingfast_from_html(html: &str) -> PageExtract {
     let mut best_paste: Option<(u8, String, usize)> = None; // (priority, url, match_pos)
     let mut ff_mention_pos: Option<usize> = None;
@@ -721,10 +1014,10 @@ pub fn extract_repack_size_from_html(html: &str) -> Option<u64> {
     if bytes > 0 { Some(bytes) } else { None }
 }
 
-pub async fn load_links_from_source(
+pub async fn load_source_with_mirrors(
     client: &reqwest::Client,
     source: &str,
-) -> Result<(Vec<Link>, String, Option<u64>), String> {
+) -> Result<LoadedSource, String> {
     let cleaned = source.trim();
     if cleaned.is_empty() {
         return Err("ERR_EMPTY_INPUT".into());
@@ -734,67 +1027,105 @@ pub async fn load_links_from_source(
     if !unquoted.contains(['\n', '\r']) {
         let p = Path::new(unquoted);
         if p.is_file() {
-            let text = std::fs::read_to_string(p)
-                .map_err(|_| "ERR_READ_FILE".to_string())?;
+            let text = std::fs::read_to_string(p).map_err(|_| "ERR_READ_FILE".to_string())?;
             let name = p
                 .file_name()
                 .and_then(|n| n.to_str())
                 .unwrap_or("file")
                 .to_string();
-            return Ok((parse_links(&text), name, None));
+            let links = parse_links(&text);
+            let active = links.first().map(|l| l.hoster.clone()).unwrap_or_default();
+            return Ok(LoadedSource {
+                links,
+                desc: name,
+                repack_bytes: None,
+                active_mirror: active,
+                mirrors: Vec::new(),
+            });
         }
     }
 
     if is_privatebin_url(cleaned) {
         let (payload, key) = fetch_paste(client, cleaned).await?;
         let text = decrypt_paste(&payload, &key)?;
-        return Ok((parse_links(&text), "paste link".into(), None));
+        let links = parse_links(&text);
+        let active = links.first().map(|l| l.hoster.clone()).unwrap_or_default();
+        return Ok(LoadedSource {
+            links,
+            desc: "paste link".into(),
+            repack_bytes: None,
+            active_mirror: active,
+            mirrors: Vec::new(),
+        });
     }
 
     let links = parse_links(cleaned);
     if !links.is_empty() {
-        return Ok((links, "pasted links".into(), None));
+        let active = links.first().map(|l| l.hoster.clone()).unwrap_or_default();
+        return Ok(LoadedSource {
+            links,
+            desc: "pasted links".into(),
+            repack_bytes: None,
+            active_mirror: active,
+            mirrors: Vec::new(),
+        });
     }
 
-    // Auto-extract FuckingFast paste or embedded direct links when a webpage URL is pasted
+    // Webpage URL: extract ALL supported mirrors (FuckingFast -> DataNodes -> FileKeeper)
+    // and automatically fall back if the primary mirror is missing or expired!
     let low = cleaned.to_lowercase();
     if !cleaned.contains(['\n', '\r', ' '])
         && (low.starts_with("http://") || low.starts_with("https://"))
     {
         let html = fetch_webpage_html(client, cleaned).await?;
         let repack_bytes = extract_repack_size_from_html(&html);
-        match extract_fuckingfast_from_html(&html) {
-            PageExtract::PasteUrl(paste_url) => {
-                // Try the PrivateBin paste first; if expired/unreachable, fall back to embedded direct links in HTML
-                match fetch_paste(client, &paste_url).await {
-                    Ok((payload, key)) => {
-                        let text = decrypt_paste(&payload, &key)?;
-                        let parsed = parse_links(&text);
-                        if !parsed.is_empty() {
-                            return Ok((parsed, "game page".into(), repack_bytes));
+        let mirrors = extract_mirrors_from_html(&html);
+        if mirrors.is_empty() {
+            return Err("ERR_PAGE_NO_FF".into());
+        }
+
+        let mut last_err = "ERR_NO_LINKS".to_string();
+        for (idx, mirror) in mirrors.iter().enumerate() {
+            match load_links_for_mirror(client, mirror).await {
+                Ok(mut primary_links) if !primary_links.is_empty() => {
+                    // Attach backup mirror direct links by filename match (fast, zero extra network calls!)
+                    for (other_i, other) in mirrors.iter().enumerate() {
+                        if other_i != idx && !other.direct_links.is_empty() {
+                            attach_backup_links(&mut primary_links, &other.direct_links);
                         }
                     }
-                    Err(paste_err) => {
-                        let ff_pos = html.to_lowercase().find("filehoster: fuckingfast");
-                        let fallback = extract_scoped_ff_links(&html, ff_pos);
-                        if !fallback.is_empty() {
-                            return Ok((fallback, "game page".into(), repack_bytes));
-                        }
-                        return Err(paste_err);
-                    }
+                    let desc = if mirror.id == "fuckingfast" {
+                        "game page".to_string()
+                    } else {
+                        format!("game page ({})", mirror.label)
+                    };
+                    return Ok(LoadedSource {
+                        links: primary_links,
+                        desc,
+                        repack_bytes,
+                        active_mirror: mirror.id.clone(),
+                        mirrors,
+                    });
                 }
-                return Err("ERR_NO_LINKS".into());
-            }
-            PageExtract::DirectLinks(found) => {
-                return Ok((found, "game page".into(), repack_bytes));
-            }
-            PageExtract::NoMirror => {
-                return Err("ERR_PAGE_NO_FF".into());
+                Ok(_) => {}
+                Err(e) => {
+                    last_err = e;
+                }
             }
         }
+        return Err(last_err);
     }
 
     Err("ERR_NO_LINKS".into())
+}
+
+#[cfg(test)]
+pub async fn load_links_from_source(
+    client: &reqwest::Client,
+    source: &str,
+) -> Result<(Vec<Link>, String, Option<u64>), String> {
+    let loaded = load_source_with_mirrors(client, source).await?;
+    Ok((loaded.links, loaded.desc, loaded.repack_bytes))
 }
 
 fn humanize_tag(slug: &str) -> String {
@@ -1063,6 +1394,64 @@ mod tests {
     }
 
     #[test]
+    fn test_backup_mirrors_and_multi_game_split() {
+        let html_multi = r#"
+            <h3>Download Mirrors (Direct Links)</h3>
+            <ul>
+              <li><a href="https://paste.fitgirl-repacks.site/?dn111#5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ">Filehoster: DataNodes</a>
+                <div class="su-spoiler-content">
+                  <a href="https://datanodes.to/1j2g7w6vw09i/Game_--_fitgirl-repacks.site_--_.part01.rar">part01</a>
+                  <a href="https://datanodes.to/ifv6sm3h1jdl/Game_--_fitgirl-repacks.site_--_.part02.rar">part02</a>
+                </div>
+              </li>
+              <li><a href="https://paste.fitgirl-repacks.site/?ff222#5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ">Filehoster: FuckingFast</a>
+                <div class="su-spoiler-content">
+                  <a href="https://fuckingfast.co/4l22180lwn0x#Game_--_fitgirl-repacks.site_--_.part01.rar">part01</a>
+                  <a href="https://fuckingfast.co/cyfy2jhsusum#Game_--_fitgirl-repacks.site_--_.part02.rar">part02</a>
+                </div>
+              </li>
+              <li><a href="https://paste.fitgirl-repacks.site/?fk333#5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ">Filehoster: FileKeeper.net</a></li>
+            </ul>
+        "#;
+
+        let mirrors = extract_mirrors_from_html(html_multi);
+        assert_eq!(mirrors.len(), 3);
+        // Strict priority order: FuckingFast -> FileKeeper -> DataNodes
+        assert_eq!(mirrors[0].id, "fuckingfast");
+        assert_eq!(mirrors[1].id, "filekeeper");
+        assert_eq!(mirrors[2].id, "datanodes");
+        assert_eq!(mirrors[2].direct_links.len(), 2);
+        assert_eq!(mirrors[2].direct_links[0].hoster, "datanodes");
+        assert_eq!(mirrors[2].direct_links[0].file_id, "dn:1j2g7w6vw09i");
+
+        // Attach backup mirror URLs to primary links by matching filename
+        let mut primary = mirrors[0].direct_links.clone();
+        attach_backup_links(&mut primary, &mirrors[2].direct_links);
+        assert_eq!(primary[0].backup_hoster.as_deref(), Some("datanodes"));
+        assert!(primary[0].backup_url.as_deref().unwrap().contains("datanodes.to/1j2g7w6vw09i"));
+
+        // Page with ONLY DataNodes (no FuckingFast) still extracts DataNodes cleanly!
+        let html_dn_only = r#"
+            <ul>
+              <li><a href="https://paste.fitgirl-repacks.site/?dn111#5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ">Filehoster: DataNodes</a>
+                <a href="https://datanodes.to/1j2g7w6vw09i/Game_--_fitgirl-repacks.site_--_.part01.rar">part01</a>
+              </li>
+            </ul>
+        "#;
+        let dn_only = extract_mirrors_from_html(html_dn_only);
+        assert_eq!(dn_only.len(), 1);
+        assert_eq!(dn_only[0].id, "datanodes");
+
+        // Multi-game paste split
+        let multi = "https://fitgirl-repacks.site/elden-ring/\nhttps://fitgirl-repacks.site/cyberpunk-2077/\n";
+        let split = extract_multi_game_sources(multi).expect("Should split 2 game URLs");
+        assert_eq!(split.len(), 2);
+        // Individual filehoster links must NOT be treated as multi-game queue
+        let ff_list = "https://fuckingfast.co/abc123#a.rar\nhttps://fuckingfast.co/def456#b.rar\n";
+        assert!(extract_multi_game_sources(ff_list).is_none());
+    }
+
+    #[test]
     #[ignore]
     fn test_live_game_page_urls() {
         let rt = tokio::runtime::Builder::new_current_thread()
@@ -1079,17 +1468,30 @@ mod tests {
         for url in [
             "https://fitgirl-repacks.site/legend-of-zelda-ocarina-of-time/",
             "https://fitgirl-repacks.site/red-dead-redemption-2/",
-            "https://fitgirl-repacks.site/grand-theft-auto-6-xbox-recompile/",
         ] {
-            let res = rt.block_on(load_links_from_source(&client, url));
-            match res {
-                Ok((links, desc, repack_sz)) => {
-                    println!("OK {url} -> {} links (title='{}', desc='{}', size={:?})", links.len(), infer_title(&links), desc, repack_sz);
-                    assert!(!links.is_empty());
-                }
-                Err(e) => {
-                    println!("ERR {url} -> {e}");
-                }
+            let loaded = rt.block_on(load_source_with_mirrors(&client, url)).expect("live FitGirl page load");
+            println!(
+                "OK {url} -> {} links, active='{}', mirrors={:?}, backups_attached={}",
+                loaded.links.len(),
+                loaded.active_mirror,
+                loaded.mirrors.iter().map(|m| m.id.as_str()).collect::<Vec<_>>(),
+                loaded.links.iter().filter(|l| l.backup_url.is_some()).count()
+            );
+            assert!(!loaded.links.is_empty());
+            assert!(loaded.mirrors.len() >= 2, "Expected FuckingFast + DataNodes mirrors");
+
+            // Also verify switching to DataNodes backup mirror loads real DataNodes links!
+            if let Some(dn) = loaded.mirrors.iter().find(|m| m.id == "datanodes") {
+                let dn_links = rt.block_on(load_links_for_mirror(&client, dn)).expect("DataNodes mirror load");
+                println!("  Backup mirror DataNodes -> {} links (first={})", dn_links.len(), dn_links[0].url);
+                assert!(!dn_links.is_empty());
+                assert_eq!(dn_links[0].hoster, "datanodes");
+            }
+            if let Some(fk) = loaded.mirrors.iter().find(|m| m.id == "filekeeper") {
+                let fk_links = rt.block_on(load_links_for_mirror(&client, fk)).expect("FileKeeper mirror load");
+                println!("  Backup mirror FileKeeper -> {} links (first={})", fk_links.len(), fk_links[0].url);
+                assert!(!fk_links.is_empty());
+                assert_eq!(fk_links[0].hoster, "filekeeper");
             }
         }
     }

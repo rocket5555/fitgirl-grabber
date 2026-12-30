@@ -1,6 +1,6 @@
 [package]
 name = "fitgirl-grabber"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "Fitgirl Grabber - Fast native Liquid Glass desktop downloader"
 
@@ -12,11 +12,11 @@ path = "src/main.rs"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["tray-icon"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "gzip", "deflate"] }
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "json", "gzip", "deflate"] }
 aes-gcm = "0.10"
 pbkdf2 = { version = "0.12", features = ["simple"] }
 sha2 = "0.10"
@@ -32,12 +32,14 @@ open = "5"
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.52"
+webview2-com = "0.39"
+windows-core = "0.62"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["net", "io-util"] }
 
 [profile.release]
-opt-level = "s"
+opt-level = 3
 lto = "thin"
 codegen-units = 1
 strip = true

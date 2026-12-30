@@ -219,6 +219,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     height: 100%; width: 100%; overflow: hidden;
+    overscroll-behavior: none;
     font-family: var(--font); color: var(--text);
     background-color: var(--bg-base);
     line-height: 1.5;
@@ -239,12 +240,12 @@
     z-index: 0; pointer-events: none; display: block;
   }
 
-  /* Thai typography polish: clean weight & spacing on headings only (never stretching filenames) */
+  strong, b { font-weight: 600; }
   [data-lang="th"] h1,
   [data-lang="th"] h2,
   [data-lang="th"] h3,
   [data-lang="th"] .game-title {
-    letter-spacing: 0.018em;
+    letter-spacing: 0;
     font-weight: 500;
   }
 
@@ -290,9 +291,20 @@
   .brand:hover .brand-mark { transform: scale(1.05); }
   .brand-mark svg { width: 100%; height: 100%; display: block; pointer-events: none; }
   .brand-title {
-    font-size: 0.94rem; font-weight: 500; letter-spacing: -0.01em;
+    font-size: 0.94rem; font-weight: 500; letter-spacing: 0;
     color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .ver-pill {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    height: 1.4rem; padding: 0 0.52rem; border-radius: 999px;
+    border: 1px solid var(--glass-border); background: var(--glass-inset);
+    color: var(--text-3); font: 400 0.69rem/1 var(--font); cursor: pointer;
+    flex-shrink: 0; white-space: nowrap;
+    transition: border-color 0.14s var(--ease), color 0.14s var(--ease), background 0.14s var(--ease);
+  }
+  .ver-pill:hover { color: var(--text); border-color: var(--glass-border-top); background: var(--glass-bg-hover); }
+  .ver-pill.has-update { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-fg); font-weight: 500; }
+  .ver-dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent-2); flex-shrink: 0; }
 
   .top-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
   .top-sep { width: 1px; height: 1.1rem; background: var(--divider); margin: 0 0.15rem; }
@@ -326,9 +338,9 @@
   .seg button.active-accent { color: #fff; font-weight: 600; }
   .seg button:disabled { opacity: 0.42; cursor: not-allowed; }
 
-  .lang-switch { height: 2.05rem; width: 5.7rem; }
+  .lang-switch { height: 2.1rem; width: 6.0rem; }
   .lang-switch .seg-thumb { width: calc(50% - 0.2rem); }
-  .lang-switch button { flex: 1; height: 1.55rem; }
+  .lang-switch button { flex: 1; height: 1.62rem; }
 
   .win-controls { display: inline-flex; align-items: center; gap: 0.2rem; }
   .win-btn {
@@ -383,6 +395,40 @@
   .btn.danger:disabled { box-shadow: none; }
 
   .theme-btn { width: 2.05rem; height: 2.05rem; padding: 0; }
+  .sound-btn { width: 2.05rem; height: 2.05rem; padding: 0; color: var(--text-2); }
+  #soundIcon { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+  .sound-btn svg, .theme-btn svg { display: block; }
+  .sound-btn.muted { opacity: 0.52; }
+  .doh-pill {
+    display: inline-flex; align-items: center; gap: 0.36rem; height: 1.85rem; padding: 0 0.68rem;
+    border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-inset);
+    color: var(--text-3); font: 500 0.72rem/1 var(--font); cursor: pointer; flex-shrink: 0;
+    transition: border-color 0.14s var(--ease), color 0.14s var(--ease), background 0.14s var(--ease);
+  }
+  .doh-pill.on { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-fg); }
+  .doh-dot { width: 0.38rem; height: 0.38rem; border-radius: 50%; background: currentColor; }
+  .mirror-bar { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .mirror-pill {
+    height: 1.52rem; padding: 0 0.58rem; border-radius: 999px;
+    border: 1px solid var(--glass-border); background: var(--glass-inset);
+    color: var(--text-2); font: 500 0.71rem/1 var(--font); cursor: pointer;
+    transition: border-color 0.14s var(--ease), color 0.14s var(--ease), background 0.14s var(--ease);
+  }
+  .mirror-pill:hover:not(:disabled) { border-color: var(--glass-border-top); color: var(--text); }
+  .mirror-pill.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-fg); cursor: default; }
+  .mirror-pill:disabled:not(.active) { opacity: 0.45; cursor: not-allowed; }
+  .history-dot { width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+  .resume-card {
+    width: 100%; max-width: 42rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.7rem 0.95rem; border-radius: 1rem;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--text); font-size: 0.8rem;
+  }
+  .shutdown-timer {
+    font-size: 2rem; font-weight: 600; color: var(--err-fg); text-align: center;
+    margin: 0.35rem 0 1rem; line-height: 1.1;
+  }
   .theme-icon { display: inline-flex; align-items: center; transition: transform 0.32s var(--spring); }
   .theme-icon.spin { transform: rotate(360deg); }
 
@@ -403,6 +449,18 @@
   }
   .banner.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-fg); }
   .banner.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-fg); }
+  .banner.update {
+    background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--text);
+  }
+  .banner-update-main { display: flex; align-items: center; gap: 0.65rem; min-width: 0; flex: 1; }
+  .update-mini-track {
+    width: 8rem; height: 0.36rem; border-radius: 999px; overflow: hidden;
+    background: var(--glass-inset); border: 1px solid var(--glass-border); flex-shrink: 0;
+  }
+  .update-mini-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: var(--accent-btn-bg); transition: width 0.2s var(--ease);
+  }
   .banner-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
 
   /* ==================== VIEW 1: LIQUID GLASS WELCOME SCREEN ==================== */
@@ -417,7 +475,7 @@
   }
   .welcome-card h2 {
     font-size: 1.48rem; font-weight: 600; line-height: 1.35;
-    min-height: 2.05rem; margin-bottom: 0.3rem; letter-spacing: -0.015em;
+    min-height: 2.05rem; margin-bottom: 0.3rem; letter-spacing: 0;
   }
   .welcome-sub {
     font-size: 0.84rem; color: var(--text-2); line-height: 1.5;
@@ -532,7 +590,7 @@
     padding: 0.6rem 0.9rem 0.6rem 1.15rem; border-radius: 999px;
     background: var(--glass-bg); border: 1px solid var(--glass-border);
     border-top-color: var(--glass-border-top); box-shadow: var(--glass-shadow-sm);
-    font-size: 0.8rem; color: var(--text-2);
+    font-size: 0.84rem; line-height: 1.55; color: var(--text-2);
   }
   .lang-whisper strong { color: var(--text); font-weight: 500; }
   .whisper-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
@@ -566,9 +624,10 @@
   .summary-panel {
     grid-area: summary;
     padding: 0.75rem 1.05rem;
-    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
   }
-  .game-info { display: flex; align-items: center; gap: 0.65rem; min-width: 0; flex: 1; }
+  .game-info { display: flex; align-items: center; gap: 0.5rem 0.65rem; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; }
+  .game-meta-row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; min-width: 0; max-width: 100%; }
   .game-title {
     font-size: 1rem; font-weight: 600; line-height: 1.3;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -580,14 +639,16 @@
   }
   .summary-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
   #loadedFolderBtn { max-width: 13.5rem; }
-  #openFolderBtn, #openIdmBtn, #newLinkBtn { min-width: 5.3rem; }
+  #openFolderBtn { min-width: 5.6rem; }
+  #queueAddBtn   { min-width: 6.2rem; }
+  #openIdmBtn, #newLinkBtn { min-width: 6.1rem; }
 
   /* Optional / Language Packs Glass Card */
   .extras-panel {
     grid-area: extras;
     padding: 0.75rem 1.05rem;
     display: flex; flex-direction: column; gap: 0.55rem;
-    overflow-y: auto;
+    overflow: visible;
   }
   .shelf-row { display: flex; flex-direction: column; gap: 0.42rem; }
   .shelf-title {
@@ -646,19 +707,19 @@
   .list-right { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
   .search-box {
     display: flex; align-items: center; gap: 0.4rem;
-    height: 1.9rem; padding: 0 0.72rem; border-radius: 999px;
-    background: var(--glass-inset); border: 1px solid var(--glass-border); width: 10.6rem;
+    height: 1.95rem; padding: 0 0.72rem; border-radius: 999px;
+    background: var(--glass-inset); border: 1px solid var(--glass-border); width: 11.8rem;
     transition: border-color 0.14s var(--ease);
   }
   .search-box:focus-within { border-color: var(--accent-border); }
   .search-box input {
     width: 100%; background: transparent; border: none; outline: none;
-    color: var(--text); font: 400 0.77rem var(--font);
+    color: var(--text); font: 400 0.84rem var(--font);
   }
   .search-box input::placeholder { color: var(--text-3); }
-  #btnSelectMain { width: 5.7rem; padding: 0; }
-  #btnSelectUnfinished { width: 5.7rem; padding: 0; }
-  #btnSelectAll  { width: 4.8rem; padding: 0; }
+  #btnSelectMain { width: 6.6rem; padding: 0; }
+  #btnSelectUnfinished { width: 6.4rem; padding: 0; }
+  #btnSelectAll  { width: 4.9rem; padding: 0; }
 
   /* ==================== ULTRA-READABLE PROMPT FILE LIST (UNIFORM WIDTH, ZERO TERMINAL FONT) ==================== */
   .file-list {
@@ -672,18 +733,22 @@
   .file-list::-webkit-scrollbar,
   .history-list::-webkit-scrollbar,
   .welcome-wrap::-webkit-scrollbar,
+  .workspace::-webkit-scrollbar,
   .extras-panel::-webkit-scrollbar { width: 0.45rem; }
   .file-list::-webkit-scrollbar-track,
   .history-list::-webkit-scrollbar-track,
   .welcome-wrap::-webkit-scrollbar-track,
+  .workspace::-webkit-scrollbar-track,
   .extras-panel::-webkit-scrollbar-track { background: transparent; }
   .file-list::-webkit-scrollbar-thumb,
   .history-list::-webkit-scrollbar-thumb,
   .welcome-wrap::-webkit-scrollbar-thumb,
+  .workspace::-webkit-scrollbar-thumb,
   .extras-panel::-webkit-scrollbar-thumb {
     background: var(--scroll-thumb); border-radius: 99px;
   }
-  .file-list::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-h); }
+  .file-list::-webkit-scrollbar-thumb:hover,
+  .workspace::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-h); }
 
   .file-row {
     position: relative; overflow: hidden;
@@ -696,8 +761,25 @@
   .file-row-fill {
     position: absolute; top: 0; left: 0; bottom: 0; width: 0%;
     background: var(--accent-soft); pointer-events: none; z-index: 0;
-    border-radius: inherit;
+    border-radius: inherit; overflow: hidden;
     transition: width 0.28s var(--ease);
+  }
+  .file-row-fill.indeterminate {
+    width: 100% !important;
+    background: transparent;
+  }
+  .file-row-fill.indeterminate::after {
+    content: ""; position: absolute; inset: 0; width: 42%;
+    background: linear-gradient(90deg, transparent, var(--accent-soft), var(--accent-border), var(--accent-soft), transparent);
+    opacity: 0.72;
+    will-change: transform;
+    animation: rowIndeterminate 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .file-row-fill.active::after {
+    content: ""; position: absolute; inset: 0; width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+    will-change: transform;
+    animation: progressSheen 1.65s linear infinite;
   }
   .file-row > :not(.file-row-fill) { position: relative; z-index: 1; }
   .file-row:hover { background: var(--row-hover); }
@@ -737,34 +819,43 @@
   .file-base { color: var(--text); font-weight: 400; }
   .file-dim { color: var(--text-3); font-size: 0.78rem; font-weight: 300; }
 
-  /* Dedicated fixed-width aligned Part / Extension badge - makes every row end at the EXACT same pixel! */
+  /* Dedicated fixed-width aligned Part / Tag / Status columns - EVERY row aligns to 0.0px! */
   .file-part {
     flex-shrink: 0;
     display: inline-flex; align-items: center; justify-content: center;
-    height: 1.48rem; width: 5.8rem; border-radius: 0.45rem;
+    height: 1.56rem; width: 5.9rem; border-radius: 0.45rem;
     font-size: 0.75rem; font-weight: 500; letter-spacing: 0 !important;
+    font-variant-numeric: tabular-nums;
     background: var(--part-bg); border: 1px solid var(--part-border); color: var(--part-fg);
-    white-space: nowrap;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .file-part.ext-only {
     background: var(--ext-bg); border-color: var(--ext-border); color: var(--ext-fg); font-weight: 400;
   }
 
   .tag-badge {
-    font-size: 0.71rem; font-weight: 500; height: 1.42rem; width: 4.6rem; border-radius: 999px;
+    font-size: 0.84rem; font-weight: 500; line-height: 1;
+    height: 1.56rem; width: 6.2rem; padding: 0 0.5rem; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .tag-main { background: var(--tag-main-bg); color: var(--tag-main-fg); }
   .tag-optional { background: var(--opt-bg); color: var(--opt-fg); }
   .tag-selective { background: var(--sel-bg); color: var(--sel-fg); }
 
   .st-badge {
-    font-size: 0.71rem; font-weight: 500; height: 1.42rem; min-width: 6.4rem; padding: 0 0.55rem; border-radius: 999px;
-    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap;
+    font-size: 0.84rem; font-weight: 500; line-height: 1;
+    height: 1.56rem; width: 8.8rem; padding: 0 0.5rem; border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .st-badge.empty { visibility: hidden; }
   .st-queued, .st-done { background: var(--ok-bg); color: var(--ok-fg); }
-  .st-active { background: var(--act-bg); color: var(--act-fg); }
+  .st-active {
+    background: var(--act-bg); color: var(--act-fg);
+    animation: activePulse 1.8s ease-in-out infinite;
+  }
   .st-failed { background: var(--err-bg); color: var(--err-fg); }
   .st-exists { background: var(--dim-bg); color: var(--dim-fg); }
 
@@ -785,25 +876,26 @@
   }
   .controls-inline { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 
-  .engine-seg { height: 2.08rem; width: 14.4rem; }
+  .engine-seg { height: 2.15rem; width: 18.6rem; }
   .engine-seg .seg-thumb { width: calc((100% - 0.4rem) / 3); }
-  .engine-seg button { flex: 1; height: 1.62rem; }
+  .engine-seg button { flex: 1; height: 1.66rem; }
 
-  .mode-seg { height: 2.08rem; width: 13.6rem; }
+  .mode-seg { height: 2.15rem; width: 14.4rem; }
   .mode-seg .seg-thumb { width: calc(50% - 0.2rem); }
-  .mode-seg button { flex: 1; height: 1.62rem; }
+  .mode-seg button { flex: 1; height: 1.66rem; }
 
   .parallel-wrap {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    padding: 0 0.22rem 0 0.72rem; height: 2.08rem; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0 0.24rem 0 0.78rem; height: 2.15rem; border-radius: 999px;
     background: var(--glass-inset); border: 1px solid var(--glass-border);
-    font-size: 0.77rem; color: var(--text-2); flex-shrink: 0;
+    font-size: 0.84rem; color: var(--text-2); flex-shrink: 0;
   }
-  #parallelLabel { width: 6.2rem; text-align: center; white-space: nowrap; }
+  #parallelLabel { width: 7.2rem; text-align: left; white-space: nowrap; }
   .auto-pill-btn {
-    height: 1.56rem; padding: 0 0.62rem; border-radius: 999px; border: 1px solid transparent;
-    background: transparent; color: var(--text-2); font: 500 0.74rem/1 var(--font);
+    height: 1.66rem; padding: 0 0.72rem; border-radius: 999px; border: 1px solid transparent;
+    background: transparent; color: var(--text-2); font: 500 0.84rem/1 var(--font);
     cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center;
     transition: background 0.14s var(--ease), color 0.14s var(--ease), border-color 0.14s var(--ease);
   }
   .auto-pill-btn:hover:not(:disabled):not(.active) { color: var(--text); }
@@ -813,29 +905,117 @@
   }
   .auto-pill-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-  .parallel-nums { background: transparent; border: none; padding: 0.2rem 0; height: 1.98rem; width: 8.85rem; }
-  .parallel-nums .seg-thumb { width: 1.65rem; left: 0; }
+  .parallel-nums { background: transparent; border: none; padding: 0.2rem 0; height: 2.05rem; width: 9.2rem; }
+  .parallel-nums .seg-thumb { width: 1.72rem; left: 0; }
   .parallel-nums.is-auto .seg-thumb { opacity: 0; pointer-events: none; }
-  .parallel-nums button { width: 1.65rem; height: 1.56rem; margin-right: 0.14rem; font-size: 0.77rem; }
+  .parallel-nums button { width: 1.72rem; height: 1.66rem; margin-right: 0.15rem; font-size: 0.84rem; }
   .parallel-nums button:last-child { margin-right: 0; }
 
   .telemetry-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: nowrap;
     min-height: 1.35rem;
   }
-  .telemetry-left { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
-  .eta-tag { font-size: 0.73rem; color: var(--text-2); white-space: nowrap; }
+  .telemetry-left { display: flex; align-items: center; gap: 0.4rem; flex-wrap: nowrap; min-width: 0; }
+  .eta-tag {
+    font-size: 0.73rem; color: var(--text-2); white-space: nowrap; flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
   .speed-pill {
     font-size: 0.73rem; font-weight: 600; padding: 0.12rem 0.55rem;
     border-radius: 999px; flex-shrink: 0;
     background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-fg);
-    white-space: nowrap;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
   }
 
   .dock-btns { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
-  #startBtn, #stopBtn { min-width: 13.8rem; }
+  .stop-pair { display: flex; align-items: center; gap: 0.45rem; }
+  #startBtn, #stopBtn { min-width: 12.6rem; }
+  #cancelBtn { min-width: 5.4rem; }
   #retryBtn { min-width: 8.5rem; }
   #skipWaitBtn { min-width: 6.8rem; }
+
+  .dock-extras {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap;
+    padding-top: 0.1rem;
+  }
+  .dock-select-group {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.74rem; color: var(--text-2);
+  }
+  .glass-select {
+    height: 1.88rem; min-width: 8.6rem; padding: 0 1.55rem 0 0.72rem; border-radius: 999px;
+    border: 1px solid var(--glass-border); background-color: var(--glass-inset);
+    color: var(--text); font: 500 0.84rem/1 var(--font); cursor: pointer; outline: none;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23999bb0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.5rem center;
+    transition: border-color 0.14s var(--ease), background-color 0.14s var(--ease);
+  }
+  .glass-select:hover { border-color: var(--glass-border-top); }
+  .glass-select:focus { border-color: var(--accent-border); }
+  .glass-select option { background: #14131c; color: #f5f5f8; }
+  [data-theme="light"] .glass-select option { background: #ffffff; color: #111d2b; }
+
+  /* Subtle Clipboard Link Chip on Welcome */
+  .clip-chip {
+    margin-top: 0.68rem; display: flex; align-items: center; justify-content: space-between; gap: 0.55rem;
+    padding: 0.42rem 0.48rem 0.42rem 0.8rem; border-radius: 999px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--accent-fg); font-size: 0.76rem; font-weight: 500;
+  }
+  .clip-chip-main {
+    display: flex; align-items: center; gap: 0.45rem; min-width: 0; flex: 1; cursor: pointer;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  }
+  .clip-chip-main:hover { text-decoration: underline; }
+  .clip-chip-url { color: var(--text-2); font-weight: 400; font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Multi-Game Queue Strip */
+  .queue-strip {
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    padding: 0.48rem 0.85rem; border-radius: 0.9rem; flex-shrink: 0;
+  }
+  .queue-label { font-size: 0.74rem; font-weight: 600; color: var(--accent-fg); white-space: nowrap; }
+  .queue-chips { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .q-chip {
+    display: inline-flex; align-items: center; gap: 0.38rem;
+    height: 1.65rem; padding: 0 0.35rem 0 0.65rem; border-radius: 999px;
+    background: var(--glass-inset); border: 1px solid var(--glass-border);
+    font-size: 0.73rem; color: var(--text); max-width: 17rem;
+  }
+  .q-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .q-chip-count { color: var(--text-3); font-size: 0.69rem; flex-shrink: 0; }
+  .q-chip-del {
+    width: 1.25rem; height: 1.25rem; border-radius: 50%; border: none; background: transparent;
+    color: var(--text-3); cursor: pointer; display: grid; place-items: center; font-size: 0.68rem; flex-shrink: 0;
+  }
+  .q-chip-del:hover { background: var(--err-bg); color: var(--err-fg); }
+
+  /* Custom Liquid Glass Right-Click Context Menu */
+  .ctx-menu {
+    position: fixed; z-index: 85; min-width: 12.8rem; max-width: 17rem;
+    padding: 0.34rem; border-radius: 0.86rem;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-top);
+    box-shadow: var(--float-shadow);
+    display: flex; flex-direction: column; gap: 0.1rem;
+  }
+  .ctx-item {
+    display: flex; align-items: center; gap: 0.55rem; width: 100%;
+    padding: 0.44rem 0.68rem; border: none; border-radius: 0.56rem;
+    background: transparent; color: var(--text);
+    font: 400 0.79rem/1.25 var(--font); text-align: left; cursor: pointer;
+    transition: background 0.1s var(--ease), color 0.1s var(--ease);
+  }
+  .ctx-item:hover:not(:disabled) { background: var(--accent-soft); color: var(--text); }
+  .ctx-item.danger { color: var(--err-fg); }
+  .ctx-item.danger:hover:not(:disabled) { background: var(--err-bg); }
+  .ctx-item:disabled { opacity: 0.38; cursor: not-allowed; }
+  .ctx-item svg { width: 0.88rem; height: 0.88rem; flex-shrink: 0; opacity: 0.82; }
+  .ctx-sep { height: 1px; background: var(--divider); margin: 0.2rem 0.4rem; }
+
+  .modal-actions.stack { flex-direction: column; align-items: stretch; gap: 0.48rem; }
+  .modal-actions.stack .btn { width: 100%; height: 2.3rem; }
 
   .batch-progress { display: flex; flex-direction: column; gap: 0.4rem; }
   .progress-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 1.4rem; }
@@ -843,13 +1023,14 @@
   .progress-meta strong { color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .size-pill {
     font-size: 0.72rem; font-weight: 500; padding: 0.1rem 0.5rem;
-    border-radius: 999px; flex-shrink: 0;
+    border-radius: 999px; flex-shrink: 0; white-space: nowrap;
     background: var(--glass-inset); border: 1px solid var(--divider); color: var(--text-2);
+    font-variant-numeric: tabular-nums;
   }
   .pct-readout {
     min-width: 3.4rem; text-align: right;
     font-size: 1.2rem; font-weight: 600; line-height: 1; flex-shrink: 0;
-    color: var(--accent-fg);
+    color: var(--accent-fg); font-variant-numeric: tabular-nums;
   }
   .pct-readout.idle { color: var(--text-3); font-size: 0.94rem; font-weight: 500; }
   .pct-readout.done { color: var(--ok-fg); }
@@ -860,15 +1041,37 @@
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.20);
   }
   .progress-fill {
-    height: 100%; width: 0%; border-radius: 999px;
+    position: relative; height: 100%; width: 0%; border-radius: 999px;
+    overflow: hidden;
     background: var(--accent-btn-bg);
     box-shadow: 0 0 10px var(--accent-glow), var(--accent-btn-gloss);
     transition: width 0.26s var(--ease);
+  }
+  .progress-fill.active::after {
+    content: ""; position: absolute; inset: 0; width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    will-change: transform;
+    animation: progressSheen 1.45s linear infinite;
+  }
+  .progress-fill.indeterminate {
+    width: 100% !important;
+    background: transparent;
+    box-shadow: none;
+    transition: none;
+  }
+  .progress-fill.indeterminate::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%;
+    border-radius: 999px;
+    background: var(--accent-btn-bg);
+    box-shadow: 0 0 12px var(--accent-glow), var(--accent-btn-gloss);
+    will-change: transform;
+    animation: progressIndeterminate 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
   .progress-fill.done {
     background: linear-gradient(90deg, #16A34A, #4ADE80);
     box-shadow: 0 0 10px rgba(34, 197, 94, 0.32);
   }
+  .progress-fill.done::after { display: none; }
   .mode-caption { font-size: 0.74rem; color: var(--text-3); line-height: 1.4; min-height: 1.05rem; }
 
   /* ==================== 2-PANE WORKSTATION BREAKPOINT (16:9 MAXIMIZED, 21:9, 32:9, 4K, 8K, TRIPLE SCREEN) ==================== */
@@ -907,6 +1110,7 @@
       min-height: 0;
       align-self: start;
       max-height: 100%;
+      overflow-y: auto;
     }
 
     .dock-panel {
@@ -922,7 +1126,13 @@
     .parallel-wrap { width: 100%; justify-content: space-between; padding-left: 0.75rem; }
     #parallelLabel { width: auto; text-align: left; }
     .dock-btns { flex-direction: column; align-items: stretch; }
+    .stop-pair { width: 100%; }
+    .stop-pair #stopBtn { flex: 1; min-width: 0; }
     #startBtn, #stopBtn, #retryBtn, #skipWaitBtn { width: 100%; min-width: 0; }
+    .dock-extras { flex-direction: column; align-items: stretch; gap: 0.42rem; }
+    .dock-select-group { justify-content: space-between; }
+    .telemetry-row { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+    .eta-tag { min-height: 1.05rem; }
   }
 
   /* 2-Column File Grid on Ultrawide / 4K / 32:9 / Triple-Screen */
@@ -933,14 +1143,58 @@
     }
   }
 
-  /* Compact 4:3 / Narrow Window Polish */
+  /* Compact 1-Column / Portrait 4:3 / 720p-900p Window Polish */
+  @media (max-width: 1159px) {
+    .workspace { overflow-y: auto; }
+    .workspace-grid, .workspace-grid.no-extras { flex: 1 0 auto; }
+    .summary-panel { flex-direction: column; align-items: stretch; gap: 0.65rem; padding: 0.82rem 1.02rem; }
+    .game-info { width: 100%; align-items: center; }
+    .summary-actions { width: 100%; flex-wrap: wrap; gap: 0.45rem; }
+    #loadedFolderBtn { flex: 1 1 auto; min-width: 0; max-width: none; justify-content: flex-start; }
+    .extras-panel { max-height: none; overflow: visible; }
+    .files-panel { min-height: 12.5rem; }
+    .dock-top { flex-direction: column; align-items: stretch; gap: 0.62rem; }
+    .controls-inline { justify-content: space-between; width: 100%; }
+    .dock-btns { width: 100%; }
+    .stop-pair { width: 100%; }
+    #startBtn, .stop-pair #stopBtn { flex: 1; min-width: 0; }
+  }
   @media (max-width: 860px) {
     .topbar { padding: 0.45rem 0.75rem 0.1rem; }
     .stage { padding: 0.55rem 0.75rem 0.75rem; }
     .summary-panel { flex-wrap: wrap; }
     .dock-top { gap: 0.55rem; }
-    #startBtn, #stopBtn { width: 100%; }
-    .dock-btns { width: 100%; justify-content: flex-end; }
+    .engine-seg { width: 17.4rem; }
+  }
+  @media (max-width: 680px) {
+    .summary-panel { flex-direction: column; align-items: stretch; gap: 0.65rem; padding: 0.85rem 0.95rem; }
+    .game-info { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .summary-actions { width: 100%; flex-wrap: wrap; gap: 0.4rem; }
+    #loadedFolderBtn { flex: 1 1 100%; max-width: none; justify-content: flex-start; }
+    #openFolderBtn, #openIdmBtn, #newLinkBtn, #queueAddBtn { flex: 1; min-width: 0; }
+    .list-toolbar { padding: 0.55rem 0.75rem; gap: 0.45rem; }
+    .toolbar-toggles { gap: 0.65rem; }
+    #skipExistingToggle, #gameFolderToggle { min-width: 0; }
+    .list-right { width: 100%; }
+    .search-box { flex: 1 1 100%; width: 100%; }
+    #btnSelectMain, #btnSelectUnfinished, #btnSelectAll { flex: 1; width: auto; }
+    .file-row { padding: 0 0.48rem; gap: 0.35rem; }
+    .file-part { width: 5.3rem; }
+    .tag-badge { width: 5.0rem; }
+    .st-badge { width: 8.3rem; }
+    .dock-panel { padding: 0.85rem 0.95rem; }
+    .controls-inline { width: 100%; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+    .engine-seg, .mode-seg { width: 100%; }
+    .parallel-wrap { width: 100%; justify-content: space-between; }
+    #parallelLabel { width: auto; text-align: left; }
+    .dock-btns { flex-direction: column; align-items: stretch; }
+    .stop-pair { width: 100%; }
+    .stop-pair #stopBtn { flex: 1; min-width: 0; }
+    .dock-extras { flex-direction: column; align-items: stretch; gap: 0.4rem; }
+    .dock-select-group { justify-content: space-between; }
+    .telemetry-row { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+    .eta-tag { min-height: 1.05rem; }
+    .welcome-card { padding: 1.5rem 1.25rem; }
   }
 
   /* ==================== MODAL, DROP OVERLAY & LIQUID GLASS TOAST ==================== */
@@ -952,6 +1206,12 @@
   .modal-card {
     width: 100%; max-width: 28rem; padding: 1.65rem 1.7rem 1.45rem;
     box-shadow: var(--float-shadow);
+    background: rgba(14, 13, 24, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  [data-theme="light"] .modal-card {
+    background: rgba(250, 253, 255, 0.95);
   }
   .modal-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
   .modal-icon {
@@ -961,6 +1221,25 @@
   }
   .modal-card h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
   .modal-card p { font-size: 0.83rem; color: var(--text-2); line-height: 1.6; margin-bottom: 1.35rem; }
+  .whatsnew-card { max-width: 30rem; }
+  .whatsnew-card h3 { font-size: 1.12rem; }
+  .whatsnew-meta {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.16rem 0.68rem; border-radius: 999px; margin-bottom: 0.25rem;
+    font-size: 0.78rem; font-weight: 500; font-variant-numeric: tabular-nums;
+    background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-fg);
+  }
+  .whatsnew-list {
+    list-style: disc; padding-left: 1.25rem; margin: 0.85rem 0 1.4rem;
+    display: flex; flex-direction: column; gap: 0.55rem;
+    max-height: 18rem; overflow-y: auto;
+  }
+  .whatsnew-list li { font-size: 0.92rem; line-height: 1.62; color: var(--text); }
+  .whatsnew-list li strong { font-weight: 600; color: var(--text); }
+  .whatsnew-list li code {
+    font-size: 0.84rem; padding: 0.06rem 0.35rem; border-radius: 0.35rem;
+    background: var(--glass-inset); border: 1px solid var(--divider);
+  }
   .modal-actions { display: flex; justify-content: flex-end; gap: 0.55rem; }
   #verifyCancelBtn { min-width: 6.4rem; }
   #verifyProceedBtn { min-width: 12rem; }
@@ -1001,8 +1280,88 @@
     55%  { transform: scale(1.08); }
     100% { transform: scale(1); }
   }
+  @keyframes progressIndeterminate {
+    0%   { transform: translateX(-110%); }
+    100% { transform: translateX(300%); }
+  }
+  @keyframes rowIndeterminate {
+    0%   { transform: translateX(-110%); }
+    100% { transform: translateX(260%); }
+  }
+  @keyframes progressSheen {
+    0%   { transform: translateX(-120%); }
+    100% { transform: translateX(260%); }
+  }
+  @keyframes activePulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.72; }
+  }
 
   .hidden { display: none !important; }
+  /* ==================== UNIFIED CRISP PROMPT TYPOGRAPHY (EN + TH) ====================
+     Floor UI text to >= 0.84rem (12.6px at 15px root) in BOTH languages:
+     - Below 12.5px Windows DirectWrite muddies Prompt's Latin stems AND snaps Thai stacked
+       tone marks (่ ้ ๊ ๋ ์) down into upper vowels (ิ ี ึ ื ั).
+     - Matching EN & TH at the same floor keeps layout rock-steady when switching languages.
+     - Comfortable line-height (1.55) prevents overflow:hidden clipping on Thai marks. */
+  .lang-whisper,
+  .lang-whisper .btn,
+  .lang-whisper .btn.sm,
+  .clip-chip,
+  .how-text,
+  .how-pill,
+  .folder-chip,
+  .folder-meta,
+  .disk-tag,
+  .space-warn,
+  .history-title,
+  .history-meta,
+  .stat-pill,
+  .shelf-title,
+  .shelf-hint,
+  .toggle-row,
+  .search-input,
+  .parallel-wrap,
+  .auto-pill-btn,
+  .eta-tag,
+  .speed-pill,
+  .dock-select-group,
+  .glass-select,
+  .progress-meta,
+  .mode-caption,
+  .queue-label,
+  .q-chip,
+  .ctx-item,
+  .text-link,
+  .toast,
+  .done-banner,
+  .space-banner,
+  .resume-banner,
+  .btn,
+  .btn.sm,
+  .seg button,
+  .pill-btn {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    letter-spacing: 0;
+  }
+  .btn.lg {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .clip-chip-main {
+    padding-block: 0.1rem;
+  }
+  .clip-chip-url {
+    font-size: 0.8rem;
+  }
+  .parallel-nums button {
+    font-size: 0.84rem;
+  }
+  #clearHistoryBtn,
+  #queueClearBtn {
+    font-size: 0.84rem !important;
+  }
 </style>
 </head>
 <body>
@@ -1032,6 +1391,131 @@
     </div>
   </div>
 
+  <!-- Cancel Download Modal (3 clean choices) -->
+  <div class="modal-backdrop hidden" id="cancelModal">
+    <div class="glass modal-card">
+      <div class="modal-head">
+        <div class="modal-icon" style="background:var(--err-bg);border-color:rgba(244,63,94,0.35);color:var(--err-fg)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h3 id="cancelModalTitle">Cancel download?</h3>
+      </div>
+      <p id="cancelModalBody">What should happen to files that have not finished downloading yet?</p>
+      <div class="modal-actions stack">
+        <button class="btn danger" id="cancelDeleteBtn">Delete Unfinished Files</button>
+        <button class="btn" id="cancelKeepBtn">Keep for Later (Pause)</button>
+        <button class="btn ghost" id="cancelContinueBtn">Continue Downloading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Close-While-Downloading Guard Modal -->
+  <div class="modal-backdrop hidden" id="closeModal">
+    <div class="glass modal-card">
+      <div class="modal-head">
+        <div class="modal-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <h3 id="closeModalTitle">Download is still running</h3>
+      </div>
+      <p id="closeModalBody">You can minimize to the system tray to keep downloading quietly, or pause and exit.</p>
+      <div class="modal-actions stack">
+        <button class="btn primary" id="closeTrayBtn">Minimize to Tray</button>
+        <button class="btn danger" id="closeExitBtn">Pause &amp; Exit</button>
+        <button class="btn ghost" id="closeStayBtn">Keep Downloading</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Downloaded File Modal -->
+  <div class="modal-backdrop hidden" id="deleteFileModal">
+    <div class="glass modal-card">
+      <div class="modal-head">
+        <div class="modal-icon" style="background:var(--err-bg);border-color:rgba(244,63,94,0.35);color:var(--err-fg)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>
+          </svg>
+        </div>
+        <h3 id="deleteFileTitle">Delete downloaded file?</h3>
+      </div>
+      <p id="deleteFileBody"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="deleteFileCancelBtn">Cancel</button>
+        <button class="btn danger" id="deleteFileConfirmBtn">Delete File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Queue Another Game Modal -->
+  <div class="modal-backdrop hidden" id="queueModal">
+    <div class="glass modal-card">
+      <div class="modal-head">
+        <div class="modal-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+        </div>
+        <h3 id="queueModalTitle">Queue another game</h3>
+      </div>
+      <p id="queueModalBody">Paste a FuckingFast or FitGirl game link. It will start downloading automatically right after this game finishes.</p>
+      <div class="input-bar" style="margin-bottom:1.1rem">
+        <input id="queueLinkInput" type="text" placeholder="Paste link here..." autocomplete="off" spellcheck="false">
+        <button class="btn sm ghost" id="queuePasteBtn">Paste</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="queueCancelBtn">Cancel</button>
+        <button class="btn primary" id="queueAddConfirmBtn">Add to Queue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancelable Shutdown Countdown Modal -->
+  <div class="modal-backdrop hidden" id="shutdownModal">
+    <div class="glass modal-card">
+      <div class="modal-head">
+        <div class="modal-icon" style="background:var(--err-bg);border-color:rgba(244,63,94,0.35);color:var(--err-fg)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <h3 id="shutdownModalTitle">Shutting down PC</h3>
+      </div>
+      <p id="shutdownModalBody" style="margin-bottom:0.4rem">All downloads finished. Your PC will shut down automatically when the timer ends.</p>
+      <div class="shutdown-timer" id="shutdownTimerText">15s</div>
+      <div class="modal-actions">
+        <button class="btn danger" id="shutdownNowBtn">Shut Down Now</button>
+        <button class="btn primary" id="shutdownCancelBtn">Cancel Shutdown</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- What's New Update Preview Modal -->
+  <div class="modal-backdrop hidden" id="whatsNewModal">
+    <div class="glass modal-card whatsnew-card">
+      <div class="modal-head" style="margin-bottom:0.55rem">
+        <div class="modal-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+          </svg>
+        </div>
+        <h3 id="whatsNewTitle">What's New</h3>
+      </div>
+      <div class="whatsnew-meta" id="whatsNewMeta">v1.1.0 → v1.2.0</div>
+      <ul class="whatsnew-list" id="whatsNewList"></ul>
+      <div class="modal-actions">
+        <button class="btn ghost" id="whatsNewLaterBtn">Later</button>
+        <button class="btn primary" id="whatsNewInstallBtn">Update Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Liquid Glass Context Menu -->
+  <div class="ctx-menu hidden" id="ctxMenu" role="menu"></div>
+
   <div class="app-frame">
     <!-- Refined Frameless Liquid Glass Top Bar (clean mark + title, zero cheesy tagline) -->
     <header class="topbar" id="topbar" data-tauri-drag-region>
@@ -1048,6 +1532,7 @@
           </svg>
         </div>
         <h1 class="brand-title" data-tauri-drag-region>Fitgirl Grabber</h1>
+        <button class="ver-pill" id="verBtn" title="Check for updates">v1.1.0</button>
       </div>
 
       <div class="top-actions">
@@ -1056,6 +1541,10 @@
           <button id="langEnBtn" class="active">EN</button>
           <button id="langThBtn">ไทย</button>
         </div>
+
+        <button class="btn sound-btn" id="soundBtn" title="Completion sound" aria-label="Completion sound">
+          <span id="soundIcon" aria-hidden="true"></span>
+        </button>
 
         <button class="btn theme-btn" id="themeBtn" title="Switch Dark / Light mode" aria-label="Switch Dark / Light mode">
           <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
@@ -1078,6 +1567,20 @@
     </header>
 
     <div class="stage">
+      <div class="banner update hidden" id="updateBanner">
+        <div class="banner-update-main">
+          <span id="updateBannerText">Update available</span>
+          <div class="update-mini-track hidden" id="updateMiniTrack">
+            <div class="update-mini-fill" id="updateMiniFill"></div>
+          </div>
+        </div>
+        <div class="banner-actions" id="updateActions">
+          <button class="btn sm primary" id="updateNowBtn">Update Now</button>
+          <button class="btn sm ghost" id="updateLaterBtn">Later</button>
+          <button class="btn sm ghost" id="updateSkipBtn">Skip</button>
+        </div>
+      </div>
+
       <div class="banner warn hidden" id="idmBanner">
         <span id="idmBannerText">Internet Download Manager (IDM) wasn't found automatically.</span>
         <div class="banner-actions">
@@ -1087,6 +1590,14 @@
 
       <!-- VIEW 1: CLEAN STARTUP SCREEN -->
       <main class="welcome-wrap" id="welcomeView">
+        <div class="resume-card hidden" id="resumeBanner">
+          <span id="resumeBannerText">Unfinished download found</span>
+          <div class="banner-actions">
+            <button class="btn sm primary" id="resumeNowBtn">Resume</button>
+            <button class="btn sm ghost icon-only" id="resumeDismissBtn" title="Dismiss">✕</button>
+          </div>
+        </div>
+
         <section class="glass welcome-card">
           <h2 id="welcomeHeading">Paste a download link</h2>
           <p class="welcome-sub" id="welcomeSub">
@@ -1097,6 +1608,17 @@
             <input id="linkInput" type="text" placeholder="Paste link here or press Ctrl+V..." autocomplete="off" spellcheck="false">
             <button class="btn sm primary" id="pasteBtn">Paste</button>
             <button class="btn sm" id="loadBtn">Load</button>
+          </div>
+
+          <div class="clip-chip hidden" id="clipChip">
+            <div class="clip-chip-main" id="clipChipAction">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              <span id="clipChipText">Link in clipboard · Click to load</span>
+              <span class="clip-chip-url" id="clipChipUrl"></span>
+            </div>
+            <button class="q-chip-del" id="clipChipDismiss" title="Dismiss" aria-label="Dismiss">✕</button>
           </div>
 
           <div class="how-guide">
@@ -1119,6 +1641,10 @@
                 <span id="welcomeFolderText">Downloads</span>
               </button>
               <span class="disk-tag hidden" id="welcomeDiskTag"></span>
+              <button class="doh-pill on" id="dohBtn" title="Bypass ISP DNS blocks using Cloudflare 1.1.1.1">
+                <span class="doh-dot"></span>
+                <span id="dohBtnText">DNS 1.1.1.1</span>
+              </button>
             </div>
           </div>
         </section>
@@ -1146,9 +1672,16 @@
         <div class="banner ok hidden" id="doneBanner">
           <span id="doneBannerText">All files downloaded!</span>
           <div class="banner-actions">
+            <button class="btn sm primary hidden" id="doneExtractBtn">Extract</button>
             <button class="btn sm" id="doneOpenFolderBtn">Open Folder</button>
             <button class="btn sm" id="doneNewLinkBtn">Download Another</button>
           </div>
+        </div>
+
+        <div class="glass queue-strip hidden" id="queueStrip">
+          <span class="queue-label" id="queueStripLabel">Up next:</span>
+          <div class="queue-chips" id="queueChips"></div>
+          <button class="text-link hidden" id="queueClearBtn" style="padding:0.12rem 0.4rem;font-size:0.72rem;">Clear</button>
         </div>
 
         <div class="banner warn hidden" id="spaceBanner">
@@ -1163,11 +1696,12 @@
           <section class="glass summary-panel">
             <div class="game-info">
               <div class="game-title" id="gameTitle">Download Queue</div>
-              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;flex-shrink:0;">
+              <div class="game-meta-row">
                 <span class="count-badge" id="selectedBadge">0 selected</span>
                 <span class="total-size-pill hidden" id="totalSizeBadge"></span>
                 <span class="disk-tag hidden" id="loadedDiskTag"></span>
               </div>
+              <div class="mirror-bar hidden" id="mirrorBar"></div>
             </div>
             <div class="summary-actions">
               <button class="folder-chip" id="loadedFolderBtn" title="Change download folder">
@@ -1178,6 +1712,7 @@
               </button>
               <button class="btn sm" id="openFolderBtn">Folder</button>
               <button class="btn sm ghost" id="openIdmBtn">Open IDM</button>
+              <button class="btn sm ghost" id="queueAddBtn">+ Queue</button>
               <button class="btn sm ghost" id="newLinkBtn">New Link</button>
             </div>
           </section>
@@ -1259,10 +1794,36 @@
 
               <div class="dock-btns">
                 <button class="btn hidden" id="retryBtn">Retry Failed</button>
+                <button class="btn sm ghost hidden" id="clearPausedBtn">Clear Paused</button>
                 <button class="btn hidden" id="skipWaitBtn">Next File →</button>
                 <button class="btn lg primary" id="startBtn">Download Files</button>
-                <button class="btn lg danger hidden" id="stopBtn">Pause</button>
+                <div class="stop-pair hidden" id="stopPair">
+                  <button class="btn lg danger" id="stopBtn">Pause</button>
+                  <button class="btn lg ghost hidden" id="cancelBtn">Cancel</button>
+                </div>
               </div>
+            </div>
+
+            <div class="dock-extras" id="dockExtras">
+              <label class="dock-select-group" id="speedLimitWrap">
+                <span id="speedLimitLabel">Speed limit</span>
+                <select class="glass-select" id="speedLimitSelect">
+                  <option value="0">Unlimited</option>
+                  <option value="5">5 MB/s</option>
+                  <option value="10">10 MB/s</option>
+                  <option value="25">25 MB/s</option>
+                  <option value="50">50 MB/s</option>
+                </select>
+              </label>
+              <label class="dock-select-group">
+                <span id="whenDoneLabel">When done</span>
+                <select class="glass-select" id="whenDoneSelect">
+                  <option value="none">Do nothing</option>
+                  <option value="open_folder">Open folder</option>
+                  <option value="sleep">Sleep PC</option>
+                  <option value="shutdown">Shut down PC</option>
+                </select>
+              </label>
             </div>
 
             <div class="batch-progress">
@@ -1303,6 +1864,8 @@ const listen = tauriApi ? tauriApi.event.listen : async () => {};
 
 const ICON_MOON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 const ICON_SUN  = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+const ICON_VOL_ON  = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+const ICON_VOL_OFF = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
 const ICON_ERR  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
 const ICON_OK   = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>`;
 const ICON_INFO = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
@@ -1345,8 +1908,8 @@ const I18N = {
     parallelLabel: "Files at a time",
     parallelTooltip: "How many files download simultaneously (1-5)",
     changeFolder: "Change Folder",
-    lowSpaceMsg: (need, free, shortBy, est) =>
-      `Not enough free space: needs ${est ? "~" : ""}${need}, ${free} available (short by ${est ? "~" : ""}${shortBy})`,
+    lowSpaceMsg: (need, free, shortBy, est, hasArch) =>
+      `Not enough free space: needs ${est ? "~" : ""}${need}, ${free} available (short by ${est ? "~" : ""}${shortBy})${hasArch ? " · extracting .rar files also needs extra space" : ""}`,
     searchPlaceholder: "Search files (Ctrl+F)...",
     noSearchMatch: "No files match your search.",
     gameOnly: "Game Only",
@@ -1368,9 +1931,9 @@ const I18N = {
     modeBatch: "Fast",
     modeLive: "Fresh Links",
     builtinAutoDesc: (act) => act > 0
-      ? `Auto-optimizing (${act} active) · overlaps next file early for full speed`
-      : "Auto-optimizes parallel files by part size and pre-starts next file early",
-    builtinManualDesc: (n) => `Built-in multi-connection engine · ${n} file${n === 1 ? "" : "s"} at a time (pause & resume anytime)`,
+      ? `Auto mode · downloading ${act} file${act === 1 ? "" : "s"} at once for top speed`
+      : "Automatically adjusts files at once for top speed",
+    builtinManualDesc: (n) => `Downloading ${n} file${n === 1 ? "" : "s"} at a time (pause & resume anytime)`,
     modeBatchDesc: (n) => `Queues all files right away · downloads ${n} file${n === 1 ? "" : "s"} at a time in IDM`,
     modeLiveDesc: (n) => `Gets fresh links as files finish · downloads ${n} file${n === 1 ? "" : "s"} at a time (never expires)`,
     mdmBatchDesc: (n) => `Queues all files right away · downloads ${n} file${n === 1 ? "" : "s"} at a time in MDM`,
@@ -1380,7 +1943,9 @@ const I18N = {
     nextFile: "Next File →",
     selectFiles: "Select Files",
     verifyTitle: "Quick website check needed",
-    verifyBody: "<strong>fuckingfast.co</strong> asked for a quick browser check before releasing these links. Click below to open the verification window once, complete the check if asked, and downloads will start automatically.",
+    verifyBody: (host) => host === "datanodes.to"
+      ? `<strong>datanodes.to</strong> requires a quick human check. Complete the check in the window that opens and the download will start automatically.`
+      : `<strong>${host}</strong> asked for a quick browser check before releasing these links. Click below to open the verification window once, complete the check if asked, and downloads will start automatically.`,
     notNow: "Not Now",
     openVerifyWin: "Open Verification Window",
     ready: "Ready",
@@ -1409,6 +1974,87 @@ const I18N = {
       "In IDM": "In IDM", "In MDM": "In MDM", "Downloading…": "Downloading…", "Completed": "Completed",
       "Failed": "Failed", "Verify needed": "Verify needed",
     },
+    updateCheckTip: "Check for updates",
+    updateAvailable: (ver, sz) => `New version v${ver} is ready${sz ? ` (${sz})` : ""}`,
+    updateNowBtn: "What's New",
+    updateInstallBtn: "Update Now",
+    updateLaterBtn: "Later",
+    updateSkipBtn: "Skip",
+    whatsNewTitle: (ver) => `What's New in v${ver}`,
+    whatsNewFallback: "Bug fixes and general improvements.",
+    updateLaterToast: "Reminder hidden. Click the version number anytime to update.",
+    updateSkipToast: (ver) => `Skipped v${ver}. Click the version number anytime to check again.`,
+    updateChecking: "Checking for updates...",
+    updateUpToDate: (ver) => `You're up to date (v${ver})`,
+    updateDownloading: (pct, done, tot) => `Downloading update... ${pct}%${done && tot ? ` (${done} / ${tot})` : ""}`,
+    updateVerifying: "Checking update file...",
+    updateRestarting: "Installing & restarting...",
+    cancelBtn: "Cancel",
+    clearPausedBtn: "Clear Paused",
+    clearedPausedToast: "Removed unfinished files",
+    cancelledRemovedToast: "Download cancelled and unfinished files removed",
+    cancelModalTitle: "Cancel download?",
+    cancelModalBody: "What should happen to files that have not finished downloading yet?",
+    cancelDeleteBtn: "Delete Unfinished Files",
+    cancelKeepBtn: "Keep for Later (Pause)",
+    cancelContinueBtn: "Continue Downloading",
+    closeModalTitle: "Download is still running",
+    closeModalBody: "You can minimize to the system tray to keep downloading quietly, or pause and exit cleanly.",
+    closeTrayBtn: "Minimize to Tray",
+    closeExitBtn: "Pause & Exit",
+    closeStayBtn: "Keep Downloading",
+    deleteFileTitle: "Delete downloaded file?",
+    deleteFileBody: (name) => `Permanently delete "${name}" from your download folder?`,
+    deleteFileCancelBtn: "Cancel",
+    deleteFileConfirmBtn: "Delete File",
+    deletedFileToast: "File deleted",
+    deletedPartialToast: "Unfinished file removed",
+    queueAddBtn: "+ Queue",
+    queueStripLabel: (n) => `Up next (${n}):`,
+    queueModalTitle: "Queue another game",
+    queueModalBody: "Paste a FuckingFast or FitGirl game link. It will start downloading automatically right after this game finishes.",
+    queueLinkPlaceholder: "Paste link here...",
+    queueAddConfirmBtn: "Add to Queue",
+    queueAddedToast: (title) => `Added "${title}" to queue`,
+    speedLimitLabel: "Speed limit",
+    speedUnlimited: "Unlimited",
+    whenDoneLabel: "When done",
+    whenDoneNone: "Do nothing",
+    whenDoneOpen: "Open folder",
+    whenDoneSleep: "Sleep PC",
+    whenDoneShutdown: "Shut down PC",
+    extractBtn: "Extract",
+    extractStartedToast: "Opened extractor for this archive",
+    clipChipText: "Link in clipboard · Click to load",
+    ctxShowFolder: "Show in Folder",
+    ctxDownloadFile: "Download This File",
+    ctxCopyLink: "Copy Link",
+    ctxCopyName: "Copy Filename",
+    ctxSelect: "Select File",
+    ctxDeselect: "Deselect File",
+    ctxDeletePartial: "Delete Unfinished File",
+    ctxDeleteFile: "Delete Downloaded File",
+    ctxPasteLoad: "Paste & Load",
+    ctxPaste: "Paste",
+    ctxCopy: "Copy",
+    ctxSelectAll: "Select All",
+    ctxClear: "Clear",
+    ctxMoveTop: "Move to Top",
+    ctxRedownload: "Re-download File",
+    soundOnTip: "Completion chime: On (click to mute)",
+    soundOffTip: "Completion chime: Muted (click to enable)",
+    dohOnTip: "ISP DNS Bypass (Cloudflare 1.1.1.1): On",
+    dohOffTip: "ISP DNS Bypass (Cloudflare 1.1.1.1): Off",
+    dohLabel: "DNS 1.1.1.1",
+    resumeFound: (title, done, tot) => `Unfinished download: ${title} (${done}/${tot} done)`,
+    resumeNowBtn: "Resume",
+    shutdownModalTitle: "Shutting down PC",
+    shutdownModalBody: "All downloads finished. Your PC will shut down automatically when the timer ends.",
+    shutdownNowBtn: "Shut Down Now",
+    shutdownCancelBtn: "Cancel Shutdown",
+    shutdownCancelledToast: "Shutdown cancelled",
+    mirrorSwitchedToast: (label) => `Switched mirror to ${label}`,
+    movedTopToast: "Moved file to top of queue",
     errors: {
       ERR_EMPTY_INPUT: "Please paste a download link first.",
       ERR_MISSING_KEY: 'Wrong link copied. Right-click "Filehoster: FuckingFast" and copy the link.',
@@ -1424,12 +2070,12 @@ const I18N = {
       ERR_PAGE_BLOCKED: 'This website blocked automatic access. Right-click "Filehoster: FuckingFast" in your browser and copy the link instead.',
       ERR_PAGE_NOT_FOUND: "That webpage was not found. Check the link and try again.",
       ERR_PAGE_NO_FF: "No FuckingFast download mirror was found on this page.",
-      ERR_IDM_NOT_FOUND: 'IDM was not found on this PC. Click "Locate IDMan.exe" at the top.',
-      ERR_IDM_LAUNCH: "Could not open IDM. Check that Internet Download Manager is installed properly.",
-      ERR_IDM_FAILED: "IDM rejected this file. Check if IDM is running properly and try again.",
-      ERR_MDM_NOT_FOUND: 'Mister Download Manager was not found on this PC. Click "Locate MDM" at the top.',
+      ERR_IDM_NOT_FOUND: "IDM is not installed on this PC. Use Built-in or MDM instead.",
+      ERR_IDM_LAUNCH: "Could not open IDM. Check that IDM is installed properly.",
+      ERR_IDM_FAILED: "IDM rejected this file. Check that IDM is open and try again.",
+      ERR_MDM_NOT_FOUND: "Mister Download Manager (MDM) is not installed on this PC. Use Built-in instead.",
       ERR_MDM_LAUNCH: "Could not open Mister Download Manager. Check that MDM is installed properly.",
-      ERR_MDM_FAILED: "Mister Download Manager rejected this file. Check if MDM is running properly and try again.",
+      ERR_MDM_FAILED: "Mister Download Manager rejected this file. Check that MDM is open and try again.",
       ERR_FOLDER_CREATE: "Could not create the download folder. Try choosing another folder.",
       ERR_FOLDER_OPEN: "Could not open the download folder.",
       ERR_BUSY: "A download is already running. Wait for it to finish or click Stop first.",
@@ -1442,6 +2088,13 @@ const I18N = {
       ERR_RATE_LIMIT: "The file host is temporarily limiting requests. Wait a moment and try again.",
       ERR_CLIPBOARD_WRITE: "Could not copy to clipboard.",
       ERR_EXPORT_FAILED: "Could not save the .txt file. Try another location.",
+      ERR_UPDATE_NETWORK: "Could not reach GitHub to check for updates. Try again later.",
+      ERR_UPDATE_READONLY: "This folder is read-only. Download the update from GitHub or move the app to a writable folder.",
+      ERR_UPDATE_HASH_MISMATCH: "Update verification failed (file checksum mismatch). Please try again.",
+      ERR_UPDATE_FAILED: "Could not install the update automatically. Try downloading it from GitHub.",
+      ERR_ARCHIVER_NOT_FOUND: "WinRAR or 7-Zip was not found on this PC.",
+      ERR_EXTRACT_FAILED: "Could not find an archive (.rar / .7z / .zip) to extract yet.",
+      ERR_DELETE_FAILED: "Could not delete the file. Make sure it is not open in another program.",
       ERR_GENERIC: "Something went wrong. Please try again.",
     },
   },
@@ -1481,8 +2134,8 @@ const I18N = {
     parallelLabel: "โหลดพร้อมกัน",
     parallelTooltip: "จำนวนไฟล์ที่ดาวน์โหลดพร้อมกันทีละกี่ไฟล์ (1-5 ไฟล์)",
     changeFolder: "เปลี่ยนโฟลเดอร์",
-    lowSpaceMsg: (need, free, shortBy, est) =>
-      `พื้นที่ว่างไม่พอ: ต้องใช้ ${est ? "~" : ""}${need} แต่เหลือ ${free} (ขาดอีก ${est ? "~" : ""}${shortBy})`,
+    lowSpaceMsg: (need, free, shortBy, est, hasArch) =>
+      `พื้นที่ว่างไม่พอ: ต้องใช้ ${est ? "~" : ""}${need} แต่เหลือ ${free} (ขาดอีก ${est ? "~" : ""}${shortBy})${hasArch ? " · แตกไฟล์ .rar ต้องเผื่อพื้นที่เพิ่มด้วย" : ""}`,
     searchPlaceholder: "ค้นหาไฟล์ (Ctrl+F)...",
     noSearchMatch: "ไม่พบไฟล์ที่ตรงกับคำค้นหา",
     gameOnly: "เฉพาะตัวเกม",
@@ -1496,17 +2149,17 @@ const I18N = {
     exportedToast: (n) => `บันทึกลิงก์ ${n} รายการเป็นไฟล์ .txt แล้ว`,
     tagGame: "ตัวเกม",
     tagOptional: "ไฟล์เสริม",
-    engineBuiltin: "ในตัว",
+    engineBuiltin: "โหลดในแอป",
     engineIdm: "IDM",
     engineMdm: "MDM",
-    engineTooltip: "ใช้ระบบโหลดความเร็วสูงในตัว, Mister Download Manager (MDM) หรือ IDM",
+    engineTooltip: "ใช้ตัวโหลดในแอป, Mister Download Manager (MDM) หรือ IDM",
     autoLabel: "อัตโนมัติ",
     modeBatch: "โหลดเร็ว",
     modeLive: "ลิงก์ใหม่ตลอด",
     builtinAutoDesc: (act) => act > 0
-      ? `ปรับอัตโนมัติ (กำลังโหลด ${act} ไฟล์) · เตรียมไฟล์ถัดไปล่วงหน้าให้เต็มสปีด`
-      : "ปรับจำนวนไฟล์อัตโนมัติตามขนาดพาร์ท และเริ่มไฟล์ถัดไปล่วงหน้าไม่ให้สปีดตก",
-    builtinManualDesc: (n) => `โหลดความเร็วสูงในตัว · พร้อมกันทีละ ${n} ไฟล์ (หยุดพักและโหลดต่อได้ตลอด)`,
+      ? `โหมดอัตโนมัติ · กำลังโหลด ${act} ไฟล์พร้อมกันให้เต็มสปีด`
+      : "ปรับจำนวนไฟล์ที่โหลดพร้อมกันให้อัตโนมัติเพื่อความเร็วสูงสุด",
+    builtinManualDesc: (n) => `โหลดพร้อมกันทีละ ${n} ไฟล์ (หยุดพักและโหลดต่อได้ตลอด)`,
     modeBatchDesc: (n) => `ส่งทุกไฟล์เข้าคิว IDM ทันที · โหลดพร้อมกันทีละ ${n} ไฟล์`,
     modeLiveDesc: (n) => `ดึงลิงก์ใหม่เมื่อโหลดเสร็จ · โหลดพร้อมกันทีละ ${n} ไฟล์ (ลิงก์ไม่หมดอายุ)`,
     mdmBatchDesc: (n) => `ส่งทุกไฟล์เข้าคิว MDM ทันที · โหลดพร้อมกันทีละ ${n} ไฟล์`,
@@ -1516,7 +2169,9 @@ const I18N = {
     nextFile: "ไฟล์ถัดไป →",
     selectFiles: "กรุณาเลือกไฟล์",
     verifyTitle: "ต้องยืนยันตัวตนกับเว็บสักครู่",
-    verifyBody: "เว็บ <strong>fuckingfast.co</strong> ขอตรวจสอบเบราว์เซอร์ก่อนให้ลิงก์ดาวน์โหลด กดปุ่มด้านล่างเพื่อเปิดหน้าต่างยืนยันหนึ่งครั้ง หากมีหน้าให้ยืนยันก็กดผ่านได้เลย แล้วโปรแกรมจะเริ่มโหลดให้อัตโนมัติ",
+    verifyBody: (host) => host === "datanodes.to"
+      ? `เว็บ <strong>datanodes.to</strong> ต้องยืนยันตัวตนสั้นๆ กดปุ่มด้านล่างแล้วยืนยันตัวตนในหน้าต่างที่เปิดขึ้น โปรแกรมจะเริ่มโหลดให้อัตโนมัติ`
+      : `เว็บ <strong>${host}</strong> ขอตรวจสอบเบราว์เซอร์ก่อนให้ลิงก์ดาวน์โหลด กดปุ่มด้านล่างเพื่อเปิดหน้าต่างยืนยันหนึ่งครั้ง หากมีหน้าให้ยืนยันก็กดผ่านได้เลย แล้วโปรแกรมจะเริ่มโหลดให้อัตโนมัติ`,
     notNow: "ไว้ทีหลัง",
     openVerifyWin: "เปิดหน้าต่างยืนยันตัวตน",
     ready: "พร้อมใช้งาน",
@@ -1545,6 +2200,87 @@ const I18N = {
       "In IDM": "เข้า IDM แล้ว", "In MDM": "เข้า MDM แล้ว", "Downloading…": "กำลังโหลด…", "Completed": "เสร็จสิ้น",
       "Failed": "ล้มเหลว", "Verify needed": "รอยืนยัน",
     },
+    updateCheckTip: "ตรวจสอบอัปเดต",
+    updateAvailable: (ver, sz) => `มีเวอร์ชันใหม่ v${ver} แล้ว${sz ? ` (${sz})` : ""}`,
+    updateNowBtn: "ดูว่ามีอะไรใหม่",
+    updateInstallBtn: "อัปเดตเลย",
+    updateLaterBtn: "ไว้ทีหลัง",
+    updateSkipBtn: "ข้ามไปก่อน",
+    whatsNewTitle: (ver) => `มีอะไรใหม่ใน v${ver}`,
+    whatsNewFallback: "ปรับปรุงประสิทธิภาพและแก้บั๊กทั่วไป",
+    updateLaterToast: "ซ่อนไว้ให้แล้ว กดเลขเวอร์ชั่นด้านบนเพื่ออัปเดตทีหลังได้ตลอด",
+    updateSkipToast: (ver) => `ข้ามเวอร์ชัน v${ver} แล้ว กดเลขเวอร์ชั่นเพื่อเช็คใหม่ได้ตลอด`,
+    updateChecking: "กำลังตรวจสอบอัปเดต...",
+    updateUpToDate: (ver) => `ใช้เวอร์ชันล่าสุดอยู่แล้ว (v${ver})`,
+    updateDownloading: (pct, done, tot) => `กำลังโหลดอัปเดต... ${pct}%${done && tot ? ` (${done} / ${tot})` : ""}`,
+    updateVerifying: "กำลังเช็คไฟล์อัปเดต...",
+    updateRestarting: "กำลังติดตั้งและเปิดโปรแกรมใหม่...",
+    cancelBtn: "ยกเลิก",
+    clearPausedBtn: "ลบไฟล์ค้าง",
+    clearedPausedToast: "ลบไฟล์ที่ยังโหลดไม่เสร็จเรียบร้อยแล้ว",
+    cancelledRemovedToast: "ยกเลิกและลบไฟล์ที่ยังโหลดไม่เสร็จแล้ว",
+    cancelModalTitle: "ยกเลิกการดาวน์โหลด?",
+    cancelModalBody: "ต้องการจัดการไฟล์ที่ยังดาวน์โหลดไม่เสร็จอย่างไร?",
+    cancelDeleteBtn: "ลบไฟล์ที่ยังโหลดไม่เสร็จ",
+    cancelKeepBtn: "เก็บไว้โหลดต่อทีหลัง (พักไว้)",
+    cancelContinueBtn: "ดาวน์โหลดต่อ",
+    closeModalTitle: "กำลังดาวน์โหลดอยู่",
+    closeModalBody: "คุณสามารถย่อลงถาดระบบ (System Tray) เพื่อโหลดต่อเงียบๆ หรือพักไว้แล้วปิดโปรแกรมได้เลย",
+    closeTrayBtn: "ย่อลงถาดระบบ",
+    closeExitBtn: "พักแล้วปิดโปรแกรม",
+    closeStayBtn: "อยู่หน้านี้ต่อ",
+    deleteFileTitle: "ลบไฟล์ที่ดาวน์โหลดแล้ว?",
+    deleteFileBody: (name) => `ต้องการลบไฟล์ "${name}" ออกจากโฟลเดอร์ดาวน์โหลดถาวรหรือไม่?`,
+    deleteFileCancelBtn: "ยกเลิก",
+    deleteFileConfirmBtn: "ลบไฟล์",
+    deletedFileToast: "ลบไฟล์เรียบร้อยแล้ว",
+    deletedPartialToast: "ลบไฟล์ที่ค้างอยู่เรียบร้อยแล้ว",
+    queueAddBtn: "+ คิวเกมอื่น",
+    queueStripLabel: (n) => `คิวถัดไป (${n}):`,
+    queueModalTitle: "เพิ่มเกมเข้าคิวถัดไป",
+    queueModalBody: "วางลิงก์ FuckingFast หรือหน้าเว็บเกม FitGirl เมื่อเกมนี้โหลดเสร็จ โปรแกรมจะเริ่มโหลดเกมถัดไปให้อัตโนมัติ",
+    queueLinkPlaceholder: "วางลิงก์ที่นี่...",
+    queueAddConfirmBtn: "เพิ่มเข้าคิว",
+    queueAddedToast: (title) => `เพิ่ม "${title}" เข้าคิวเรียบร้อยแล้ว`,
+    speedLimitLabel: "จำกัดความเร็ว",
+    speedUnlimited: "ไม่จำกัด",
+    whenDoneLabel: "เมื่อโหลดเสร็จ",
+    whenDoneNone: "ไม่ทำอะไร",
+    whenDoneOpen: "เปิดโฟลเดอร์",
+    whenDoneSleep: "พักเครื่อง (Sleep)",
+    whenDoneShutdown: "ปิดเครื่อง (Shut down)",
+    extractBtn: "แตกไฟล์",
+    extractStartedToast: "เปิดโปรแกรมแตกไฟล์เรียบร้อยแล้ว",
+    clipChipText: "พบลิงก์ในคลิปบอร์ด · กดเพื่อโหลด",
+    ctxShowFolder: "เปิดตำแหน่งไฟล์",
+    ctxDownloadFile: "ดาวน์โหลดไฟล์นี้",
+    ctxCopyLink: "คัดลอกลิงก์",
+    ctxCopyName: "คัดลอกชื่อไฟล์",
+    ctxSelect: "เลือกไฟล์นี้",
+    ctxDeselect: "ยกเลิกการเลือก",
+    ctxDeletePartial: "ลบไฟล์ที่ค้างอยู่",
+    ctxDeleteFile: "ลบไฟล์ที่โหลดแล้ว",
+    ctxPasteLoad: "วางและโหลดทันที",
+    ctxPaste: "วาง",
+    ctxCopy: "คัดลอก",
+    ctxSelectAll: "เลือกทั้งหมด",
+    ctxClear: "ล้างข้อความ",
+    ctxMoveTop: "เลื่อนไปคิวแรก",
+    ctxRedownload: "ดาวน์โหลดไฟล์นี้ใหม่",
+    soundOnTip: "เสียงแจ้งเตือนเมื่อโหลดเสร็จ: เปิด (กดเพื่อปิด)",
+    soundOffTip: "เสียงแจ้งเตือนเมื่อโหลดเสร็จ: ปิด (กดเพื่อเปิด)",
+    dohOnTip: "เลี่ยงบล็อก DNS เน็ตไทย (Cloudflare 1.1.1.1): เปิดอยู่",
+    dohOffTip: "เลี่ยงบล็อก DNS เน็ตไทย (Cloudflare 1.1.1.1): ปิดอยู่",
+    dohLabel: "DNS 1.1.1.1",
+    resumeFound: (title, done, tot) => `พบรายการที่โหลดค้างไว้: ${title} (เสร็จแล้ว ${done}/${tot})`,
+    resumeNowBtn: "โหลดต่อเลย",
+    shutdownModalTitle: "กำลังจะปิดเครื่อง",
+    shutdownModalBody: "ดาวน์โหลดครบทั้งหมดแล้ว เครื่องจะปิดอัตโนมัติเมื่อครบเวลา",
+    shutdownNowBtn: "ปิดเครื่องเลย",
+    shutdownCancelBtn: "ยกเลิกการปิดเครื่อง",
+    shutdownCancelledToast: "ยกเลิกการปิดเครื่องแล้ว",
+    mirrorSwitchedToast: (label) => `เปลี่ยนเซิร์ฟเวอร์สำรองเป็น ${label} แล้ว`,
+    movedTopToast: "เลื่อนไฟล์ไปคิวแรกแล้ว",
     errors: {
       ERR_EMPTY_INPUT: "กรุณาวางลิงก์ดาวน์โหลดก่อน",
       ERR_MISSING_KEY: 'ลิงก์ยังไม่ถูกต้อง ให้คลิกขวาที่ "Filehoster: FuckingFast" แล้วเลือกคัดลอกลิงก์',
@@ -1560,12 +2296,12 @@ const I18N = {
       ERR_PAGE_BLOCKED: 'เว็บนี้ป้องกันการดึงข้อมูลอัตโนมัติ ให้คลิกขวาที่ "Filehoster: FuckingFast" ในเบราว์เซอร์แล้วคัดลอกลิงก์มาวางแทน',
       ERR_PAGE_NOT_FOUND: "ไม่พบหน้าเว็บนี้ กรุณาตรวจสอบลิงก์แล้วลองใหม่อีกครั้ง",
       ERR_PAGE_NO_FF: "ไม่พบลิงก์ดาวน์โหลด FuckingFast ในหน้าเว็บนี้",
-      ERR_IDM_NOT_FOUND: 'ไม่พบโปรแกรม IDM ในเครื่อง กดปุ่ม "เลือกไฟล์ IDMan.exe" ด้านบนได้เลย',
+      ERR_IDM_NOT_FOUND: "ไม่พบโปรแกรม IDM ในเครื่อง แนะนำใช้ โหลดในแอป หรือ MDM แทนนะ",
       ERR_IDM_LAUNCH: "เปิดโปรแกรม IDM ไม่สำเร็จ ตรวจสอบว่าติดตั้ง IDM ไว้เรียบร้อยแล้ว",
-      ERR_IDM_FAILED: "IDM ไม่สามารถรับไฟล์นี้ได้ ลองตรวจสอบโปรแกรม IDM แล้วลองใหม่อีกครั้ง",
-      ERR_MDM_NOT_FOUND: 'ไม่พบโปรแกรม Mister Download Manager ในเครื่อง กดปุ่ม "เลือกไฟล์ MDM" ด้านบนได้เลย',
+      ERR_IDM_FAILED: "IDM ไม่สามารถรับไฟล์นี้ได้ ลองเปิดโปรแกรม IDM แล้วลองใหม่อีกครั้ง",
+      ERR_MDM_NOT_FOUND: "ไม่พบโปรแกรม MDM ในเครื่อง แนะนำใช้ โหลดในแอป แทนนะ",
       ERR_MDM_LAUNCH: "เปิดโปรแกรม Mister Download Manager ไม่สำเร็จ ตรวจสอบว่าติดตั้ง MDM ไว้เรียบร้อยแล้ว",
-      ERR_MDM_FAILED: "Mister Download Manager ไม่สามารถรับไฟล์นี้ได้ ลองตรวจสอบโปรแกรม MDM แล้วลองใหม่อีกครั้ง",
+      ERR_MDM_FAILED: "Mister Download Manager ไม่สามารถรับไฟล์นี้ได้ ลองเปิดโปรแกรม MDM แล้วลองใหม่อีกครั้ง",
       ERR_FOLDER_CREATE: "สร้างโฟลเดอร์สำหรับเก็บไฟล์ไม่ได้ ลองเลือกโฟลเดอร์อื่นดูนะ",
       ERR_FOLDER_OPEN: "เปิดโฟลเดอร์ดาวน์โหลดไม่สำเร็จ",
       ERR_BUSY: "กำลังดาวน์โหลดอยู่ กรุณารอให้เสร็จหรือกด หยุด ก่อน",
@@ -1578,17 +2314,27 @@ const I18N = {
       ERR_RATE_LIMIT: "เว็บฝากไฟล์จำกัดจำนวนคำขอชั่วคราว รอสักครู่แล้วลองใหม่อีกครั้ง",
       ERR_CLIPBOARD_WRITE: "คัดลอกลงคลิปบอร์ดไม่สำเร็จ",
       ERR_EXPORT_FAILED: "บันทึกไฟล์ .txt ไม่สำเร็จ ลองเลือกตำแหน่งอื่น",
+      ERR_UPDATE_NETWORK: "เชื่อมต่อ GitHub เพื่อเช็คอัปเดตไม่ได้ ลองใหม่อีกครั้งภายหลัง",
+      ERR_UPDATE_READONLY: "โฟลเดอร์นี้เขียนทับไม่ได้ ลองย้ายโปรแกรมไปไว้โฟลเดอร์อื่น หรือโหลดเวอร์ชันใหม่จาก GitHub",
+      ERR_UPDATE_HASH_MISMATCH: "ไฟล์อัปเดตไม่สมบูรณ์ (ตรวจสอบความถูกต้องไม่ผ่าน) กรุณาลองใหม่อีกครั้ง",
+      ERR_UPDATE_FAILED: "อัปเดตอัตโนมัติไม่สำเร็จ ลองโหลดไฟล์ใหม่จากหน้า GitHub แทนได้เลย",
+      ERR_ARCHIVER_NOT_FOUND: "ไม่พบโปรแกรม WinRAR หรือ 7-Zip ในเครื่อง",
+      ERR_EXTRACT_FAILED: "ยังไม่พบไฟล์บีบอัด (.rar / .7z / .zip) สำหรับแตกไฟล์",
+      ERR_DELETE_FAILED: "ลบไฟล์ไม่สำเร็จ ตรวจสอบว่าไฟล์ไม่ได้ถูกเปิดใช้งานอยู่ในโปรแกรมอื่น",
       ERR_GENERIC: "เกิดข้อผิดพลาดบางอย่าง กรุณาลองใหม่อีกครั้ง",
     },
   },
 };
 
 let state = {
+  appVersion: "1.1.0",
   theme: "dark", lang: "en", langPrompted: false, saveDir: "", effectiveSaveDir: "",
   freeSpaceBytes: 0, freeSpaceText: "", sizeEstimated: false,
   gameSubfolder: true, simultaneous: 2, autoConcurrency: true,
-  activeParallel: 0, engine: "builtin", idmFound: true, mdmFound: true, skipExisting: true,
-  mode: "batch", title: "", items: [], history: [], busy: false, monitoring: false,
+  speedLimitMbps: 0, whenDone: "none", dohEnabled: true, soundEnabled: true, archiverFound: false, hasExtractable: false,
+  activeMirror: "", mirrors: [],
+  activeParallel: 0, activeConnections: 0, engine: "builtin", idmFound: true, mdmFound: true, skipExisting: true,
+  mode: "batch", title: "", items: [], history: [], gameQueue: [], interruptedSession: null, updateInfo: null, busy: false, monitoring: false,
   finishedOk: false, canSkipWait: false, verificationPrompt: false, progressDone: 0,
   progressTotal: 0, batchDownloaded: 0, batchTotal: 0, batchSizeText: "", batchPercent: 0,
   speedText: "", failedIndices: [], statusText: "Ready", etaText: "",
@@ -1600,6 +2346,39 @@ let toastTimer = null;
 let dockRaf = null;
 let extrasGroupsCache = [];
 let spaceDismissedKey = "";
+let updateBannerHidden = false;
+let updateInstalling = false;
+let pendingDeleteIdx = null;
+let detectedClipLink = "";
+let dismissedClipLink = "";
+let shutdownTimerHandle = null;
+let shutdownSecsLeft = 0;
+
+function playCompletionChime() {
+  if (!state.soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    const now = ctx.currentTime;
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      const t0 = now + i * 0.085;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.06, t0 + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.45);
+    });
+    setTimeout(() => ctx.close().catch(() => {}), 900);
+  } catch {}
+}
 
 function fixThaiKerning(s) {
   return typeof s === "string" ? s.replace(/([์่้๊๋])([โไใ])/g, "$1\u200A$2") : s;
@@ -1610,7 +2389,12 @@ function tr(k) {
   return state.lang === "th" ? fixThaiKerning(val) : val;
 }
 function translateStatus(t) {
-  const res = (t && ((I18N[state.lang] || I18N.en).statusMap || {})[t]) || t || "";
+  if (!t) return "";
+  if (state.lang === "th") {
+    const rm = String(t).match(/^Retrying \((\d+)\/(\d+)\)…$/);
+    if (rm) return fixThaiKerning(`กำลังลองใหม่ (${rm[1]}/${rm[2]})…`);
+  }
+  const res = ((I18N[state.lang] || I18N.en).statusMap || {})[t] || t || "";
   return state.lang === "th" ? fixThaiKerning(res) : res;
 }
 
@@ -1637,6 +2421,7 @@ function formatError(raw) {
   else if (low.includes("expired") || low.includes("does not exist")) mapped = errs.ERR_PASTE_EXPIRED;
   else if (low.includes("connect") || low.includes("network") || low.includes("dns") || low.includes("timed out")) mapped = errs.ERR_PASTE_NETWORK;
   else if (low.includes("no downloadable")) mapped = errs.ERR_NO_LINKS;
+  else if (low.includes("mister download manager") || low.includes("mdm")) mapped = errs.ERR_MDM_NOT_FOUND;
   else if (low.includes("idman") || low.includes("download manager")) mapped = errs.ERR_IDM_NOT_FOUND;
   else if (low.includes("rate limit") || low.includes("429")) mapped = errs.ERR_RATE_LIMIT;
   else if (low.includes("already downloaded")) mapped = errs.ERR_ALL_DOWNLOADED(clean.match(/\d+/)?.[0] || "");
@@ -1654,12 +2439,16 @@ function translateBackendStatusLine(text) {
   let out = text;
   if (text === "Ready") out = "พร้อมใช้งาน";
   else if (text === "Stopping...") out = "กำลังหยุดการทำงาน...";
+  else if (text === "Cancelling...") out = "กำลังยกเลิกการดาวน์โหลด...";
+  else if (text === "Cancelled · unfinished files removed") out = "ยกเลิกแล้ว · ลบไฟล์ที่ยังโหลดไม่เสร็จเรียบร้อย";
   else if (text === "Website verification needed to continue") out = "ต้องยืนยันตัวตนกับเว็บไซต์เพื่อดำเนินการต่อ";
+  else if (text === "Complete the check in the DataNodes window to start downloading...") out = "กดยืนยันตัวตนในหน้าต่าง DataNodes แล้วโปรแกรมจะเริ่มโหลดให้อัตโนมัติ...";
   else if (text === "Complete the check in the verification window to continue...") out = "กรุณายืนยันตัวตนในหน้าต่างที่เปิดขึ้นมาเพื่อดำเนินการต่อ...";
   else if (text === "Rate limited, slowing down slightly...") out = "เว็บจำกัดความเร็วชั่วคราว กำลังชะลอความเร็วเล็กน้อย...";
   else {
     let m = text.match(/^Ready • (\d+) files found$/);
     if (m) out = `พร้อมโหลด • พบ ${m[1]} ไฟล์`;
+    else if ((m = text.match(/^Starting next queued game \((\d+) files\)\.\.\.$/))) out = `กำลังเริ่มโหลดเกมถัดไปในคิว (${m[1]} ไฟล์)...`;
     else if ((m = text.match(/^Getting download links \((\d+) files\)\.\.\.$/))) out = `กำลังดึงลิงก์ดาวน์โหลด (${m[1]} ไฟล์)...`;
     else if ((m = text.match(/^Sent (\d+) of (\d+) to (IDM|MDM)$/))) out = `ส่งเข้า ${m[3]} แล้ว ${m[1]} จาก ${m[2]} ไฟล์`;
     else if ((m = text.match(/^Downloading in (IDM|MDM) · (\d+) of (\d+) completed$/))) out = `กำลังโหลดใน ${m[1]} · เสร็จแล้ว ${m[2]} จาก ${m[3]} ไฟล์`;
@@ -1721,7 +2510,15 @@ function applyLangStatic() {
   const themeTip = tr("themeTooltip");
   $("themeBtn").title = themeTip;
   $("themeBtn").setAttribute("aria-label", themeTip);
+  $("verBtn").title = tr("updateCheckTip");
+  $("updateNowBtn").textContent = tr("updateNowBtn");
+  $("updateLaterBtn").textContent = tr("updateLaterBtn");
+  $("updateSkipBtn").textContent = tr("updateSkipBtn");
+  $("whatsNewLaterBtn").textContent = tr("updateLaterBtn");
+  $("whatsNewInstallBtn").textContent = tr("updateInstallBtn");
+  if (!$("whatsNewModal").classList.contains("hidden")) renderWhatsNewModal();
   syncManagerChrome();
+  renderUpdateBanner();
   $("dropOverlay").textContent = tr("dropText");
   $("welcomeHeading").textContent = tr("welcomeHeading");
   $("welcomeSub").innerHTML = tr("welcomeSub");
@@ -1756,11 +2553,51 @@ function applyLangStatic() {
   $("modeBatch").textContent = tr("modeBatch");
   $("modeLive").textContent = tr("modeLive");
   $("stopBtn").textContent = state.engine === "builtin" ? tr("pause") : tr("stop");
+  $("cancelBtn").textContent = tr("cancelBtn");
+  $("clearPausedBtn").textContent = tr("clearPausedBtn");
   $("skipWaitBtn").textContent = tr("nextFile");
+  $("doneExtractBtn").textContent = tr("extractBtn");
+  $("queueAddBtn").textContent = tr("queueAddBtn");
+  $("clipChipText").textContent = tr("clipChipText");
+  $("speedLimitLabel").textContent = tr("speedLimitLabel");
+  $("speedLimitSelect").options[0].textContent = tr("speedUnlimited");
+  $("whenDoneLabel").textContent = tr("whenDoneLabel");
+  $("whenDoneSelect").options[0].textContent = tr("whenDoneNone");
+  $("whenDoneSelect").options[1].textContent = tr("whenDoneOpen");
+  $("whenDoneSelect").options[2].textContent = tr("whenDoneSleep");
+  $("whenDoneSelect").options[3].textContent = tr("whenDoneShutdown");
+  $("cancelModalTitle").textContent = tr("cancelModalTitle");
+  $("cancelModalBody").textContent = tr("cancelModalBody");
+  $("cancelDeleteBtn").textContent = tr("cancelDeleteBtn");
+  $("cancelKeepBtn").textContent = tr("cancelKeepBtn");
+  $("cancelContinueBtn").textContent = tr("cancelContinueBtn");
+  $("closeModalTitle").textContent = tr("closeModalTitle");
+  $("closeModalBody").textContent = tr("closeModalBody");
+  $("closeTrayBtn").textContent = tr("closeTrayBtn");
+  $("closeExitBtn").textContent = tr("closeExitBtn");
+  $("closeStayBtn").textContent = tr("closeStayBtn");
+  $("deleteFileTitle").textContent = tr("deleteFileTitle");
+  $("deleteFileCancelBtn").textContent = tr("deleteFileCancelBtn");
+  $("deleteFileConfirmBtn").textContent = tr("deleteFileConfirmBtn");
+  $("queueModalTitle").textContent = tr("queueModalTitle");
+  $("queueModalBody").textContent = tr("queueModalBody");
+  $("queueLinkInput").placeholder = tr("queueLinkPlaceholder");
+  $("queuePasteBtn").textContent = tr("paste");
+  $("queueCancelBtn").textContent = tr("deleteFileCancelBtn");
+  $("queueAddConfirmBtn").textContent = tr("queueAddConfirmBtn");
+  $("dohBtnText").textContent = tr("dohLabel");
+  $("resumeNowBtn").textContent = tr("resumeNowBtn");
+  $("shutdownModalTitle").textContent = tr("shutdownModalTitle");
+  $("shutdownModalBody").textContent = tr("shutdownModalBody");
+  $("shutdownNowBtn").textContent = tr("shutdownNowBtn");
+  $("shutdownCancelBtn").textContent = tr("shutdownCancelBtn");
+  syncSoundAndDohButtons();
   $("verifyTitle").textContent = tr("verifyTitle");
-  $("verifyBody").innerHTML = tr("verifyBody");
+  const verifyHost = state.activeMirror === "datanodes" ? "datanodes.to" : (state.activeMirror === "filekeeper" ? "filekeeper.net" : "fuckingfast.co");
+  $("verifyBody").innerHTML = tr("verifyBody")(verifyHost);
   $("verifyCancelBtn").textContent = tr("notNow");
   $("verifyProceedBtn").textContent = tr("openVerifyWin");
+  $("queueClearBtn").textContent = tr("clearHistory");
 }
 
 /* True 32-bit float WebGL backdrop rendered ONCE at native screen resolution with exact +-0.5/255
@@ -1970,11 +2807,13 @@ function updateSizeAndSpaceIndicators() {
   $("spaceBanner").classList.toggle("hidden", !showBanner);
   if (showBanner) {
     const shortBy = Math.max(1, needBytes - freeBytes);
+    const hasArch = state.items.some((it) => selected.has(it.idx) && /\.(rar|7z|zip)$/i.test(it.filename));
     const msg = tr("lowSpaceMsg")(
       formatBytesClient(needBytes),
       state.freeSpaceText || formatBytesClient(freeBytes),
       formatBytesClient(shortBy),
-      Boolean(state.sizeEstimated)
+      Boolean(state.sizeEstimated),
+      hasArch
     );
     $("spaceBannerText").textContent = state.lang === "th" ? fixThaiKerning(msg) : msg;
   }
@@ -2044,10 +2883,13 @@ function renderHistory() {
   for (const entry of list) {
     const row = document.createElement("div");
     row.className = "history-item";
+    const sizeStr = entry.totalBytes > 0 ? ` · ${formatBytesClient(entry.totalBytes)}` : "";
+    const dotHtml = entry.downloadedComplete ? `<span class="history-dot" title="Downloaded"></span>` : "";
     row.innerHTML =
       `<div class="history-main">` +
+        dotHtml +
         `<span class="history-name">${escapeHtml(entry.title || tr("queueFallbackTitle"))}</span>` +
-        `<span class="history-meta">${escapeHtml(tr("historyFiles")(entry.fileCount || 0))}</span>` +
+        `<span class="history-meta">${escapeHtml(tr("historyFiles")(entry.fileCount || 0) + sizeStr)}</span>` +
       `</div>` +
       `<button class="history-del" title="Remove" aria-label="Remove">✕</button>`;
     row.onclick = (e) => {
@@ -2080,10 +2922,42 @@ function syncManagerChrome() {
   $("openIdmBtn").textContent = isMdm ? tr("openMdmBtn") : tr("openIdmBtn");
 }
 
+function renderUpdateBanner() {
+  const info = state.updateInfo;
+  const verBtn = $("verBtn");
+  const curVer = state.appVersion || "1.1.0";
+  if (info && info.available) {
+    verBtn.className = "ver-pill has-update";
+    verBtn.innerHTML = `<span class="ver-dot"></span>v${escapeHtml(info.latestVersion)}`;
+  } else {
+    verBtn.className = "ver-pill";
+    verBtn.textContent = "v" + curVer;
+  }
+
+  const banner = $("updateBanner");
+  const show = Boolean(info && info.available && (!updateBannerHidden || updateInstalling));
+  banner.classList.toggle("hidden", !show);
+  if (!show) return;
+
+  if (!updateInstalling) {
+    const msg = tr("updateAvailable")(info.latestVersion, info.sizeText || "");
+    $("updateBannerText").textContent = state.lang === "th" ? fixThaiKerning(msg) : msg;
+    $("updateMiniTrack").classList.add("hidden");
+    $("updateActions").classList.remove("hidden");
+    $("updateNowBtn").disabled = false;
+    if (!$("whatsNewModal").classList.contains("hidden")) {
+      $("whatsNewInstallBtn").disabled = state.busy || updateInstalling;
+    }
+  } else {
+    $("updateActions").classList.add("hidden");
+  }
+}
+
 function renderAll() {
   applyLangStatic();
   applyTheme(state.theme);
   syncManagerChrome();
+  renderUpdateBanner();
   $("verifyModal").classList.toggle("hidden", !state.verificationPrompt);
 
   const showWhisper = !state.langPrompted && state.lang === "en" && state.items.length === 0;
@@ -2106,11 +2980,18 @@ function renderAll() {
   $("loadedView").classList.toggle("hidden", !hasItems);
 
   renderHistory();
-  if (!hasItems) return;
+  renderResumeBanner();
+  if (!hasItems) {
+    renderClipChip();
+    return;
+  }
 
   $("doneBanner").classList.toggle("hidden", !state.finishedOk || state.busy || state.monitoring);
+  $("doneExtractBtn").classList.toggle("hidden", !state.hasExtractable);
   if (state.finishedOk) $("doneBannerText").textContent = translateBackendStatusLine(state.statusText);
 
+  renderQueueStrip();
+  renderMirrorBar();
   $("gameTitle").textContent = state.title || tr("queueFallbackTitle");
   $("skipSwitch").classList.toggle("on", state.skipExisting);
   $("gameFolderSwitch").classList.toggle("on", state.gameSubfolder);
@@ -2249,13 +3130,16 @@ function renderFileList() {
       const tagText = item.category === "main" ? tr("tagGame") : (item.category === "selective" ? item.label : tr("tagOptional"));
       const pct = item.percent || 0;
       const fillPct = (item.status === "Downloading…" || item.status === "Paused") && pct > 0 && pct < 100 ? pct : 0;
+      const isRowIndet = item.statusKind === "active" && fillPct === 0;
+      const isRowActive = item.status === "Downloading…" && fillPct > 0;
+      const fillCls = "file-row-fill" + (isRowIndet ? " indeterminate" : (isRowActive ? " active" : ""));
       const stLabel = formatRowStatusLabel(item.status, pct, item.speedText || "");
       const stHtml = item.status
         ? `<span class="st-badge st-${escapeHtml(item.statusKind || "exists")}">${escapeHtml(stLabel)}</span>`
         : (anyStatus ? `<span class="st-badge empty">-</span>` : "");
 
       row.innerHTML =
-        `<div class="file-row-fill" style="width:${fillPct}%"></div>` +
+        `<div class="${fillCls}" style="width:${fillPct}%"></div>` +
         `<div class="chk ${isOn ? "on" : ""}">${isOn ? ICON_CHK : ""}</div>` +
         `<span class="file-idx">${idxLabel}</span>` +
         `<div class="file-name" title="${escapeHtml(item.filename)}">${nameHtml}</div>` +
@@ -2303,10 +3187,24 @@ function updateRowStatusDom(idx, status, statusKind, percent = 0, speedText = ""
   const fill = row.querySelector(".file-row-fill");
   if (fill) {
     const showFill = (status === "Downloading…" || status === "Paused") && percent > 0 && percent < 100;
+    const isRowIndet = statusKind === "active" && !showFill;
+    const isRowActive = status === "Downloading…" && showFill;
+    fill.classList.toggle("indeterminate", isRowIndet);
+    fill.classList.toggle("active", isRowActive);
     fill.style.width = showFill ? (percent + "%") : "0%";
   }
   let badge = row.querySelector(".st-badge");
-  if (!status) { if (badge) badge.remove(); return; }
+  if (!status) {
+    const anyOtherStatus = state.busy || state.items.some((it) => it.idx !== idx && Boolean(it.status));
+    if (anyOtherStatus) {
+      if (!badge) { badge = document.createElement("span"); row.appendChild(badge); }
+      badge.className = "st-badge empty";
+      badge.textContent = "-";
+    } else if (badge) {
+      badge.remove();
+    }
+    return;
+  }
   if (!badge) { badge = document.createElement("span"); row.appendChild(badge); }
   badge.className = "st-badge st-" + (statusKind || "exists");
   badge.textContent = formatRowStatusLabel(status, percent, speedText);
@@ -2364,12 +3262,13 @@ function renderDock() {
   syncParallelThumb();
 
   $("modeCaption").textContent = isBuiltin
-    ? (isAuto ? tr("builtinAutoDesc")(state.busy ? (state.activeParallel || 0) : 0) : tr("builtinManualDesc")(sim))
+    ? (isAuto ? tr("builtinAutoDesc")(state.busy ? (state.activeParallel || 0) : 0, state.busy ? (state.activeConnections || 0) : 0) : tr("builtinManualDesc")(sim))
     : isMdm
       ? (state.mode === "batch" ? tr("mdmBatchDesc")(sim) : tr("mdmLiveDesc")(sim))
       : (state.mode === "batch" ? tr("modeBatchDesc")(sim) : tr("modeLiveDesc")(sim));
 
   updateSizeAndSpaceIndicators();
+  renderUpdateBanner();
 
   $("newLinkBtn").disabled = state.busy;
   $("btnSelectMain").disabled = state.busy;
@@ -2377,11 +3276,20 @@ function renderDock() {
   $("btnSelectAll").disabled = state.busy;
   $("btnRefresh").disabled = state.busy;
   $("startBtn").classList.toggle("hidden", state.busy);
-  $("stopBtn").classList.toggle("hidden", !state.busy);
+  $("stopPair").classList.toggle("hidden", !state.busy);
   $("stopBtn").textContent = isBuiltin ? tr("pause") : tr("stop");
+  $("cancelBtn").classList.toggle("hidden", !(state.busy && isBuiltin));
   $("skipWaitBtn").classList.toggle("hidden", !(state.busy && state.canSkipWait));
   $("retryBtn").classList.toggle("hidden", state.busy || !state.failedIndices.length);
   $("retryBtn").textContent = tr("retryBtn")(state.failedIndices.length);
+  const hasPausedAny = state.items.some((it) => it.status === "Paused");
+  $("clearPausedBtn").classList.toggle("hidden", state.busy || !hasPausedAny);
+
+  $("speedLimitWrap").classList.toggle("hidden", !isBuiltin);
+  const limVal = String(state.speedLimitMbps || 0);
+  if ($("speedLimitSelect").value !== limVal) $("speedLimitSelect").value = limVal;
+  const wdVal = state.whenDone || "none";
+  if ($("whenDoneSelect").value !== wdVal) $("whenDoneSelect").value = wdVal;
 
   $("startBtn").disabled = toDl === 0;
   $("startBtn").textContent = toDl > 0
@@ -2405,8 +3313,12 @@ function renderDock() {
   }
 
   const fill = $("progressFill");
-  fill.style.width = pct + "%";
+  const isIndet = Boolean(state.busy && !isComplete && pct === 0);
+  const isActFlow = Boolean((state.busy || state.monitoring) && !isComplete && pct > 0);
   fill.classList.toggle("done", isComplete);
+  fill.classList.toggle("indeterminate", isIndet);
+  fill.classList.toggle("active", isActFlow);
+  fill.style.width = isIndet ? "100%" : (pct + "%");
 
   const isIdle = pct === 0 && !state.busy && !state.monitoring;
   const pctEl = $("pctReadout");
@@ -2414,7 +3326,7 @@ function renderDock() {
   pctEl.innerHTML = tabularPromptDigits(pct + "%");
 
   const speedPill = $("speedPill");
-  const showSpeed = Boolean(state.speedText && state.busy);
+  const showSpeed = Boolean(state.speedText && (state.busy || state.monitoring));
   if (showSpeed) {
     speedPill.textContent = state.speedText;
     speedPill.classList.remove("hidden");
@@ -2455,6 +3367,10 @@ function setLanguage(lang) {
   $("welcomeDiskTag").textContent = freeText;
   $("loadedDiskTag").textContent = freeText;
   renderHistory();
+  renderResumeBanner();
+  renderQueueStrip();
+  renderMirrorBar();
+  renderClipChip();
 
   if (state.items.length > 0) {
     if (state.finishedOk) $("doneBannerText").textContent = translateBackendStatusLine(state.statusText);
@@ -2527,8 +3443,611 @@ function getSelectedUrls() {
 /* ==================== UI & WINDOW EVENTS ==================== */
 $("winMinBtn").onclick = () => invoke("win_minimize");
 $("winMaxBtn").onclick = () => invoke("win_toggle_maximize");
-$("winCloseBtn").onclick = () => invoke("win_close");
+$("winCloseBtn").onclick = () => {
+  if (state.busy) {
+    $("closeModal").classList.remove("hidden");
+  } else {
+    invoke("win_close");
+  }
+};
 $("topbar").addEventListener("dblclick", (e) => { if (!e.target.closest("button")) invoke("win_toggle_maximize"); });
+
+/* ==================== SOUND, DOH, RECOVERY BANNER, MIRRORS & SHUTDOWN MODAL ==================== */
+function syncSoundAndDohButtons() {
+  const sndOn = state.soundEnabled !== false;
+  $("soundIcon").innerHTML = sndOn ? ICON_VOL_ON : ICON_VOL_OFF;
+  $("soundBtn").classList.toggle("muted", !sndOn);
+  $("soundBtn").title = sndOn ? tr("soundOnTip") : tr("soundOffTip");
+  $("soundBtn").setAttribute("aria-label", $("soundBtn").title);
+
+  const dohOn = state.dohEnabled !== false;
+  $("dohBtn").classList.toggle("on", dohOn);
+  $("dohBtn").title = dohOn ? tr("dohOnTip") : tr("dohOffTip");
+}
+
+$("soundBtn").onclick = () => {
+  state.soundEnabled = !state.soundEnabled;
+  syncSoundAndDohButtons();
+  if (state.soundEnabled) playCompletionChime();
+  invoke("update_settings", { patch: { soundEnabled: state.soundEnabled } }).catch(() => {});
+};
+
+$("dohBtn").onclick = () => {
+  state.dohEnabled = !state.dohEnabled;
+  syncSoundAndDohButtons();
+  invoke("update_settings", { patch: { dohEnabled: state.dohEnabled } }).catch(() => {});
+};
+
+function renderResumeBanner() {
+  const sess = state.interruptedSession;
+  const show = Boolean(sess && state.items.length === 0 && !state.busy);
+  $("resumeBanner").classList.toggle("hidden", !show);
+  if (show) {
+    $("resumeBannerText").textContent = tr("resumeFound")(sess.title || tr("queueFallbackTitle"), sess.doneCount || 0, sess.totalCount || 0);
+  }
+}
+
+$("resumeNowBtn").onclick = async () => {
+  $("resumeNowBtn").disabled = true;
+  try {
+    state = await invoke("resume_interrupted_session");
+    initDefaultSelection(state.items);
+    renderAll();
+  } catch (err) {
+    showToast(formatError(err), "error");
+  } finally {
+    $("resumeNowBtn").disabled = false;
+  }
+};
+$("resumeDismissBtn").onclick = async () => {
+  try { state = await invoke("dismiss_interrupted_session"); renderResumeBanner(); } catch {}
+};
+
+function renderMirrorBar() {
+  const bar = $("mirrorBar");
+  const mirrors = state.mirrors || [];
+  if (mirrors.length <= 1) {
+    bar.classList.add("hidden");
+    bar.innerHTML = "";
+    return;
+  }
+  bar.classList.remove("hidden");
+  bar.innerHTML = "";
+  for (const m of mirrors) {
+    const btn = document.createElement("button");
+    btn.className = "mirror-pill" + (m.id === state.activeMirror ? " active" : "");
+    btn.textContent = m.label;
+    btn.disabled = state.busy || m.id === state.activeMirror;
+    btn.onclick = async () => {
+      if (state.busy || m.id === state.activeMirror) return;
+      btn.disabled = true;
+      try {
+        state = await invoke("switch_mirror", { mirrorId: m.id });
+        initDefaultSelection(state.items);
+        renderAll();
+        showToast(tr("mirrorSwitchedToast")(m.label), "success");
+      } catch (err) {
+        showToast(formatError(err), "error");
+        renderMirrorBar();
+      }
+    };
+    bar.appendChild(btn);
+  }
+}
+
+function startShutdownCountdown(seconds = 15) {
+  clearInterval(shutdownTimerHandle);
+  shutdownSecsLeft = Math.max(5, Number(seconds) || 15);
+  $("shutdownTimerText").textContent = shutdownSecsLeft + "s";
+  $("shutdownModal").classList.remove("hidden");
+  shutdownTimerHandle = setInterval(() => {
+    shutdownSecsLeft -= 1;
+    $("shutdownTimerText").textContent = Math.max(0, shutdownSecsLeft) + "s";
+    if (shutdownSecsLeft <= 0) {
+      clearInterval(shutdownTimerHandle);
+      shutdownTimerHandle = null;
+      $("shutdownModal").classList.add("hidden");
+      invoke("trigger_shutdown_now").catch(() => {});
+    }
+  }, 1000);
+}
+
+$("shutdownCancelBtn").onclick = () => {
+  clearInterval(shutdownTimerHandle);
+  shutdownTimerHandle = null;
+  $("shutdownModal").classList.add("hidden");
+  invoke("cancel_shutdown").catch(() => {});
+  showToast(tr("shutdownCancelledToast"), "info");
+};
+$("shutdownNowBtn").onclick = () => {
+  clearInterval(shutdownTimerHandle);
+  shutdownTimerHandle = null;
+  $("shutdownModal").classList.add("hidden");
+  invoke("trigger_shutdown_now").catch(() => {});
+};
+
+/* ==================== CLIPBOARD CHIP & MULTI-GAME QUEUE ==================== */
+function renderClipChip() {
+  const chip = $("clipChip");
+  const show = Boolean(
+    state.items.length === 0 &&
+    !state.busy &&
+    detectedClipLink &&
+    detectedClipLink !== dismissedClipLink &&
+    !$("linkInput").value.trim()
+  );
+  chip.classList.toggle("hidden", !show);
+  if (show) {
+    const clean = detectedClipLink.replace(/^https?:\/\//i, "");
+    $("clipChipUrl").textContent = clean.length > 42 ? clean.slice(0, 42) + "…" : clean;
+  }
+}
+
+async function checkClipboardHint() {
+  if (!tauriApi || state.items.length > 0 || state.busy || $("linkInput").value.trim()) return;
+  try {
+    const found = await invoke("check_clipboard_link");
+    detectedClipLink = found ? String(found).trim() : "";
+    renderClipChip();
+  } catch {}
+}
+
+$("clipChipAction").onclick = () => {
+  if (!detectedClipLink) return;
+  const link = detectedClipLink;
+  dismissedClipLink = link;
+  renderClipChip();
+  $("linkInput").value = link;
+  doLoadSource(link);
+};
+$("clipChipDismiss").onclick = (e) => {
+  e.stopPropagation();
+  dismissedClipLink = detectedClipLink;
+  renderClipChip();
+};
+$("linkInput").addEventListener("input", () => renderClipChip());
+window.addEventListener("focus", () => checkClipboardHint());
+
+function renderQueueStrip() {
+  const list = state.gameQueue || [];
+  const strip = $("queueStrip");
+  if (!list.length || state.items.length === 0) {
+    strip.classList.add("hidden");
+    return;
+  }
+  strip.classList.remove("hidden");
+  $("queueStripLabel").textContent = tr("queueStripLabel")(list.length);
+  $("queueClearBtn").classList.toggle("hidden", list.length < 2);
+  const wrap = $("queueChips");
+  wrap.innerHTML = "";
+  for (const g of list) {
+    const el = document.createElement("div");
+    el.className = "q-chip";
+    el.innerHTML =
+      `<span class="q-chip-name" title="${escapeHtml(g.title)}">${escapeHtml(g.title)}</span>` +
+      `<span class="q-chip-count">(${g.fileCount})</span>` +
+      `<button class="q-chip-del" title="Remove" aria-label="Remove">✕</button>`;
+    el.querySelector(".q-chip-del").onclick = async () => {
+      try { state = await invoke("queue_remove", { id: g.id }); renderQueueStrip(); } catch {}
+    };
+    wrap.appendChild(el);
+  }
+}
+
+$("queueAddBtn").onclick = async () => {
+  $("queueLinkInput").value = "";
+  $("queueModal").classList.remove("hidden");
+  try {
+    const clip = tauriApi ? await invoke("check_clipboard_link") : null;
+    if (clip) $("queueLinkInput").value = String(clip).trim();
+  } catch {}
+  setTimeout(() => $("queueLinkInput").focus(), 20);
+};
+$("queuePasteBtn").onclick = async () => {
+  try {
+    const clip = String(await invoke("read_clipboard") || "").trim();
+    if (clip) $("queueLinkInput").value = clip;
+    else showToast(tr("clipboardEmpty"), "error");
+  } catch {}
+};
+$("queueCancelBtn").onclick = () => $("queueModal").classList.add("hidden");
+$("queueClearBtn").onclick = async () => {
+  try { state = await invoke("queue_clear"); renderQueueStrip(); } catch {}
+};
+async function submitQueueModal() {
+  const src = $("queueLinkInput").value.trim();
+  if (!src) { showToast("ERR_EMPTY_INPUT", "error"); return; }
+  $("queueAddConfirmBtn").disabled = true;
+  try {
+    const prevLen = (state.gameQueue || []).length;
+    state = await invoke("queue_add_source", { source: src });
+    $("queueModal").classList.add("hidden");
+    renderQueueStrip();
+    const added = state.gameQueue && state.gameQueue.length > prevLen
+      ? state.gameQueue[state.gameQueue.length - 1]
+      : null;
+    if (added) showToast(tr("queueAddedToast")(added.title), "success");
+  } catch (err) {
+    showToast(formatError(err), "error");
+  } finally {
+    $("queueAddConfirmBtn").disabled = false;
+  }
+}
+$("queueAddConfirmBtn").onclick = submitQueueModal;
+$("queueLinkInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitQueueModal(); });
+
+/* ==================== BROWSER LOCKDOWN & CUSTOM LIQUID GLASS CONTEXT MENU ==================== */
+const CTX_ICONS = {
+  folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`,
+  dl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
+  paste: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>`,
+  top: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`,
+  redo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+};
+
+function closeContextMenu() {
+  $("ctxMenu").classList.add("hidden");
+  $("ctxMenu").innerHTML = "";
+}
+
+function openContextMenu(x, y, entries) {
+  const menu = $("ctxMenu");
+  menu.innerHTML = "";
+  for (const entry of entries) {
+    if (entry === "sep") {
+      const sep = document.createElement("div");
+      sep.className = "ctx-sep";
+      menu.appendChild(sep);
+      continue;
+    }
+    const btn = document.createElement("button");
+    btn.className = "ctx-item" + (entry.danger ? " danger" : "");
+    btn.disabled = Boolean(entry.disabled);
+    btn.innerHTML = (entry.icon ? CTX_ICONS[entry.icon] : "") + `<span>${escapeHtml(entry.label)}</span>`;
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      closeContextMenu();
+      entry.action();
+    };
+    menu.appendChild(btn);
+  }
+  menu.style.left = "0px";
+  menu.style.top = "0px";
+  menu.classList.remove("hidden");
+  const rect = menu.getBoundingClientRect();
+  const clampedX = Math.max(8, Math.min(x, window.innerWidth - rect.width - 8));
+  const clampedY = Math.max(8, Math.min(y, window.innerHeight - rect.height - 8));
+  menu.style.left = clampedX + "px";
+  menu.style.top = clampedY + "px";
+}
+
+window.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  closeContextMenu();
+
+  const row = e.target.closest && e.target.closest(".file-row");
+  if (row) {
+    const idx = Number(row.dataset.idx);
+    const item = state.items[idx];
+    if (!item) return;
+    const isOn = selected.has(idx);
+    const isPaused = item.status === "Paused";
+    const isDone = item.exists || item.status === "Completed" || item.status === "Downloaded";
+    const entries = [
+      {
+        label: tr("ctxShowFolder"),
+        icon: "folder",
+        action: async () => {
+          try { await invoke("reveal_file", { idx }); } catch (err) { showToast(formatError(err), "error"); }
+        },
+      },
+      {
+        label: tr("ctxDownloadFile"),
+        icon: "dl",
+        disabled: state.busy,
+        action: async () => {
+          try { state = await invoke("start_download", { indices: [idx] }); renderAll(); }
+          catch (err) { showToast(formatError(err), "error"); }
+        },
+      },
+      ...(idx > 0 ? [{
+        label: tr("ctxMoveTop"),
+        icon: "top",
+        disabled: state.busy,
+        action: async () => {
+          try {
+            const res = await invoke("move_item_to_top", { idx, currentSelected: Array.from(selected) });
+            if (res && res.moved && res.state) {
+              state = res.state;
+              if (Array.isArray(res.selectedIndices)) selected = new Set(res.selectedIndices);
+              renderAll();
+              showToast(tr("movedTopToast"), "info");
+            }
+          } catch (err) { showToast(formatError(err), "error"); }
+        },
+      }] : []),
+      ...(isDone ? [{
+        label: tr("ctxRedownload"),
+        icon: "redo",
+        disabled: state.busy,
+        action: async () => {
+          try { state = await invoke("redownload_item", { idx }); renderAll(); }
+          catch (err) { showToast(formatError(err), "error"); }
+        },
+      }] : []),
+      "sep",
+      {
+        label: tr("ctxCopyLink"),
+        icon: "copy",
+        action: async () => {
+          const txt = item.url ? `${item.url}#${item.filename}` : item.filename;
+          try { await invoke("copy_text", { text: txt }); showToast(tr("copiedToast")(1), "success"); }
+          catch (err) { showToast(formatError(err), "error"); }
+        },
+      },
+      {
+        label: tr("ctxCopyName"),
+        icon: "copy",
+        action: async () => {
+          try { await invoke("copy_text", { text: item.filename }); showToast(tr("copiedToast")(1), "success"); }
+          catch (err) { showToast(formatError(err), "error"); }
+        },
+      },
+      {
+        label: isOn ? tr("ctxDeselect") : tr("ctxSelect"),
+        icon: "check",
+        disabled: state.busy,
+        action: () => {
+          isOn ? selected.delete(idx) : selected.add(idx);
+          syncVisibleRowChecks([idx]);
+          syncExtrasChipStates();
+          renderDock();
+        },
+      },
+    ];
+    if (isPaused) {
+      entries.push("sep", {
+        label: tr("ctxDeletePartial"),
+        icon: "trash",
+        danger: true,
+        disabled: state.busy,
+        action: async () => {
+          try {
+            state = await invoke("delete_item_file", { idx, partialOnly: true });
+            renderAll();
+            showToast(tr("deletedPartialToast"), "info");
+          } catch (err) { showToast(formatError(err), "error"); }
+        },
+      });
+    } else if (isDone) {
+      entries.push("sep", {
+        label: tr("ctxDeleteFile"),
+        icon: "trash",
+        danger: true,
+        disabled: state.busy,
+        action: () => {
+          pendingDeleteIdx = idx;
+          $("deleteFileBody").textContent = tr("deleteFileBody")(item.filename);
+          $("deleteFileModal").classList.remove("hidden");
+        },
+      });
+    }
+    openContextMenu(e.clientX, e.clientY, entries);
+    return;
+  }
+
+  const input = e.target.closest && e.target.closest("input[type='text']");
+  if (input) {
+    const entries = [];
+    if (input.id === "linkInput") {
+      entries.push({
+        label: tr("ctxPasteLoad"),
+        icon: "paste",
+        action: () => pasteAndLoad(),
+      });
+    }
+    entries.push(
+      {
+        label: tr("ctxPaste"),
+        icon: "paste",
+        action: async () => {
+          try {
+            const clip = String(await invoke("read_clipboard") || "").trim();
+            if (!clip) { showToast(tr("clipboardEmpty"), "error"); return; }
+            input.focus();
+            const start = input.selectionStart ?? input.value.length;
+            const end = input.selectionEnd ?? input.value.length;
+            input.value = input.value.slice(0, start) + clip + input.value.slice(end);
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+          } catch {}
+        },
+      },
+      {
+        label: tr("ctxCopy"),
+        icon: "copy",
+        disabled: !input.value,
+        action: async () => {
+          const selText = input.value.slice(input.selectionStart ?? 0, input.selectionEnd ?? 0) || input.value;
+          if (selText) {
+            try { await invoke("copy_text", { text: selText }); } catch {}
+          }
+        },
+      },
+      {
+        label: tr("ctxSelectAll"),
+        icon: "check",
+        disabled: !input.value,
+        action: () => { input.focus(); input.select(); },
+      },
+      "sep",
+      {
+        label: tr("ctxClear"),
+        icon: "x",
+        disabled: !input.value,
+        action: () => {
+          input.value = "";
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.focus();
+        },
+      }
+    );
+    openContextMenu(e.clientX, e.clientY, entries);
+  }
+});
+
+window.addEventListener("mousedown", (e) => {
+  if (!$("ctxMenu").classList.contains("hidden") && !e.target.closest("#ctxMenu")) {
+    closeContextMenu();
+  }
+});
+window.addEventListener("blur", closeContextMenu);
+window.addEventListener("wheel", (e) => {
+  if (e.ctrlKey) e.preventDefault();
+}, { passive: false });
+window.addEventListener("dragstart", (e) => {
+  if (!e.target.closest || !e.target.closest("input, textarea")) e.preventDefault();
+});
+
+function extractLangReleaseNotes(rawNotes, lang) {
+  const text = String(rawNotes || "").replace(/\r\n/g, "\n").trim();
+  if (!text) return [];
+  const lines = text.split("\n");
+  const sections = { en: [], th: [], other: [] };
+  let cur = "other";
+  let hasLangSplit = false;
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    const hMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+    if (hMatch) {
+      const h = hMatch[1].trim().toLowerCase();
+      if (/^(en|english|what'?s new\s*\(?en\)?)$/.test(h)) { cur = "en"; hasLangSplit = true; continue; }
+      if (/^(th|thai|ภาษาไทย|ไทย|มีอะไรใหม่)$/.test(h)) { cur = "th"; hasLangSplit = true; continue; }
+      continue;
+    }
+    if (!trimmed || /^[-_*]{3,}$/.test(trimmed)) continue;
+    // Skip raw SHA-256 hash lines or download-table lines so end users only see friendly highlights
+    if (/\b[a-f0-9]{64}\b/i.test(trimmed) || /^\|.*\|$/.test(trimmed)) continue;
+    sections[cur].push(trimmed);
+  }
+  const chosen = hasLangSplit
+    ? (sections[lang] && sections[lang].length ? sections[lang] : (sections.en.length ? sections.en : sections.th))
+    : sections.other;
+  return chosen
+    .map((line) => line.replace(/^[-*•]\s+/, "").replace(/^\d+\.\s+/, "").trim())
+    .filter(Boolean)
+    .slice(0, 12);
+}
+
+function formatNoteHtml(line) {
+  const safe = escapeHtml(state.lang === "th" ? fixThaiKerning(line) : line);
+  return safe
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function renderWhatsNewModal() {
+  const info = state.updateInfo;
+  if (!info || !info.available) {
+    $("whatsNewModal").classList.add("hidden");
+    return;
+  }
+  const curVer = state.appVersion || "1.1.0";
+  const titleText = tr("whatsNewTitle")(info.latestVersion);
+  $("whatsNewTitle").textContent = state.lang === "th" ? fixThaiKerning(titleText) : titleText;
+  $("whatsNewMeta").textContent = `v${curVer} → v${info.latestVersion}${info.sizeText ? ` · ${info.sizeText}` : ""}`;
+  $("whatsNewLaterBtn").textContent = tr("updateLaterBtn");
+  $("whatsNewInstallBtn").textContent = tr("updateInstallBtn");
+  $("whatsNewInstallBtn").disabled = state.busy || updateInstalling;
+
+  const bullets = extractLangReleaseNotes(info.notes, state.lang);
+  const items = bullets.length ? bullets : [tr("whatsNewFallback")];
+  $("whatsNewList").innerHTML = items.map((b) => `<li>${formatNoteHtml(b)}</li>`).join("");
+}
+
+function openWhatsNewModal() {
+  if (!state.updateInfo || !state.updateInfo.available || updateInstalling) return;
+  renderWhatsNewModal();
+  $("whatsNewModal").classList.remove("hidden");
+}
+
+async function beginInstallUpdate() {
+  if (updateInstalling || state.busy || !state.updateInfo) return;
+  $("whatsNewModal").classList.add("hidden");
+  updateInstalling = true;
+  updateBannerHidden = false;
+  $("updateMiniTrack").classList.remove("hidden");
+  $("updateMiniFill").style.width = "0%";
+  $("updateBannerText").textContent = tr("updateDownloading")(0, "", state.updateInfo.sizeText || "");
+  renderUpdateBanner();
+  try {
+    await invoke("install_update");
+  } catch (err) {
+    updateInstalling = false;
+    renderUpdateBanner();
+    showToast(formatError(err), "error");
+    if (String(err).includes("ERR_UPDATE_READONLY") && state.updateInfo && state.updateInfo.releaseUrl) {
+      invoke("open_release_page", { url: state.updateInfo.releaseUrl }).catch(() => {});
+    }
+  }
+}
+
+$("verBtn").onclick = async () => {
+  if (updateInstalling) return;
+  if (state.updateInfo && state.updateInfo.available) {
+    updateBannerHidden = false;
+    renderUpdateBanner();
+    openWhatsNewModal();
+    return;
+  }
+  showToast(tr("updateChecking"), "info");
+  try {
+    const info = await invoke("check_update", { manual: true });
+    if (info && info.available) {
+      state.updateInfo = info;
+      updateBannerHidden = false;
+      renderUpdateBanner();
+      openWhatsNewModal();
+    } else {
+      state.updateInfo = null;
+      renderUpdateBanner();
+      showToast(tr("updateUpToDate")(state.appVersion || "1.1.0"), "success");
+    }
+  } catch (err) {
+    showToast(formatError(err), "error");
+  }
+};
+
+$("updateNowBtn").onclick = () => openWhatsNewModal();
+$("whatsNewInstallBtn").onclick = () => beginInstallUpdate();
+$("whatsNewLaterBtn").onclick = () => {
+  $("whatsNewModal").classList.add("hidden");
+};
+$("whatsNewModal").onclick = (e) => {
+  if (e.target === $("whatsNewModal")) $("whatsNewModal").classList.add("hidden");
+};
+
+$("updateLaterBtn").onclick = () => {
+  $("whatsNewModal").classList.add("hidden");
+  updateBannerHidden = true;
+  renderUpdateBanner();
+  showToast(tr("updateLaterToast"), "info");
+};
+
+$("updateSkipBtn").onclick = async () => {
+  const ver = state.updateInfo && state.updateInfo.latestVersion;
+  $("whatsNewModal").classList.add("hidden");
+  state.updateInfo = null;
+  updateBannerHidden = true;
+  renderUpdateBanner();
+  if (ver) {
+    showToast(tr("updateSkipToast")(ver), "info");
+    invoke("skip_update_version", { version: ver }).catch(() => {});
+  }
+};
 
 $("langEnBtn").onclick = () => setLanguage("en");
 $("langThBtn").onclick = () => setLanguage("th");
@@ -2567,24 +4086,46 @@ $("linkInput").addEventListener("paste", () => {
 });
 
 window.addEventListener("keydown", (e) => {
+  const k = e.key.toLowerCase();
+  const mod = e.ctrlKey || e.metaKey;
+  // Native desktop lockdown: block print, save page, view source, DevTools, find-next, caret browsing, zoom, raw reload
+  if (
+    e.key === "F3" || e.key === "F7" || e.key === "F12" ||
+    (mod && (k === "p" || k === "s" || k === "u" || k === "g" || k === "+" || k === "=" || k === "-" || k === "0")) ||
+    (mod && e.shiftKey && (k === "i" || k === "j" || k === "c"))
+  ) {
+    e.preventDefault();
+    return;
+  }
+  if (e.key === "F5" || (mod && k === "r")) {
+    e.preventDefault();
+    if (state.items.length > 0) refreshFiles();
+    return;
+  }
+
   const inInput = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
   if (e.key === "Escape") {
-    if (state.verificationPrompt) $("verifyCancelBtn").click();
+    if (!$("ctxMenu").classList.contains("hidden")) closeContextMenu();
+    else if (!$("shutdownModal").classList.contains("hidden")) $("shutdownCancelBtn").click();
+    else if (!$("whatsNewModal").classList.contains("hidden")) $("whatsNewModal").classList.add("hidden");
+    else if (!$("cancelModal").classList.contains("hidden")) $("cancelModal").classList.add("hidden");
+    else if (!$("closeModal").classList.contains("hidden")) $("closeModal").classList.add("hidden");
+    else if (!$("deleteFileModal").classList.contains("hidden")) { pendingDeleteIdx = null; $("deleteFileModal").classList.add("hidden"); }
+    else if (!$("queueModal").classList.contains("hidden")) $("queueModal").classList.add("hidden");
+    else if (state.verificationPrompt) $("verifyCancelBtn").click();
     else if (searchQuery) { searchQuery = ""; $("searchInput").value = ""; renderFileList(); }
-  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") {
+  } else if (mod && k === "v") {
     if (state.items.length === 0 && !inInput) { e.preventDefault(); pasteAndLoad(); }
-  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+  } else if (mod && k === "f") {
     if (state.items.length > 0 && !$("searchWrap").classList.contains("hidden")) {
       e.preventDefault(); $("searchInput").focus(); $("searchInput").select();
     }
-  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+  } else if (mod && k === "a") {
     if (state.items.length > 0 && !inInput && !state.busy) {
       e.preventDefault();
       for (const it of getVisibleItems()) selected.add(it.idx);
       syncExtrasChipStates(); syncVisibleRowChecks(state.items.map((i) => i.idx)); renderDock();
     }
-  } else if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")) {
-    if (state.items.length > 0) { e.preventDefault(); refreshFiles(); }
   } else if (e.altKey && e.key === "ArrowLeft") {
     e.preventDefault(); handleNav("back");
   } else if (e.altKey && e.key === "ArrowRight") {
@@ -2720,20 +4261,26 @@ $("gameFolderToggle").onclick = async () => {
   try { state = await invoke("update_settings", { patch: { gameSubfolder: state.gameSubfolder } }); renderAll(); } catch {}
 };
 
-$("engineBuiltin").onclick = () => {
+$("engineBuiltin").onclick = async () => {
   if (state.busy || state.engine === "builtin") return;
-  state.engine = "builtin"; renderDock();
-  invoke("update_settings", { patch: { engine: "builtin" } }).catch(() => {});
+  try {
+    state = await invoke("select_engine", { engine: "builtin" });
+    renderDock();
+  } catch (err) { showToast(formatError(err), "error"); }
 };
-$("engineIdm").onclick = () => {
+$("engineIdm").onclick = async () => {
   if (state.busy || state.engine === "idm") return;
-  state.engine = "idm"; renderDock();
-  invoke("update_settings", { patch: { engine: "idm" } }).catch(() => {});
+  try {
+    state = await invoke("select_engine", { engine: "idm" });
+    renderDock();
+  } catch (err) { showToast(formatError(err), "error"); }
 };
-$("engineMdm").onclick = () => {
+$("engineMdm").onclick = async () => {
   if (state.busy || state.engine === "mdm") return;
-  state.engine = "mdm"; renderDock();
-  invoke("update_settings", { patch: { engine: "mdm" } }).catch(() => {});
+  try {
+    state = await invoke("select_engine", { engine: "mdm" });
+    renderDock();
+  } catch (err) { showToast(formatError(err), "error"); }
 };
 $("parallelAutoBtn").onclick = () => {
   if (state.busy || state.autoConcurrency) return;
@@ -2745,11 +4292,19 @@ for (const btn of $("parallelNums").querySelectorAll("button")) {
   btn.onclick = () => {
     if (state.busy) return;
     const n = Number(btn.dataset.n);
-    if (n !== state.simultaneous || state.autoConcurrency) {
+    const isBuiltin = state.engine === "builtin";
+    if (isBuiltin) {
+      if (n !== state.simultaneous || state.autoConcurrency) {
+        state.simultaneous = n;
+        state.autoConcurrency = false;
+        renderDock();
+        invoke("update_settings", { patch: { simultaneous: n, autoConcurrency: false } }).catch(() => {});
+      }
+    } else if (n !== state.simultaneous) {
+      // Changing manual count on MDM/IDM must NOT disable Built-in's Auto default!
       state.simultaneous = n;
-      state.autoConcurrency = false;
       renderDock();
-      invoke("update_settings", { patch: { simultaneous: n, autoConcurrency: false } }).catch(() => {});
+      invoke("update_settings", { patch: { simultaneous: n } }).catch(() => {});
     }
   };
 }
@@ -2809,10 +4364,79 @@ $("modeLive").onclick = () => {
 
 $("startBtn").onclick = async () => { try { state = await invoke("start_download", { indices: Array.from(selected) }); renderAll(); } catch (err) { showToast(formatError(err), "error"); } };
 $("retryBtn").onclick = async () => { try { state = await invoke("start_download", { indices: state.failedIndices }); renderAll(); } catch (err) { showToast(formatError(err), "error"); } };
-$("stopBtn").onclick = () => invoke("cancel_download").catch(() => {});
+$("stopBtn").onclick = () => invoke("cancel_download", { deletePartials: false }).catch(() => {});
+$("cancelBtn").onclick = () => {
+  if (!state.busy) return;
+  $("cancelModal").classList.remove("hidden");
+};
+$("cancelDeleteBtn").onclick = () => {
+  $("cancelModal").classList.add("hidden");
+  invoke("cancel_download", { deletePartials: true }).catch(() => {});
+};
+$("cancelKeepBtn").onclick = () => {
+  $("cancelModal").classList.add("hidden");
+  invoke("cancel_download", { deletePartials: false }).catch(() => {});
+};
+$("cancelContinueBtn").onclick = () => $("cancelModal").classList.add("hidden");
+
+$("clearPausedBtn").onclick = async () => {
+  if (state.busy) return;
+  try {
+    state = await invoke("cleanup_paused_files");
+    renderAll();
+    showToast(tr("clearedPausedToast"), "info");
+  } catch (err) { showToast(formatError(err), "error"); }
+};
+
+$("closeTrayBtn").onclick = () => {
+  $("closeModal").classList.add("hidden");
+  invoke("win_hide_to_tray").catch(() => {});
+};
+$("closeExitBtn").onclick = () => {
+  $("closeModal").classList.add("hidden");
+  invoke("win_force_close").catch(() => {});
+};
+$("closeStayBtn").onclick = () => $("closeModal").classList.add("hidden");
+
+$("deleteFileCancelBtn").onclick = () => {
+  pendingDeleteIdx = null;
+  $("deleteFileModal").classList.add("hidden");
+};
+$("deleteFileConfirmBtn").onclick = async () => {
+  const idx = pendingDeleteIdx;
+  pendingDeleteIdx = null;
+  $("deleteFileModal").classList.add("hidden");
+  if (idx === null) return;
+  try {
+    state = await invoke("delete_item_file", { idx, partialOnly: false });
+    renderAll();
+    showToast(tr("deletedFileToast"), "info");
+  } catch (err) { showToast(formatError(err), "error"); }
+};
+
+$("speedLimitSelect").onchange = (e) => {
+  const v = Number(e.target.value) || 0;
+  state.speedLimitMbps = v;
+  invoke("update_settings", { patch: { speedLimitMbps: v } }).catch(() => {});
+};
+$("whenDoneSelect").onchange = (e) => {
+  const v = e.target.value || "none";
+  state.whenDone = v;
+  invoke("update_settings", { patch: { whenDone: v } }).catch(() => {});
+};
+
+$("doneExtractBtn").onclick = async () => {
+  try {
+    await invoke("extract_batch");
+    showToast(tr("extractStartedToast"), "success");
+  } catch (err) { showToast(formatError(err), "error"); }
+};
+
 $("skipWaitBtn").onclick = () => invoke("skip_wait").catch(() => {});
 $("verifyProceedBtn").onclick = async () => { try { state = await invoke("confirm_verify"); renderAll(); } catch (err) { showToast(formatError(err), "error"); } };
 $("verifyCancelBtn").onclick = async () => { try { state = await invoke("dismiss_verify"); renderAll(); } catch {} };
+
+$("fileList").addEventListener("scroll", closeContextMenu, { passive: true });
 
 let dragDepth = 0;
 window.addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; $("dropOverlay").classList.add("show"); });
@@ -2847,19 +4471,48 @@ async function init() {
   });
   await listen("progress", (e) => { Object.assign(state, e.payload); scheduleDockRender(); });
   await listen("verify_needed", (e) => { Object.assign(state, e.payload); $("verifyModal").classList.toggle("hidden", !state.verificationPrompt); renderDock(); });
+  await listen("update_available", (e) => {
+    state.updateInfo = e.payload;
+    updateBannerHidden = false;
+    renderUpdateBanner();
+  });
+  await listen("update_progress", (e) => {
+    const p = e.payload || {};
+    updateInstalling = true;
+    $("updateBanner").classList.remove("hidden");
+    $("updateActions").classList.add("hidden");
+    $("updateMiniTrack").classList.remove("hidden");
+    $("updateMiniFill").style.width = Math.max(0, Math.min(100, p.percent || 0)) + "%";
+    let msg;
+    if (p.stage === "verifying") msg = tr("updateVerifying");
+    else if (p.stage === "restarting") msg = tr("updateRestarting");
+    else msg = tr("updateDownloading")(p.percent || 0, p.downloadedText || "", p.totalText || "");
+    $("updateBannerText").textContent = state.lang === "th" ? fixThaiKerning(msg) : msg;
+  });
+  await listen("close_requested_while_busy", () => {
+    $("closeModal").classList.remove("hidden");
+  });
+  await listen("shutdown_countdown", (e) => {
+    const secs = (e.payload && e.payload.seconds) || 15;
+    startShutdownCountdown(secs);
+  });
   await listen("done", (e) => {
     const d = e.payload;
     Object.assign(state, d);
+    $("cancelModal").classList.add("hidden");
     renderAll();
     const isIdm = state.engine === "idm";
     const isMdm = state.engine === "mdm";
     const isBuiltin = !isIdm && !isMdm;
     if (d.error) showToast(formatError(d.error), "error");
-    else if (d.cancelled) showToast(isBuiltin ? tr("pausedToast") : tr("stopped"), "info");
-    else if (d.failedCount > 0) {
+    else if (d.cancelled) {
+      const removed = String(d.statusText || "").startsWith("Cancelled");
+      showToast(removed ? tr("cancelledRemovedToast") : (isBuiltin ? tr("pausedToast") : tr("stopped")), "info");
+    } else if (d.failedCount > 0) {
       const fn = isBuiltin ? tr("doneFailToastBuiltin") : (isMdm ? tr("doneFailToastMdm") : tr("doneFailToast"));
       showToast(fn(d.queuedCount, d.failedCount), "error");
     } else {
+      playCompletionChime();
       const fn = isBuiltin ? tr("doneToastBuiltin") : (isMdm ? tr("doneToastMdm") : tr("doneToast"));
       showToast(fn(d.queuedCount), "success");
     }
@@ -2871,6 +4524,7 @@ async function init() {
   renderAll();
   setupHistorySentinel();
   $("linkInput").focus();
+  checkClipboardHint();
   // Reveal native window only after first complete themed paint -> zero startup white flash/flicker
   if (tauriApi) {
     requestAnimationFrame(() => requestAnimationFrame(() => invoke("win_ready").catch(() => {})));
