@@ -2,135 +2,62 @@
 
 [**English**](README.md) · **ภาษาไทย**
 
-<br />
-
-<img src="icons/icon.png" alt="ไอคอน Fitgirl Grabber" width="80" height="80" />
+<img src="icons/icon.png" alt="Fitgirl Grabber" width="72" height="72" />
 
 # Fitgirl Grabber
 
-**โปรแกรมช่วยดึงลิงก์และโหลดไฟล์จาก FitGirl บน Windows โหลดเร็วในตัว ไม่ต้องลง IDM ก็ใช้ได้ (หรือจะส่งเข้า MDM / IDM ก็ได้เหมือนกัน)**
+**โปรแกรมช่วยโหลดไฟล์จาก FitGirl บน Windows โหลดเร็วในตัว ไม่ต้องมี IDM ก็ใช้ได้**
+
+<a href="https://github.com/rocket5555/fitgirl-grabber/releases/latest/download/Fitgirl.Grabber.exe">
+  <img src="https://img.shields.io/badge/⬇%20ดาวน์โหลด%20.exe-Windows%2010%20%2F%2011%20(6%20MB)-7F00FF?style=for-the-badge" alt="ดาวน์โหลด Fitgirl Grabber (.exe)" />
+</a>
 
 <br />
 
-<a href="https://github.com/rocket5555/fitgirl-grabber/releases/latest/download/Fitgirl.Grabber.exe">
-  <img src="https://img.shields.io/badge/⬇%20ดาวน์โหลด%20Fitgirl%20Grabber%20(.exe)-Windows%2010%20%2F%2011%20(6%20MB)-7F00FF?style=for-the-badge" alt="ดาวน์โหลด Fitgirl Grabber (.exe)" />
-</a>
-
-<br /><br />
-
-[![Release](https://img.shields.io/github/v/release/rocket5555/fitgirl-grabber?style=flat-square&color=7F00FF)](https://github.com/rocket5555/fitgirl-grabber/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/rocket5555/fitgirl-grabber/release.yml?branch=main&style=flat-square)](https://github.com/rocket5555/fitgirl-grabber/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-
-<sub>กดแล้วโหลดไฟล์ .exe ทันที · ไม่ต้องติดตั้ง · ไม่ต้องลงโปรแกรมเขียนโค้ด · ดับเบิลคลิกใช้ได้เลย</sub>
+<sub>กดปุ่มสีม่วงด้านบนเพื่อโหลดได้เลย (ไม่ต้องกดปุ่มสีเขียว <code>Code → Download ZIP</code>)</sub>
 
 </div>
 
-> [!IMPORTANT]
-> **สำหรับคนที่ไม่เคยใช้ GitHub:**
-> - กดปุ่มสีม่วง **ดาวน์โหลด Fitgirl Grabber (.exe)** ด้านบนได้เลย จะได้ไฟล์โปรแกรมพร้อมใช้ทันที (หรือกดโหลดจากหน้า [**Releases**](https://github.com/rocket5555/fitgirl-grabber/releases/latest) ด้านขวาก็ได้)
-> - **อย่ากดปุ่มสีเขียว `<> Code` → `Download ZIP`** นะครับ อันนั้นเป็นแค่ไฟล์โค้ดสำหรับคนเขียนโปรแกรม ไม่ใช่ตัวแอป
-> - ไม่ต้องลง VS Code ไม่ต้องคอมไพล์ และไม่ต้องมี IDM โหลดไฟล์ `.exe` เสร็จแล้วดับเบิลคลิกเปิดใช้ได้เลย
-
----
-
-## หน้าตาโปรแกรม
+<br />
 
 <table>
   <tr>
-    <td><img src="docs/preview-dark.png" alt="Fitgirl Grabber โหมดมืด" /></td>
-    <td><img src="docs/preview-light.png" alt="Fitgirl Grabber โหมดสว่าง ภาษาไทย" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub><strong>โหมดมืด</strong> (ค่าเริ่มต้น) · English</sub></td>
-    <td align="center"><sub><strong>โหมดสว่าง</strong> · ภาษาไทย</sub></td>
+    <td><img src="docs/preview-dark.png" alt="โหมดมืด" /></td>
+    <td><img src="docs/preview-light.png" alt="โหมดสว่าง ภาษาไทย" /></td>
   </tr>
 </table>
 
----
+## วิธีใช้
 
-## วิธีใช้งาน (3 ขั้นตอน)
+1. **โหลดแล้วดับเบิลคลิกเปิด** `Fitgirl.Grabber.exe` *(ถ้า Windows ถาม กด **More info → Run anyway**)*
+2. **ก๊อปลิงก์** หน้าเกม FitGirl หรือ **FuckingFast** แล้วกด `Ctrl+V` ในโปรแกรม
+3. **กดดาวน์โหลด** จบ!
 
-### 1. ดาวน์โหลดโปรแกรม
-กดปุ่ม [**ดาวน์โหลด Fitgirl Grabber (.exe)**](https://github.com/rocket5555/fitgirl-grabber/releases/latest/download/Fitgirl.Grabber.exe) ด้านบน จะได้ไฟล์ `Fitgirl.Grabber.exe` (ประมาณ 6 MB) ลงเครื่องทันที
+## จุดเด่น
 
-### 2. ดับเบิลคลิกเปิดใช้งาน
-เอาไฟล์ `Fitgirl.Grabber.exe` ไปวางไว้หน้า Desktop หรือโฟลเดอร์ไหนก็ได้ แล้วดับเบิลคลิกเปิดได้เลย ไม่ต้องติดตั้ง
-
-> [!NOTE]
-> **ถ้า Windows ขึ้นแจ้งเตือน "Windows protected your PC":**
-> โปรแกรมใหม่ๆ ที่โหลดจาก GitHub มักจะขึ้นหน้านี้เป็นปกติครับ แค่กด **More info** *(ข้อมูลเพิ่มเติม)* → **Run anyway** *(เรียกใช้ต่อไป)* ก็เปิดใช้ได้เลย *(โค้ดทั้งหมดเปิดเผยอยู่หน้านี้ และให้ระบบ [GitHub Actions](https://github.com/rocket5555/fitgirl-grabber/actions) สร้างไฟล์ให้อัตโนมัติ)*
-
-### 3. วางลิงก์แล้วกดโหลด
-1. ในหน้าเว็บ FitGirl คลิกขวาที่ **Filehoster: FuckingFast** แล้วกด **คัดลอกลิงก์** *(หรือจะก๊อปลิงก์หน้าเว็บเกมมาวางเลยก็ได้ โปรแกรมหาลิงก์ให้เอง)*
-2. กดปุ่ม **วาง** ในโปรแกรม (หรือกด `Ctrl+V`)
-3. เลือก **ไฟล์ภาษา** หรือ **ไฟล์เสริม** ตามต้องการ (ไฟล์เสริมที่ไม่จำเป็น โปรแกรมจะไม่ติ๊กไว้ให้ตั้งแต่แรก)
-4. เลือกว่าจะโหลดด้วยวิธีไหน:
-   - **ในตัว (Built-in)** *(แนะนำ: ใช้ได้เลยไม่ต้องลงโปรแกรมเพิ่ม หยุดพักแล้วโหลดต่อเมื่อไหร่ก็ได้)*
-   - **MDM** *(Mister Download Manager)*
-   - **IDM** *(Internet Download Manager)*
-5. กด **ดาวน์โหลด** แค่นี้เลยครับ
-
----
-
-## ความสามารถหลัก
-
-- **โหลดเสร็จใช้ได้เลย:** ไฟล์เดียวแค่ ~6 MB ไม่ต้องติดตั้ง ไม่ต้องลงส่วนเสริมเบราว์เซอร์ และไม่มีหน้าต่างเว็บเด้งกวนใจ
-- **โหลดเร็วในตัว ไม่ง้อโปรแกรมเสริม:** โหลดเต็มสปีดได้ทันที ไม่ค้างตอน 99% หยุดพักแล้วกลับมาโหลดต่อเมื่อไหร่ก็ได้ ต่ออายุลิงก์ที่หมดอายุให้เอง และเลือกโหลดพร้อมกัน 1 ถึง 5 ไฟล์ (หรือปล่อยให้โปรแกรมปรับให้อัตโนมัติ)
-- **ใช้คู่กับ MDM และ IDM ได้ทันที:** หาโปรแกรม Mister Download Manager กับ IDM ให้เอง ส่งเข้าคิวแบบเงียบๆ ไม่เด้งหน้าต่างถาม ตั้งให้โหลดพร้อมกัน 1 ถึง 5 ไฟล์ได้ทั้งคู่ พร้อมแถบเปอร์เซ็นต์รวม
-- **โชว์ขนาดรวม + เตือนเมื่อพื้นที่ไม่พอ:** คำนวณขนาดไฟล์ที่เลือกให้เห็นทันที ถ้าไดรฟ์เหลือที่ไม่พอจะมีแถบเตือนพร้อมปุ่ม **เปลี่ยนโฟลเดอร์** ให้กดย้ายได้เลย
-- **หน้าตาเรียบง่าย ใช้ถนัดทั้งไทย-อังกฤษ:** มีทั้งโหมดมืดและโหมดสว่าง สลับภาษาไทย/อังกฤษได้ทันที รองรับปุ่มย้อนกลับ/ไปข้างหน้าบนเมาส์ และแสดงผลคมชัดทุกขนาดหน้าจอ
-
----
-
-## คำถามที่พบบ่อย
-
-<details>
-<summary><strong>ไม่มี IDM หรือ MDM ใช้ได้ไหม?</strong></summary>
-
-ใช้ได้เลยครับ ค่าเริ่มต้นโปรแกรมจะใช้ระบบ **ในตัว (Built-in)** ซึ่งโหลดได้เต็มสปีดอยู่แล้ว ไม่ต้องลงอะไรเพิ่ม แต่ถ้ามี **MDM** หรือ **IDM** อยู่แล้วก็กดสลับไปใช้ได้ทันที
-</details>
-
-<details>
-<summary><strong>ถ้าโปรแกรมขึ้นว่าต้องยืนยันตัวตนกับเว็บ (Verify) ต้องทำยังไง?</strong></summary>
-
-บางจังหวะเว็บฝากไฟล์จะให้กดยืนยันว่าเป็นคนใช้งานจริง โปรแกรมจะถามก่อนแล้วเปิดหน้าต่างขึ้นมาให้กดยืนยันรอบเดียว พอยืนยันเสร็จโปรแกรมจะโหลดต่อให้เองครับ
-</details>
-
-<details>
-<summary><strong>ไฟล์ที่โหลดเสร็จแล้วไปอยู่ไหน?</strong></summary>
-
-ค่าเริ่มต้นจะอยู่ใน `Downloads\Fitgirl Downloads\<ชื่อเกม>` กดเปลี่ยนโฟลเดอร์ได้ตลอดเวลา และกดปุ่ม **โฟลเดอร์** เพื่อเปิดดูได้เลย
-</details>
-
-<details>
-<summary><strong>ดับเบิลคลิกแล้วโปรแกรมไม่เปิด (Windows 10 รุ่นเก่า)</strong></summary>
-
-Windows 11 และ Windows 10 ทั่วไปมีครบอยู่แล้ว แต่ถ้าใช้ Windows 10 รุ่นเก่ามากหรือรุ่นที่ตัดฟีเจอร์ออก ให้โหลดตัวเสริมฟรี [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) มาลงครั้งเดียว แล้วเปิดโปรแกรมใหม่ได้เลยครับ
-</details>
+- **โหลดเร็วในตัว** ใช้ได้เลยไม่ต้องลงโปรแกรมอื่นเพิ่ม (หยุดพักแล้วโหลดต่อได้)
+- **รองรับ MDM และ IDM** สลับใช้งานได้ในคลิกเดียว โหลดพร้อมกัน 1 ถึง 5 ไฟล์
+- **เลือกไฟล์ง่าย** ข้ามไฟล์เสริมให้อัตโนมัติ โชว์ขนาดรวม และเตือนถ้าพื้นที่ไดรฟ์ไม่พอ
+- **ไฟล์เดียว 6 MB** ไม่ต้องติดตั้ง มีโหมดมืด/สว่าง และภาษาไทย/อังกฤษ
 
 ---
 
 <details>
-<summary><strong>สำหรับนักพัฒนา: วิธี Build จากซอร์สโค้ด</strong></summary>
+<summary><strong>คำถามที่พบบ่อย / แก้ปัญหาเบื้องต้น</strong></summary>
 
-คนใช้งานทั่วไป **ไม่ต้องทำส่วนนี้ครับ** กดโหลดไฟล์ [`Fitgirl.Grabber.exe`](https://github.com/rocket5555/fitgirl-grabber/releases/latest/download/Fitgirl.Grabber.exe) ด้านบนไปเปิดใช้ได้เลย
+- **ไม่มี IDM หรือ MDM ใช้ได้ไหม?** ได้เลยครับ ใช้โหมดในตัวโหลดเต็มสปีดได้ทันที
+- **ไฟล์เซฟไว้ไหน?** `Downloads\Fitgirl Downloads\<ชื่อเกม>` (เปลี่ยนโฟลเดอร์ได้ตลอด)
+- **ขึ้นให้ยืนยันตัวตนกับเว็บ?** ปกติครับ กดยืนยันรอบเดียวแล้วโปรแกรมจะโหลดต่อให้เอง
+- **Windows 10 รุ่นเก่าเปิดไม่ขึ้น?** ลง [Microsoft Edge WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) รอบเดียวแล้วเปิดใหม่ครับ
+</details>
 
-### สิ่งที่ต้องมี
-- [Rust (stable)](https://rustup.rs/)
-- Windows 10 / 11 พร้อม WebView2 Runtime
+<details>
+<summary><strong>สำหรับนักพัฒนา: Build จากซอร์สโค้ด</strong></summary>
 
-### คำสั่ง
+ต้องมี [Rust](https://rustup.rs/) บน Windows:
 ```powershell
-cargo clippy --all-targets -- -D warnings
 cargo test
 cargo build --release
-# ไฟล์ที่ได้จะอยู่ที่: target\release\fitgirl_grabber.exe
 ```
+ไฟล์ Release ทุกเวอร์ชันสร้างอัตโนมัติผ่าน [GitHub Actions](https://github.com/rocket5555/fitgirl-grabber/actions) · [MIT License](LICENSE)
 </details>
-
----
-
-## License
-
-เผยแพร่ภายใต้ [MIT License](LICENSE)
