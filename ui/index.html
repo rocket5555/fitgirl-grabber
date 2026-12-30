@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate" data-theme="dark" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070B14" id="metaThemeColor">
+<title>Fitgirl Grabber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ==================== FLUID MULTI-RESOLUTION SCALE (900p -> 8K, 4:3 -> 32:9 / TRIPLE SCREEN) ==================== */
+  /* Steady 15px across all standard desktop drag-resize sizes (720px..2199px) -> ZERO font-size snap/shake while resizing! */
+  :root {
+    --font: "Prompt", "Leelawadee UI", "Segoe UI", system-ui, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.32, 1.32, 0.62, 1);
+    --r-card: 1.15rem;
+    --r-md: 0.72rem;
+    --r-sm: 0.5rem;
+    font-size: 15px;
+  }
+
+  /* QHD / 1440p+ (guarded by min-height so 5760x1080 triple-screen stays crisp 1080p scale) */
+  @media (min-width: 2200px) and (min-height: 1180px) {
+    :root { font-size: 17px; }
+  }
+  /* 4K UHD (3840x2160 unscaled) */
+  @media (min-width: 3200px) and (min-height: 1700px) {
+    :root { font-size: 20px; }
+  }
+  /* 5K / 6K */
+  @media (min-width: 4600px) and (min-height: 2400px) {
+    :root { font-size: 25px; }
+  }
+  /* 8K UHD (7680x4320 unscaled) */
+  @media (min-width: 6600px) and (min-height: 3400px) {
+    :root { font-size: 32px; }
+  }
+
+  /* ==================== DARK MODE (DEFAULT) - GEN X SOFT CLUB (#7F00FF VIOLET ON DEEP BLACK) ==================== */
+  [data-theme="dark"] {
+    --bg-base: #060609;
+
+    --glass-bg: rgba(15, 14, 21, 0.74);
+    --glass-bg-strong: rgba(19, 18, 27, 0.95);
+    --glass-bg-hover: rgba(255, 255, 255, 0.075);
+    --glass-inset: rgba(7, 7, 12, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.11);
+    --glass-border-top: rgba(255, 255, 255, 0.22);
+    --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 30%, rgba(255, 255, 255, 0) 100%);
+    /* Tight GPU-friendly elevation shadow (zero 44px resize blur bottleneck!) */
+    --glass-shadow: 0 6px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --glass-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --float-shadow: 0 14px 32px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    --mark-bg: #0D0C13;
+    --mark-stroke: rgba(127, 0, 255, 0.52);
+    --mark-accent: #8F24FF;
+    --mark-bar: #F5F3FF;
+    --mark-bar-bg: #2A2738;
+    --mark-l1: #F6F5FA;
+    --mark-l2: #B1AEBF;
+    --mark-l3: #716E82;
+
+    --text: #F5F5F8;
+    --text-2: rgba(232, 231, 240, 0.72);
+    --text-3: rgba(186, 184, 200, 0.45);
+    --divider: rgba(255, 255, 255, 0.08);
+
+    /* True #7F00FF Electric Violet */
+    --accent: #7F00FF;
+    --accent-2: #9426FF;
+    --accent-btn-bg: linear-gradient(135deg, #9426FF 0%, #7F00FF 55%, #6A00D6 100%);
+    --accent-btn-gloss: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    --accent-glow: rgba(127, 0, 255, 0.40);
+    --accent-soft: rgba(127, 0, 255, 0.19);
+    --accent-border: rgba(154, 68, 255, 0.54);
+    --accent-fg: #C58FFF;
+
+    --danger: #F43F5E;
+    --danger-2: #FB7185;
+    --danger-glow: rgba(244, 63, 94, 0.32);
+
+    --ok: #34D399;
+    --ok-bg: rgba(52, 211, 153, 0.13);
+    --ok-border: rgba(110, 231, 183, 0.32);
+    --ok-fg: #6EE7B7;
+
+    --warn-bg: rgba(251, 191, 36, 0.13);
+    --warn-border: rgba(252, 211, 77, 0.36);
+    --warn-fg: #FDE68A;
+
+    --act-bg: rgba(127, 0, 255, 0.22);
+    --act-fg: #D4ABFF;
+
+    --err-bg: rgba(244, 63, 94, 0.15);
+    --err-fg: #FDA4AF;
+
+    --dim-bg: rgba(255, 255, 255, 0.08);
+    --dim-fg: #A8A6B8;
+
+    /* Balanced multi-tone badges */
+    --tag-main-bg: rgba(127, 0, 255, 0.17);
+    --tag-main-fg: #D2A8FF;
+
+    --sel-bg: rgba(94, 234, 212, 0.12);
+    --sel-border: rgba(94, 234, 212, 0.38);
+    --sel-fg: #99F6E4;
+
+    --opt-bg: rgba(244, 114, 182, 0.13);
+    --opt-border: rgba(244, 114, 182, 0.40);
+    --opt-fg: #FBCFE8;
+
+    --row-hover: rgba(255, 255, 255, 0.055);
+    --part-bg: rgba(255, 255, 255, 0.05);
+    --part-border: rgba(255, 255, 255, 0.13);
+    --part-fg: #DFDDE8;
+    --ext-bg: rgba(255, 255, 255, 0.04);
+    --ext-border: rgba(255, 255, 255, 0.09);
+    --ext-fg: rgba(214, 212, 224, 0.66);
+
+    --scroll-thumb: rgba(255, 255, 255, 0.18);
+    --scroll-thumb-h: rgba(255, 255, 255, 0.34);
+    --win-hover: rgba(255, 255, 255, 0.09);
+    --win-close-hover: rgba(244, 63, 94, 0.88);
+  }
+
+  /* ==================== LIGHT MODE - WINDOWS 7 FRUTIGER AERO (SUBTLE AIRY WHITE + SKY BLUE) ==================== */
+  [data-theme="light"] {
+    --bg-base: #F6F8FB;
+
+    --glass-bg: rgba(255, 255, 255, 0.80);
+    --glass-bg-strong: rgba(255, 255, 255, 0.96);
+    --glass-bg-hover: rgba(255, 255, 255, 0.96);
+    --glass-inset: rgba(242, 246, 252, 0.84);
+    --glass-border: rgba(255, 255, 255, 0.96);
+    --glass-border-top: rgba(255, 255, 255, 1.0);
+    /* Crisp Windows 7 Aero upper-half glass specular reflection */
+    --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.28) 36%, rgba(255, 255, 255, 0) 46%);
+    --glass-shadow: 0 6px 16px rgba(15, 42, 74, 0.07), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+    --glass-shadow-sm: 0 2px 8px rgba(15, 42, 74, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    --float-shadow: 0 14px 32px rgba(15, 42, 74, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.98);
+
+    --mark-bg: #FFFFFF;
+    --mark-stroke: rgba(39, 156, 232, 0.30);
+    --mark-accent: #279CE8;
+    --mark-bar: #56BDF7;
+    --mark-bar-bg: #DCEBF8;
+    --mark-l1: #112233;
+    --mark-l2: #58728A;
+    --mark-l3: #93A9BD;
+
+    --text: #111D2B;
+    --text-2: rgba(17, 29, 43, 0.68);
+    --text-3: rgba(17, 29, 43, 0.44);
+    --divider: rgba(15, 42, 74, 0.08);
+
+    /* Iconic Windows 7 Wallpaper Sky-Cerulean Aero Glass */
+    --accent: #279CE8;
+    --accent-2: #57C0F8;
+    --accent-btn-bg: linear-gradient(180deg, #62C6FA 0%, #2AA0EB 52%, #1989D4 100%);
+    --accent-btn-gloss: inset 0 1.5px 0 rgba(255, 255, 255, 0.66), inset 0 -1px 0 rgba(12, 74, 110, 0.14);
+    --accent-glow: rgba(39, 156, 232, 0.28);
+    --accent-soft: rgba(39, 156, 232, 0.11);
+    --accent-border: rgba(39, 156, 232, 0.38);
+    --accent-fg: #0D6EB3;
+
+    --danger: #E11D48;
+    --danger-2: #F43F5E;
+    --danger-glow: rgba(225, 29, 72, 0.22);
+
+    --ok: #16A34A;
+    --ok-bg: rgba(22, 163, 74, 0.11);
+    --ok-border: rgba(22, 163, 74, 0.30);
+    --ok-fg: #15803D;
+
+    --warn-bg: rgba(245, 158, 11, 0.13);
+    --warn-border: rgba(217, 119, 6, 0.32);
+    --warn-fg: #92400E;
+
+    --act-bg: rgba(39, 156, 232, 0.13);
+    --act-fg: #0D6EB3;
+
+    --err-bg: rgba(225, 29, 72, 0.10);
+    --err-fg: #BE123C;
+
+    --dim-bg: rgba(100, 116, 139, 0.11);
+    --dim-fg: #475569;
+
+    /* Refined Windows 7 Aero palette: Sky Blue + Fresh Aqua + Soft Violet */
+    --tag-main-bg: rgba(39, 156, 232, 0.11);
+    --tag-main-fg: #0D6EB3;
+
+    --sel-bg: rgba(14, 165, 164, 0.11);
+    --sel-border: rgba(14, 165, 164, 0.34);
+    --sel-fg: #0F766E;
+
+    --opt-bg: rgba(127, 0, 255, 0.09);
+    --opt-border: rgba(127, 0, 255, 0.30);
+    --opt-fg: #6B21A8;
+
+    --row-hover: rgba(39, 156, 232, 0.055);
+    --part-bg: rgba(255, 255, 255, 0.88);
+    --part-border: rgba(15, 42, 74, 0.12);
+    --part-fg: #334155;
+    --ext-bg: rgba(255, 255, 255, 0.72);
+    --ext-border: rgba(15, 42, 74, 0.09);
+    --ext-fg: #546578;
+
+    --scroll-thumb: rgba(15, 42, 74, 0.16);
+    --scroll-thumb-h: rgba(15, 42, 74, 0.32);
+    --win-hover: rgba(15, 42, 74, 0.07);
+    --win-close-hover: rgba(225, 29, 72, 0.90);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; width: 100%; overflow: hidden;
+    font-family: var(--font); color: var(--text);
+    background-color: var(--bg-base);
+    line-height: 1.5;
+    user-select: none; -webkit-font-smoothing: antialiased;
+  }
+
+  /* Freeze all CSS transitions during active window drag-resize so nothing lags or wobbles behind the frame */
+  html.is-resizing *,
+  html.is-resizing *::before,
+  html.is-resizing *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Pre-rendered 160x90 GPU-stretched ambient backdrop: 0.01ms per resize frame (240Hz smooth, zero gradient re-rasterization!) */
+  .bg-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none; display: block;
+  }
+
+  /* Thai typography polish: clean weight & spacing on headings only (never stretching filenames) */
+  [data-lang="th"] h1,
+  [data-lang="th"] h2,
+  [data-lang="th"] h3,
+  [data-lang="th"] .game-title {
+    letter-spacing: 0.018em;
+    font-weight: 500;
+  }
+
+  /* ==================== APP FRAME ==================== */
+  .app-frame {
+    position: relative; z-index: 1;
+    height: 100%; width: 100%;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ==================== ZERO-LAG LIQUID GLASS SURFACE ==================== */
+  .glass {
+    position: relative; overflow: hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-border-top);
+    border-radius: var(--r-card);
+    box-shadow: var(--glass-shadow);
+    contain: layout style paint;
+  }
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: var(--glass-sheen); pointer-events: none; z-index: 0;
+  }
+  .glass > * { position: relative; z-index: 1; }
+
+  /* ==================== SLEEK FRAMELESS LIQUID GLASS TOPBAR (NO CHEESY SUBTITLE) ==================== */
+  .topbar {
+    height: 3.1rem; flex-shrink: 0;
+    width: 100%; max-width: min(100%, 132rem); margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.55rem 1.15rem 0.1rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+  .brand-mark {
+    width: 1.75rem; height: 1.75rem; flex-shrink: 0;
+    border-radius: 0.52rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    display: grid; place-items: center;
+    transition: transform 0.2s var(--spring);
+  }
+  .brand:hover .brand-mark { transform: scale(1.05); }
+  .brand-mark svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .brand-title {
+    font-size: 0.94rem; font-weight: 500; letter-spacing: -0.01em;
+    color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+  .top-sep { width: 1px; height: 1.1rem; background: var(--divider); margin: 0 0.15rem; }
+
+  /* Sliding Liquid Glass Segmented Controls - pixel-locked across EN/TH */
+  .seg {
+    position: relative; display: inline-flex; align-items: center; padding: 0.2rem;
+    border-radius: 999px; background: var(--glass-inset); border: 1px solid var(--glass-border);
+  }
+  .seg.elevated {
+    background: var(--glass-bg); border-top-color: var(--glass-border-top); box-shadow: var(--glass-shadow-sm);
+  }
+  .seg-thumb {
+    position: absolute; top: 0.2rem; left: 0.2rem; bottom: 0.2rem; border-radius: 999px;
+    background: var(--glass-bg-strong); box-shadow: var(--glass-shadow-sm);
+    pointer-events: none; z-index: 0;
+    transition: transform 0.2s var(--spring);
+  }
+  .seg-thumb.accent {
+    background: var(--accent-btn-bg);
+    box-shadow: 0 3px 10px var(--accent-glow), var(--accent-btn-gloss);
+  }
+  .seg button {
+    position: relative; z-index: 1; border: none; background: transparent; color: var(--text-2);
+    font: 500 0.76rem/1 var(--font); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: color 0.14s var(--ease);
+  }
+  .seg button:hover:not(:disabled):not(.active):not(.active-accent) { color: var(--text); }
+  .seg button.active { color: var(--text); }
+  .seg button.active-accent { color: #fff; font-weight: 600; }
+  .seg button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  .lang-switch { height: 2.05rem; width: 5.7rem; }
+  .lang-switch .seg-thumb { width: calc(50% - 0.2rem); }
+  .lang-switch button { flex: 1; height: 1.55rem; }
+
+  .win-controls { display: inline-flex; align-items: center; gap: 0.2rem; }
+  .win-btn {
+    width: 1.95rem; height: 1.95rem; border-radius: 0.58rem; border: none;
+    background: transparent; color: var(--text-2); cursor: pointer;
+    display: grid; place-items: center;
+    transition: background 0.12s var(--ease), color 0.12s var(--ease), transform 0.12s var(--spring);
+  }
+  .win-btn:hover { background: var(--win-hover); color: var(--text); }
+  .win-btn:active { transform: scale(0.92); }
+  .win-btn.close:hover { background: var(--win-close-hover); color: #fff; }
+
+  /* ==================== LIQUID GLASS BUTTONS ==================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    height: 2.05rem; padding: 0 0.85rem; border-radius: 999px;
+    border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top);
+    background: var(--glass-bg); box-shadow: var(--glass-shadow-sm);
+    color: var(--text); font: 500 0.78rem/1 var(--font); cursor: pointer; white-space: nowrap;
+    transition: background 0.14s var(--ease), transform 0.14s var(--spring), filter 0.14s var(--ease);
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:not(.primary):not(.danger):hover:not(:disabled) { background: var(--glass-bg-hover); }
+  .btn:active:not(:disabled) { transform: scale(0.96); }
+  .btn:disabled { opacity: 0.44; cursor: not-allowed; }
+  .btn.sm { height: 1.9rem; padding: 0 0.72rem; font-size: 0.75rem; }
+  .btn.lg { height: 2.55rem; padding: 0 1.25rem; font-size: 0.85rem; }
+  .btn.ghost { background: var(--glass-inset); border-top-color: var(--glass-border); box-shadow: none; color: var(--text-2); }
+  .btn.ghost:hover:not(:disabled) { background: var(--glass-bg-hover); color: var(--text); }
+  .btn.icon-only { width: 1.9rem; padding: 0; }
+
+  .btn.primary {
+    background: var(--accent-btn-bg);
+    border-color: rgba(255, 255, 255, 0.26); color: #fff; font-weight: 500;
+    box-shadow: 0 6px 18px var(--accent-glow), var(--accent-btn-gloss);
+  }
+  .btn.primary:hover:not(:disabled) {
+    background: var(--accent-btn-bg);
+    filter: brightness(1.07);
+  }
+  .btn.primary:disabled { box-shadow: none; }
+
+  .btn.danger {
+    background: linear-gradient(135deg, var(--danger), var(--danger-2));
+    border-color: rgba(255, 255, 255, 0.22); color: #fff; font-weight: 500;
+    box-shadow: 0 6px 18px var(--danger-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+  .btn.danger:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--danger), var(--danger-2));
+    filter: brightness(1.07);
+  }
+  .btn.danger:disabled { box-shadow: none; }
+
+  .theme-btn { width: 2.05rem; height: 2.05rem; padding: 0; }
+  .theme-icon { display: inline-flex; align-items: center; transition: transform 0.32s var(--spring); }
+  .theme-icon.spin { transform: rotate(360deg); }
+
+  /* ==================== STAGE CONTAINER (BOUNDED FOR 4:3 → 32:9 / TRIPLE SCREEN / 8K) ==================== */
+  .stage {
+    flex: 1; min-height: 0; width: 100%;
+    max-width: min(100%, 132rem);
+    margin: 0 auto;
+    padding: 0.65rem 1.15rem 1rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    overflow: hidden;
+  }
+
+  .banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.6rem 1rem; border-radius: 0.9rem; flex-shrink: 0;
+    font-size: 0.8rem; font-weight: 500;
+  }
+  .banner.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-fg); }
+  .banner.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-fg); }
+  .banner-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+
+  /* ==================== VIEW 1: LIQUID GLASS WELCOME SCREEN ==================== */
+  .welcome-wrap {
+    flex: 1; min-height: 0; overflow-y: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0.4rem 0 1.2rem; gap: 0.85rem;
+  }
+  .welcome-card {
+    width: 100%; max-width: 42rem;
+    padding: 1.95rem 2.15rem 1.65rem;
+  }
+  .welcome-card h2 {
+    font-size: 1.48rem; font-weight: 600; line-height: 1.35;
+    min-height: 2.05rem; margin-bottom: 0.3rem; letter-spacing: -0.015em;
+  }
+  .welcome-sub {
+    font-size: 0.84rem; color: var(--text-2); line-height: 1.5;
+    min-height: 1.3rem; margin-bottom: 1.25rem;
+  }
+  .welcome-sub strong { font-weight: 500; color: var(--text); }
+
+  .input-bar {
+    display: flex; align-items: center; gap: 0.45rem; height: 2.85rem;
+    background: var(--glass-inset); border: 1px solid var(--glass-border);
+    border-radius: 0.95rem; padding: 0 0.38rem 0 0.95rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.14);
+    transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+  }
+  .input-bar:focus-within { border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .input-bar input {
+    flex: 1; background: transparent; border: none; outline: none; min-width: 0;
+    color: var(--text); font: 400 0.86rem/1.4 var(--font);
+  }
+  .input-bar input::placeholder { color: var(--text-3); }
+  #pasteBtn { width: 4.9rem; padding: 0; flex-shrink: 0; }
+  #loadBtn  { width: 4.5rem; padding: 0; flex-shrink: 0; }
+
+  .how-guide {
+    margin-top: 1rem; padding: 0.9rem 1.05rem; border-radius: 0.92rem;
+    background: var(--glass-inset); border: 1px solid var(--divider);
+    display: flex; flex-direction: column; gap: 0.62rem;
+  }
+  .how-row {
+    display: flex; align-items: center; gap: 0.65rem;
+    font-size: 0.785rem; color: var(--text-2); line-height: 1.45;
+  }
+  .how-row strong { color: var(--text); font-weight: 500; }
+  .step-num {
+    width: 1.3rem; height: 1.3rem; border-radius: 50%;
+    display: inline-grid; place-items: center; flex-shrink: 0;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    font-size: 0.68rem; font-weight: 600; color: var(--accent-fg); font-style: normal;
+  }
+  .ff-link-chip {
+    display: inline-flex; align-items: center; padding: 0.08rem 0.55rem; border-radius: 999px;
+    background: var(--sel-bg); border: 1px solid var(--sel-border);
+    color: var(--sel-fg); font-weight: 500; font-size: 0.74rem;
+    text-decoration: none; white-space: nowrap;
+  }
+
+  .welcome-meta {
+    margin-top: 1.1rem; padding-top: 0.95rem; border-top: 1px solid var(--divider);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  }
+  .folder-group { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; min-width: 0; flex: 1; }
+  .folder-chip {
+    display: inline-flex; align-items: center; gap: 0.45rem; height: 2rem;
+    padding: 0 0.75rem; border-radius: 999px; max-width: 100%;
+    background: var(--glass-inset); border: 1px solid var(--glass-border);
+    color: var(--text); font: 400 0.77rem/1 var(--font); cursor: pointer;
+    transition: border-color 0.14s var(--ease), transform 0.14s var(--spring);
+  }
+  .folder-chip:hover { border-color: var(--accent-border); transform: translateY(-1px); }
+  .folder-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .disk-tag {
+    font-size: 0.73rem; color: var(--text-3); white-space: nowrap; flex-shrink: 0;
+  }
+  .disk-tag.warn { color: var(--warn-fg); font-weight: 500; }
+  .total-size-pill {
+    font-size: 0.73rem; font-weight: 500; height: 1.55rem; padding: 0 0.58rem;
+    border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--glass-inset); border: 1px solid var(--glass-border);
+    color: var(--text-2); white-space: nowrap; flex-shrink: 0;
+  }
+  .welcome-links { display: inline-flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
+  .text-link {
+    background: none; border: none; color: var(--accent-fg); font: 500 0.77rem var(--font);
+    cursor: pointer; padding: 0.35rem 0.55rem; border-radius: 0.5rem; white-space: nowrap;
+    transition: background 0.14s var(--ease);
+  }
+  .text-link:hover { background: var(--accent-soft); }
+  #welcomeFileBtn { width: 6.4rem; text-align: center; }
+  #welcomeOpenFolderBtn { width: 6.4rem; text-align: center; }
+
+  /* Recent Links Liquid Glass Panel */
+  .history-card {
+    width: 100%; max-width: 42rem;
+    padding: 0.9rem 1.15rem 0.95rem;
+  }
+  .history-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 0.55rem; padding: 0 0.15rem;
+  }
+  .history-title { font-size: 0.76rem; font-weight: 500; color: var(--text-2); }
+  .history-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 11.5rem; overflow-y: auto; }
+  .history-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+    padding: 0.5rem 0.75rem; border-radius: 0.72rem;
+    background: var(--glass-inset); border: 1px solid transparent; cursor: pointer;
+    transition: background 0.14s var(--ease), border-color 0.14s var(--ease);
+  }
+  .history-item:hover { background: var(--glass-bg-hover); border-color: var(--glass-border); }
+  .history-main { display: flex; align-items: center; gap: 0.65rem; min-width: 0; flex: 1; }
+  .history-name { font-size: 0.82rem; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .history-meta { font-size: 0.72rem; color: var(--text-3); white-space: nowrap; flex-shrink: 0; }
+  .history-del {
+    border: none; background: transparent; color: var(--text-3); cursor: pointer;
+    width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center;
+    opacity: 0.65; flex-shrink: 0;
+  }
+  .history-del:hover { background: var(--err-bg); color: var(--err-fg); opacity: 1; }
+
+  .lang-whisper {
+    width: 100%; max-width: 42rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    padding: 0.6rem 0.9rem 0.6rem 1.15rem; border-radius: 999px;
+    background: var(--glass-bg); border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-border-top); box-shadow: var(--glass-shadow-sm);
+    font-size: 0.8rem; color: var(--text-2);
+  }
+  .lang-whisper strong { color: var(--text); font-weight: 500; }
+  .whisper-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+
+  /* ==================== VIEW 2: LOADED WORKSPACE (ADAPTIVE 1-COL / 2-PANE LIQUID GLASS) ==================== */
+  .workspace {
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  .workspace-grid {
+    flex: 1; min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "summary"
+      "extras"
+      "files"
+      "dock";
+    gap: 0.68rem;
+  }
+  .workspace-grid.no-extras {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "summary"
+      "files"
+      "dock";
+  }
+
+  /* Summary Glass Card */
+  .summary-panel {
+    grid-area: summary;
+    padding: 0.75rem 1.05rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  }
+  .game-info { display: flex; align-items: center; gap: 0.65rem; min-width: 0; flex: 1; }
+  .game-title {
+    font-size: 1rem; font-weight: 600; line-height: 1.3;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .count-badge {
+    font-size: 0.74rem; font-weight: 500; height: 1.6rem; min-width: 8.6rem; padding: 0 0.65rem;
+    border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent-fg); white-space: nowrap; flex-shrink: 0;
+  }
+  .summary-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+  #loadedFolderBtn { max-width: 13.5rem; }
+  #openFolderBtn, #openIdmBtn, #newLinkBtn { min-width: 5.3rem; }
+
+  /* Optional / Language Packs Glass Card */
+  .extras-panel {
+    grid-area: extras;
+    padding: 0.75rem 1.05rem;
+    display: flex; flex-direction: column; gap: 0.55rem;
+    overflow-y: auto;
+  }
+  .shelf-row { display: flex; flex-direction: column; gap: 0.42rem; }
+  .shelf-title {
+    font-size: 0.77rem; font-weight: 500; color: var(--text-2);
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .shelf-hint { font-weight: 400; color: var(--text-3); font-size: 0.73rem; }
+  .chip-wrap { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.38rem;
+    height: 1.75rem; padding: 0 0.72rem; border-radius: 999px;
+    background: var(--glass-inset); border: 1px solid var(--glass-border);
+    color: var(--text-2); font: 400 0.75rem/1 var(--font); cursor: pointer;
+    transition: border-color 0.14s var(--ease), background 0.14s var(--ease), color 0.14s var(--ease), transform 0.14s var(--spring);
+  }
+  .chip:hover:not(:disabled) { border-color: var(--glass-border-top); color: var(--text); transform: translateY(-1px); }
+  .chip:active:not(:disabled) { transform: scale(0.95); }
+  .chip.on-opt { background: var(--opt-bg); border-color: var(--opt-border); color: var(--opt-fg); font-weight: 500; }
+  .chip.on-sel { background: var(--sel-bg); border-color: var(--sel-border); color: var(--sel-fg); font-weight: 500; }
+  .chip-dot { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: currentColor; }
+
+  /* Files Glass Card */
+  .files-panel {
+    grid-area: files;
+    min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  .list-toolbar {
+    padding: 0.6rem 1rem; min-height: 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.6rem; flex-wrap: wrap;
+    border-bottom: 1px solid var(--divider); flex-shrink: 0;
+  }
+  .toolbar-toggles { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+  .toggle-inline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.77rem; font-weight: 400; color: var(--text-2); cursor: pointer; white-space: nowrap;
+  }
+  .toggle-inline:hover { color: var(--text); }
+  #skipExistingToggle { min-width: 11.9rem; }
+  #gameFolderToggle   { min-width: 11.5rem; }
+
+  .switch {
+    width: 2.1rem; height: 1.18rem; border-radius: 999px; position: relative; flex-shrink: 0;
+    background: var(--glass-inset); border: 1px solid var(--glass-border);
+    transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 0.125rem; left: 0.125rem;
+    width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--text-2);
+    transition: transform 0.18s var(--spring), background 0.16s var(--ease);
+  }
+  .switch.on { background: var(--accent); border-color: var(--accent-border); }
+  .switch.on::after { transform: translateX(0.92rem); background: #fff; }
+
+  .list-right { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .search-box {
+    display: flex; align-items: center; gap: 0.4rem;
+    height: 1.9rem; padding: 0 0.72rem; border-radius: 999px;
+    background: var(--glass-inset); border: 1px solid var(--glass-border); width: 10.6rem;
+    transition: border-color 0.14s var(--ease);
+  }
+  .search-box:focus-within { border-color: var(--accent-border); }
+  .search-box input {
+    width: 100%; background: transparent; border: none; outline: none;
+    color: var(--text); font: 400 0.77rem var(--font);
+  }
+  .search-box input::placeholder { color: var(--text-3); }
+  #btnSelectMain { width: 5.7rem; padding: 0; }
+  #btnSelectUnfinished { width: 5.7rem; padding: 0; }
+  #btnSelectAll  { width: 4.8rem; padding: 0; }
+
+  /* ==================== ULTRA-READABLE PROMPT FILE LIST (UNIFORM WIDTH, ZERO TERMINAL FONT) ==================== */
+  .file-list {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 0.42rem 0.62rem 0.58rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.14rem;
+    contain: strict;
+  }
+  .file-list::-webkit-scrollbar,
+  .history-list::-webkit-scrollbar,
+  .welcome-wrap::-webkit-scrollbar,
+  .extras-panel::-webkit-scrollbar { width: 0.45rem; }
+  .file-list::-webkit-scrollbar-track,
+  .history-list::-webkit-scrollbar-track,
+  .welcome-wrap::-webkit-scrollbar-track,
+  .extras-panel::-webkit-scrollbar-track { background: transparent; }
+  .file-list::-webkit-scrollbar-thumb,
+  .history-list::-webkit-scrollbar-thumb,
+  .welcome-wrap::-webkit-scrollbar-thumb,
+  .extras-panel::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb); border-radius: 99px;
+  }
+  .file-list::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-h); }
+
+  .file-row {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 0.65rem; height: 2.38rem;
+    padding: 0 0.72rem; border-radius: 0.72rem; cursor: pointer;
+    contain: layout style paint;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2.38rem;
+  }
+  .file-row-fill {
+    position: absolute; top: 0; left: 0; bottom: 0; width: 0%;
+    background: var(--accent-soft); pointer-events: none; z-index: 0;
+    border-radius: inherit;
+    transition: width 0.28s var(--ease);
+  }
+  .file-row > :not(.file-row-fill) { position: relative; z-index: 1; }
+  .file-row:hover { background: var(--row-hover); }
+  .file-row.unchecked .file-base,
+  .file-row.unchecked .file-part,
+  .file-row.unchecked .file-idx { opacity: 0.42; }
+
+  .chk {
+    width: 1.15rem; height: 1.15rem; border-radius: 0.38rem; flex-shrink: 0;
+    border: 1.5px solid var(--glass-border-top); background: var(--glass-inset);
+    display: grid; place-items: center; color: #fff;
+  }
+  .chk svg { width: 0.72rem; height: 0.72rem; display: block; pointer-events: none; }
+  .chk.on {
+    background: var(--accent-btn-bg);
+    border-color: transparent;
+    box-shadow: var(--accent-btn-gloss);
+  }
+  .chk.pop { animation: popCheck 0.2s var(--spring); }
+
+  /* Crisp Prompt fixed-width digits (0.0px variance across 0-9 in BOTH EN & TH) */
+  .num-d { display: inline-block; width: 0.62em; text-align: center; }
+
+  .file-idx {
+    font-size: 0.75rem; font-weight: 400; color: var(--text-3);
+    width: 1.65rem; text-align: right; flex-shrink: 0;
+    letter-spacing: 0 !important;
+  }
+
+  /* Clean readable Prompt filename: crisp stem + muted source marker, isolated from Thai letter-spacing */
+  .file-name {
+    flex: 1; min-width: 0;
+    font-family: var(--font); font-size: 0.84rem; font-weight: 400; line-height: 1.35;
+    color: var(--text); letter-spacing: 0 !important;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .file-base { color: var(--text); font-weight: 400; }
+  .file-dim { color: var(--text-3); font-size: 0.78rem; font-weight: 300; }
+
+  /* Dedicated fixed-width aligned Part / Extension badge - makes every row end at the EXACT same pixel! */
+  .file-part {
+    flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 1.48rem; width: 5.8rem; border-radius: 0.45rem;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0 !important;
+    background: var(--part-bg); border: 1px solid var(--part-border); color: var(--part-fg);
+    white-space: nowrap;
+  }
+  .file-part.ext-only {
+    background: var(--ext-bg); border-color: var(--ext-border); color: var(--ext-fg); font-weight: 400;
+  }
+
+  .tag-badge {
+    font-size: 0.71rem; font-weight: 500; height: 1.42rem; width: 4.6rem; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .tag-main { background: var(--tag-main-bg); color: var(--tag-main-fg); }
+  .tag-optional { background: var(--opt-bg); color: var(--opt-fg); }
+  .tag-selective { background: var(--sel-bg); color: var(--sel-fg); }
+
+  .st-badge {
+    font-size: 0.71rem; font-weight: 500; height: 1.42rem; min-width: 6.4rem; padding: 0 0.55rem; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap;
+  }
+  .st-badge.empty { visibility: hidden; }
+  .st-queued, .st-done { background: var(--ok-bg); color: var(--ok-fg); }
+  .st-active { background: var(--act-bg); color: var(--act-fg); }
+  .st-failed { background: var(--err-bg); color: var(--err-fg); }
+  .st-exists { background: var(--dim-bg); color: var(--dim-fg); }
+
+  .empty-search {
+    padding: 2.5rem 1rem; text-align: center; color: var(--text-3); font-size: 0.84rem;
+    grid-column: 1 / -1;
+  }
+
+  /* ==================== ACTION & PROGRESS DOCK ==================== */
+  .dock-panel {
+    grid-area: dock;
+    padding: 0.9rem 1.05rem;
+    display: flex; flex-direction: column; gap: 0.72rem;
+  }
+  .dock-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap;
+  }
+  .controls-inline { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+  .engine-seg { height: 2.08rem; width: 14.4rem; }
+  .engine-seg .seg-thumb { width: calc((100% - 0.4rem) / 3); }
+  .engine-seg button { flex: 1; height: 1.62rem; }
+
+  .mode-seg { height: 2.08rem; width: 13.6rem; }
+  .mode-seg .seg-thumb { width: calc(50% - 0.2rem); }
+  .mode-seg button { flex: 1; height: 1.62rem; }
+
+  .parallel-wrap {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0 0.22rem 0 0.72rem; height: 2.08rem; border-radius: 999px;
+    background: var(--glass-inset); border: 1px solid var(--glass-border);
+    font-size: 0.77rem; color: var(--text-2); flex-shrink: 0;
+  }
+  #parallelLabel { width: 6.2rem; text-align: center; white-space: nowrap; }
+  .auto-pill-btn {
+    height: 1.56rem; padding: 0 0.62rem; border-radius: 999px; border: 1px solid transparent;
+    background: transparent; color: var(--text-2); font: 500 0.74rem/1 var(--font);
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.14s var(--ease), color 0.14s var(--ease), border-color 0.14s var(--ease);
+  }
+  .auto-pill-btn:hover:not(:disabled):not(.active) { color: var(--text); }
+  .auto-pill-btn.active {
+    background: var(--accent-btn-bg); color: #fff; font-weight: 600;
+    box-shadow: 0 3px 10px var(--accent-glow), var(--accent-btn-gloss);
+  }
+  .auto-pill-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  .parallel-nums { background: transparent; border: none; padding: 0.2rem 0; height: 1.98rem; width: 8.85rem; }
+  .parallel-nums .seg-thumb { width: 1.65rem; left: 0; }
+  .parallel-nums.is-auto .seg-thumb { opacity: 0; pointer-events: none; }
+  .parallel-nums button { width: 1.65rem; height: 1.56rem; margin-right: 0.14rem; font-size: 0.77rem; }
+  .parallel-nums button:last-child { margin-right: 0; }
+
+  .telemetry-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap;
+    min-height: 1.35rem;
+  }
+  .telemetry-left { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .eta-tag { font-size: 0.73rem; color: var(--text-2); white-space: nowrap; }
+  .speed-pill {
+    font-size: 0.73rem; font-weight: 600; padding: 0.12rem 0.55rem;
+    border-radius: 999px; flex-shrink: 0;
+    background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-fg);
+    white-space: nowrap;
+  }
+
+  .dock-btns { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+  #startBtn, #stopBtn { min-width: 13.8rem; }
+  #retryBtn { min-width: 8.5rem; }
+  #skipWaitBtn { min-width: 6.8rem; }
+
+  .batch-progress { display: flex; flex-direction: column; gap: 0.4rem; }
+  .progress-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 1.4rem; }
+  .progress-meta { display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 0.79rem; color: var(--text-2); }
+  .progress-meta strong { color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .size-pill {
+    font-size: 0.72rem; font-weight: 500; padding: 0.1rem 0.5rem;
+    border-radius: 999px; flex-shrink: 0;
+    background: var(--glass-inset); border: 1px solid var(--divider); color: var(--text-2);
+  }
+  .pct-readout {
+    min-width: 3.4rem; text-align: right;
+    font-size: 1.2rem; font-weight: 600; line-height: 1; flex-shrink: 0;
+    color: var(--accent-fg);
+  }
+  .pct-readout.idle { color: var(--text-3); font-size: 0.94rem; font-weight: 500; }
+  .pct-readout.done { color: var(--ok-fg); }
+
+  .progress-track {
+    position: relative; height: 0.58rem; border-radius: 999px;
+    background: var(--glass-inset); overflow: hidden; border: 1px solid var(--divider);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.20);
+  }
+  .progress-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: var(--accent-btn-bg);
+    box-shadow: 0 0 10px var(--accent-glow), var(--accent-btn-gloss);
+    transition: width 0.26s var(--ease);
+  }
+  .progress-fill.done {
+    background: linear-gradient(90deg, #16A34A, #4ADE80);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.32);
+  }
+  .mode-caption { font-size: 0.74rem; color: var(--text-3); line-height: 1.4; min-height: 1.05rem; }
+
+  /* ==================== 2-PANE WORKSTATION BREAKPOINT (16:9 MAXIMIZED, 21:9, 32:9, 4K, 8K, TRIPLE SCREEN) ==================== */
+  /* Fixed rem sidebar width (NOT vw!) so resizing never shifts or shakes the left sidebar horizontally! */
+  @media (min-width: 1160px) {
+    .workspace-grid {
+      grid-template-columns: 23.5rem minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "summary files"
+        "extras  files"
+        "dock    files";
+      gap: 0.75rem;
+    }
+    .workspace-grid.no-extras {
+      grid-template-columns: 23.5rem minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr);
+      grid-template-areas:
+        "summary files"
+        "dock    files"
+        ".       files";
+    }
+
+    .summary-panel {
+      flex-direction: column; align-items: stretch; gap: 0.72rem;
+      padding: 1rem 1.08rem;
+    }
+    .game-info { flex-direction: column; align-items: flex-start; gap: 0.45rem; }
+    .game-title { font-size: 1.08rem; width: 100%; }
+    .summary-actions { flex-wrap: wrap; gap: 0.45rem; }
+    #loadedFolderBtn { width: 100%; max-width: none; justify-content: flex-start; }
+    #openFolderBtn, #openIdmBtn, #newLinkBtn { flex: 1; min-width: 0; }
+
+    .extras-panel {
+      padding: 0.95rem 1.08rem;
+      min-height: 0;
+      align-self: start;
+      max-height: 100%;
+    }
+
+    .dock-panel {
+      padding: 1rem 1.08rem;
+      gap: 0.85rem;
+    }
+    .dock-top { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+    .controls-inline { flex-direction: column; align-items: stretch; gap: 0.55rem; }
+    .engine-seg, .mode-seg { width: 100%; }
+    .engine-seg .seg-thumb { width: calc((100% - 0.4rem) / 3); }
+    .mode-seg .seg-thumb { width: calc(50% - 0.2rem); }
+    .engine-seg button, .mode-seg button { flex: 1; width: auto; }
+    .parallel-wrap { width: 100%; justify-content: space-between; padding-left: 0.75rem; }
+    #parallelLabel { width: auto; text-align: left; }
+    .dock-btns { flex-direction: column; align-items: stretch; }
+    #startBtn, #stopBtn, #retryBtn, #skipWaitBtn { width: 100%; min-width: 0; }
+  }
+
+  /* 2-Column File Grid on Ultrawide / 4K / 32:9 / Triple-Screen */
+  @media (min-width: 1750px) {
+    .file-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 0.65rem;
+    }
+  }
+
+  /* Compact 4:3 / Narrow Window Polish */
+  @media (max-width: 860px) {
+    .topbar { padding: 0.45rem 0.75rem 0.1rem; }
+    .stage { padding: 0.55rem 0.75rem 0.75rem; }
+    .summary-panel { flex-wrap: wrap; }
+    .dock-top { gap: 0.55rem; }
+    #startBtn, #stopBtn { width: 100%; }
+    .dock-btns { width: 100%; justify-content: flex-end; }
+  }
+
+  /* ==================== MODAL, DROP OVERLAY & LIQUID GLASS TOAST ==================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 45;
+    background: rgba(4, 4, 10, 0.68);
+    display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+  }
+  .modal-card {
+    width: 100%; max-width: 28rem; padding: 1.65rem 1.7rem 1.45rem;
+    box-shadow: var(--float-shadow);
+  }
+  .modal-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .modal-icon {
+    width: 2.35rem; height: 2.35rem; border-radius: 0.72rem; flex-shrink: 0;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--accent-fg); display: grid; place-items: center;
+  }
+  .modal-card h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+  .modal-card p { font-size: 0.83rem; color: var(--text-2); line-height: 1.6; margin-bottom: 1.35rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.55rem; }
+  #verifyCancelBtn { min-width: 6.4rem; }
+  #verifyProceedBtn { min-width: 12rem; }
+
+  .drop-overlay {
+    position: fixed; inset: 0.85rem; z-index: 50; border-radius: 1.4rem;
+    background: var(--glass-bg-strong);
+    border: 2px dashed var(--accent); display: none; align-items: center; justify-content: center;
+    font-size: 1.05rem; font-weight: 500; color: var(--text);
+  }
+  .drop-overlay.show { display: flex; }
+
+  /* Refined Frosted Liquid Glass Notification Toast */
+  .toast {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    max-width: min(27.5rem, calc(100vw - 2.5rem));
+    padding: 0.78rem 1.05rem; border-radius: 0.92rem;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border-top);
+    border-left: 3.5px solid var(--accent);
+    box-shadow: var(--float-shadow);
+    font-size: 0.81rem; font-weight: 400; line-height: 1.5; color: var(--text);
+    opacity: 0; pointer-events: none; cursor: pointer;
+    transform: translateY(0.6rem) scale(0.98);
+    transition: opacity 0.18s var(--ease), transform 0.22s var(--spring);
+  }
+  .toast.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+  .toast.error { border-left-color: var(--danger); }
+  .toast.success { border-left-color: var(--ok); }
+  .toast-icon { flex-shrink: 0; margin-top: 0.1rem; display: grid; place-items: center; }
+  .toast.error .toast-icon { color: var(--err-fg); }
+  .toast.success .toast-icon { color: var(--ok-fg); }
+  .toast:not(.error):not(.success) .toast-icon { color: var(--accent-fg); }
+
+  @keyframes popCheck {
+    0%   { transform: scale(0.84); }
+    55%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="drop-overlay" id="dropOverlay">Drop your .txt link file or URL here</div>
+  <input type="file" id="fileInput" accept=".txt,text/plain" class="hidden">
+
+  <div class="modal-backdrop hidden" id="verifyModal">
+    <div class="glass modal-card">
+      <div class="modal-head">
+        <div class="modal-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h3 id="verifyTitle">Quick website check needed</h3>
+      </div>
+      <p id="verifyBody">
+        <strong>fuckingfast.co</strong> asked for a quick browser check before releasing these links.
+        Click below to open the verification window once, complete the check if asked, and downloads will start automatically.
+      </p>
+      <div class="modal-actions">
+        <button class="btn" id="verifyCancelBtn">Not Now</button>
+        <button class="btn primary" id="verifyProceedBtn">Open Verification Window</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-frame">
+    <!-- Refined Frameless Liquid Glass Top Bar (clean mark + title, zero cheesy tagline) -->
+    <header class="topbar" id="topbar" data-tauri-drag-region>
+      <div class="brand" data-tauri-drag-region>
+        <div class="brand-mark" data-tauri-drag-region>
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--mark-bg)" stroke="var(--mark-stroke)" stroke-width="1.3"/>
+            <rect x="7" y="9" width="10" height="2.2" rx="1.1" fill="var(--mark-l1)"/>
+            <rect x="7" y="13.8" width="7.6" height="2.2" rx="1.1" fill="var(--mark-l2)"/>
+            <rect x="7" y="18.6" width="5.4" height="2.2" rx="1.1" fill="var(--mark-l3)"/>
+            <path d="M21.8 9.2V20.6M21.8 20.6L18.2 17M21.8 20.6L25.4 17" stroke="var(--mark-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="7" y="23.8" width="18" height="1.8" rx="0.9" fill="var(--mark-bar-bg)"/>
+            <rect x="17.8" y="23.8" width="7.2" height="1.8" rx="0.9" fill="var(--mark-bar)"/>
+          </svg>
+        </div>
+        <h1 class="brand-title" data-tauri-drag-region>Fitgirl Grabber</h1>
+      </div>
+
+      <div class="top-actions">
+        <div class="seg elevated lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <div class="seg-thumb" id="langThumb"></div>
+          <button id="langEnBtn" class="active">EN</button>
+          <button id="langThBtn">ไทย</button>
+        </div>
+
+        <button class="btn theme-btn" id="themeBtn" title="Switch Dark / Light mode" aria-label="Switch Dark / Light mode">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true"></span>
+        </button>
+
+        <div class="top-sep"></div>
+
+        <div class="win-controls">
+          <button class="win-btn" id="winMinBtn" title="Minimize" aria-label="Minimize">
+            <svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+          </button>
+          <button class="win-btn" id="winMaxBtn" title="Maximize" aria-label="Maximize">
+            <svg width="10" height="10" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.35"/></svg>
+          </button>
+          <button class="win-btn close" id="winCloseBtn" title="Close" aria-label="Close">
+            <svg width="11" height="11" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="banner warn hidden" id="idmBanner">
+        <span id="idmBannerText">Internet Download Manager (IDM) wasn't found automatically.</span>
+        <div class="banner-actions">
+          <button class="btn sm" id="locateIdmBtn">Locate IDMan.exe</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: CLEAN STARTUP SCREEN -->
+      <main class="welcome-wrap" id="welcomeView">
+        <section class="glass welcome-card">
+          <h2 id="welcomeHeading">Paste a download link</h2>
+          <p class="welcome-sub" id="welcomeSub">
+            Paste a <strong>FuckingFast</strong> link or a <strong>FitGirl game page</strong> link below.
+          </p>
+
+          <div class="input-bar">
+            <input id="linkInput" type="text" placeholder="Paste link here or press Ctrl+V..." autocomplete="off" spellcheck="false">
+            <button class="btn sm primary" id="pasteBtn">Paste</button>
+            <button class="btn sm" id="loadBtn">Load</button>
+          </div>
+
+          <div class="how-guide">
+            <div class="how-row">
+              <i class="step-num">1</i>
+              <span id="howStep1">Right-click <span class="ff-link-chip">Filehoster: FuckingFast</span> and copy the link, or open it and copy the URL.</span>
+            </div>
+            <div class="how-row">
+              <i class="step-num">2</i>
+              <span id="howStep2">Click <strong>Paste</strong> above, pick your files, then click <strong>Download</strong>.</span>
+            </div>
+          </div>
+
+          <div class="welcome-meta">
+            <div class="folder-group">
+              <button class="folder-chip" id="welcomeFolderBtn" title="Click to change where files are saved">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+                <span id="welcomeFolderText">Downloads</span>
+              </button>
+              <span class="disk-tag hidden" id="welcomeDiskTag"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Games Quick Re-open -->
+        <section class="glass history-card hidden" id="historyCard">
+          <div class="history-head">
+            <span class="history-title" id="historyTitle">Recent Links</span>
+            <button class="text-link" id="clearHistoryBtn" style="padding:0.15rem 0.45rem;font-size:0.73rem;">Clear</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <div class="lang-whisper hidden" id="langWhisper">
+          <span><strong>ใช้งานเป็นภาษาไทยไหม?</strong> (สลับภาษาได้ตลอดเวลา)</span>
+          <div class="whisper-actions">
+            <button class="btn sm primary" id="whisperSwitchTh">เปลี่ยนเป็นภาษาไทย</button>
+            <button class="btn sm ghost icon-only" id="whisperDismiss" title="ใช้ภาษาอังกฤษต่อไป">✕</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 2: LOADED WORKSPACE -->
+      <main class="workspace hidden" id="loadedView">
+        <div class="banner ok hidden" id="doneBanner">
+          <span id="doneBannerText">All files downloaded!</span>
+          <div class="banner-actions">
+            <button class="btn sm" id="doneOpenFolderBtn">Open Folder</button>
+            <button class="btn sm" id="doneNewLinkBtn">Download Another</button>
+          </div>
+        </div>
+
+        <div class="banner warn hidden" id="spaceBanner">
+          <span id="spaceBannerText"></span>
+          <div class="banner-actions">
+            <button class="btn sm" id="spaceChangeFolderBtn">Change Folder</button>
+            <button class="btn sm ghost icon-only" id="spaceDismissBtn" title="Dismiss">✕</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid" id="workspaceGrid">
+          <section class="glass summary-panel">
+            <div class="game-info">
+              <div class="game-title" id="gameTitle">Download Queue</div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;flex-shrink:0;">
+                <span class="count-badge" id="selectedBadge">0 selected</span>
+                <span class="total-size-pill hidden" id="totalSizeBadge"></span>
+                <span class="disk-tag hidden" id="loadedDiskTag"></span>
+              </div>
+            </div>
+            <div class="summary-actions">
+              <button class="folder-chip" id="loadedFolderBtn" title="Change download folder">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+                <span id="loadedFolderText">Downloads</span>
+              </button>
+              <button class="btn sm" id="openFolderBtn">Folder</button>
+              <button class="btn sm ghost" id="openIdmBtn">Open IDM</button>
+              <button class="btn sm ghost" id="newLinkBtn">New Link</button>
+            </div>
+          </section>
+
+          <section class="glass extras-panel hidden" id="extrasShelf"></section>
+
+          <section class="glass files-panel">
+            <div class="list-toolbar">
+              <div class="toolbar-toggles">
+                <label class="toggle-inline" id="skipExistingToggle">
+                  <span class="switch on" id="skipSwitch"></span>
+                  <span id="skipExistingLabel">Skip already downloaded</span>
+                </label>
+                <label class="toggle-inline" id="gameFolderToggle">
+                  <span class="switch on" id="gameFolderSwitch"></span>
+                  <span id="gameFolderLabel">Separate game folder</span>
+                </label>
+              </div>
+              <div class="list-right">
+                <div class="search-box" id="searchWrap">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.55" style="flex-shrink:0">
+                    <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+                  </svg>
+                  <input id="searchInput" type="text" placeholder="Search files (Ctrl+F)...">
+                </div>
+                <button class="btn sm ghost" id="btnSelectMain">Game Only</button>
+                <button class="btn sm ghost" id="btnSelectUnfinished">Unfinished</button>
+                <button class="btn sm ghost" id="btnSelectAll">All</button>
+                <button class="btn sm ghost icon-only" id="btnRefresh" title="Refresh downloaded status (F5)">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+                  </svg>
+                </button>
+                <button class="btn sm ghost icon-only" id="btnCopyLinks" title="Copy selected links">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+                <button class="btn sm ghost icon-only" id="btnExportLinks" title="Export selected links to .txt">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="file-list" id="fileList"></div>
+          </section>
+
+          <section class="glass dock-panel">
+            <div class="dock-top">
+              <div class="controls-inline">
+                <div class="seg engine-seg" id="engineSeg" title="Choose Built-in fast downloader, Mister Download Manager, or IDM">
+                  <div class="seg-thumb" id="engineThumb"></div>
+                  <button id="engineBuiltin" class="active">Built-in</button>
+                  <button id="engineMdm">MDM</button>
+                  <button id="engineIdm">IDM</button>
+                </div>
+                <div class="seg mode-seg hidden" id="modeSeg">
+                  <div class="seg-thumb" id="modeThumb"></div>
+                  <button id="modeBatch" class="active">Fast</button>
+                  <button id="modeLive">Fresh Links</button>
+                </div>
+                <div class="parallel-wrap" id="parallelBox" title="How many files download simultaneously">
+                  <span id="parallelLabel">Files at a time</span>
+                  <div style="display:inline-flex;align-items:center;gap:0.2rem;">
+                    <button class="auto-pill-btn active" id="parallelAutoBtn">Auto</button>
+                    <div class="seg parallel-nums is-auto" id="parallelNums">
+                      <div class="seg-thumb accent" id="parallelThumb"></div>
+                      <button data-n="1">1</button>
+                      <button data-n="2">2</button>
+                      <button data-n="3">3</button>
+                      <button data-n="4">4</button>
+                      <button data-n="5">5</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dock-btns">
+                <button class="btn hidden" id="retryBtn">Retry Failed</button>
+                <button class="btn hidden" id="skipWaitBtn">Next File →</button>
+                <button class="btn lg primary" id="startBtn">Download Files</button>
+                <button class="btn lg danger hidden" id="stopBtn">Pause</button>
+              </div>
+            </div>
+
+            <div class="batch-progress">
+              <div class="progress-head">
+                <div class="progress-meta">
+                  <strong id="statusLine">Ready</strong>
+                </div>
+                <div class="pct-readout idle" id="pctReadout">0%</div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="telemetry-row hidden" id="telemetryRow">
+                <div class="telemetry-left">
+                  <span class="speed-pill hidden" id="speedPill"></span>
+                  <span class="size-pill hidden" id="sizePill"></span>
+                </div>
+                <span class="eta-tag hidden" id="etaTag"></span>
+              </div>
+              <div class="mode-caption" id="modeCaption">Auto-optimizes parallel files and overlaps ramp-up for full speed</div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon"></span>
+    <span id="toastText"></span>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const tauriApi = window.__TAURI__;
+const invoke = tauriApi ? tauriApi.core.invoke : async () => ({});
+const listen = tauriApi ? tauriApi.event.listen : async () => {};
+
+const ICON_MOON = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const ICON_SUN  = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+const ICON_ERR  = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+const ICON_OK   = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>`;
+const ICON_INFO = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+const ICON_CHK  = `<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.2L4.8 8.8L9.8 3.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const I18N = {
+  en: {
+    themeTooltip: "Switch Dark / Light mode",
+    idmMissing: "Internet Download Manager (IDM) wasn't found automatically.",
+    locateIdm: "Locate IDMan.exe",
+    idmConnected: "IDM connected!",
+    mdmMissing: "Mister Download Manager (MDM) wasn't found automatically.",
+    locateMdm: "Locate MDM",
+    mdmConnected: "Mister Download Manager connected!",
+    dropText: "Drop your .txt link file or URL here",
+    welcomeHeading: "Paste a download link",
+    welcomeSub: "Paste a <strong>FuckingFast</strong> link or a <strong>FitGirl game page</strong> link below.",
+    linkPlaceholder: "Paste link here or press Ctrl+V...",
+    paste: "Paste",
+    loading: "Loading…",
+    load: "Load",
+    historyTitle: "Recent Links",
+    clearHistory: "Clear",
+    historyFiles: (n) => `${n} files`,
+    freeSpace: (s) => `${s} free`,
+    howStep1: 'Right-click <span class="ff-link-chip">Filehoster: FuckingFast</span> and copy the link, or open it and copy the URL.',
+    howStep2: "Click <strong>Paste</strong> above, pick your files, then click <strong>Download</strong>.",
+    openBtn: "Folder",
+    openIdmBtn: "Open IDM",
+    openMdmBtn: "Open MDM",
+    newLink: "New Link",
+    downloadAnother: "Download Another",
+    openFolderBtn: "Open Folder",
+    langPacksTitle: "Language Packs",
+    langPacksHint: "pick the languages you want",
+    optFilesTitle: "Optional Files",
+    optFilesHint: "skipped by default, click to include",
+    skipExisting: "Skip already downloaded",
+    gameFolder: "Separate game folder",
+    parallelLabel: "Files at a time",
+    parallelTooltip: "How many files download simultaneously (1-5)",
+    changeFolder: "Change Folder",
+    lowSpaceMsg: (need, free, shortBy, est) =>
+      `Not enough free space: needs ${est ? "~" : ""}${need}, ${free} available (short by ${est ? "~" : ""}${shortBy})`,
+    searchPlaceholder: "Search files (Ctrl+F)...",
+    noSearchMatch: "No files match your search.",
+    gameOnly: "Game Only",
+    unfinishedBtn: "Unfinished",
+    allBtn: "All",
+    refreshTip: "Refresh downloaded files (F5)",
+    copyTip: "Copy selected links",
+    exportTip: "Export selected links to .txt",
+    refreshedToast: "File list refreshed",
+    copiedToast: (n) => `Copied ${n} link${n === 1 ? "" : "s"} to clipboard`,
+    exportedToast: (n) => `Exported ${n} link${n === 1 ? "" : "s"} to .txt`,
+    tagGame: "Game",
+    tagOptional: "Optional",
+    engineBuiltin: "Built-in",
+    engineIdm: "IDM",
+    engineMdm: "MDM",
+    engineTooltip: "Use Built-in fast downloader, Mister Download Manager (MDM), or IDM",
+    autoLabel: "Auto",
+    modeBatch: "Fast",
+    modeLive: "Fresh Links",
+    builtinAutoDesc: (act) => act > 0
+      ? `Auto-optimizing (${act} active) · overlaps next file early for full speed`
+      : "Auto-optimizes parallel files by part size and pre-starts next file early",
+    builtinManualDesc: (n) => `Built-in multi-connection engine · ${n} file${n === 1 ? "" : "s"} at a time (pause & resume anytime)`,
+    modeBatchDesc: (n) => `Queues all files right away · downloads ${n} file${n === 1 ? "" : "s"} at a time in IDM`,
+    modeLiveDesc: (n) => `Gets fresh links as files finish · downloads ${n} file${n === 1 ? "" : "s"} at a time (never expires)`,
+    mdmBatchDesc: (n) => `Queues all files right away · downloads ${n} file${n === 1 ? "" : "s"} at a time in MDM`,
+    mdmLiveDesc: (n) => `Gets fresh links as files finish · downloads ${n} file${n === 1 ? "" : "s"} at a time in MDM`,
+    stop: "Stop",
+    pause: "Pause",
+    nextFile: "Next File →",
+    selectFiles: "Select Files",
+    verifyTitle: "Quick website check needed",
+    verifyBody: "<strong>fuckingfast.co</strong> asked for a quick browser check before releasing these links. Click below to open the verification window once, complete the check if asked, and downloads will start automatically.",
+    notNow: "Not Now",
+    openVerifyWin: "Open Verification Window",
+    ready: "Ready",
+    queueFallbackTitle: "Download Queue",
+    folderUpdated: "Download folder updated",
+    clipboardEmpty: "Your clipboard is empty. Copy a link first.",
+    stopped: "Stopped",
+    pausedToast: "Paused. Progress saved for resume.",
+    downloadBtnBuiltin: (n) => `Download ${n} File${n === 1 ? "" : "s"}`,
+    resumeBtnBuiltin: (n) => `Resume ${n} File${n === 1 ? "" : "s"}`,
+    downloadBtn: (n) => `Download ${n} File${n === 1 ? "" : "s"} in IDM`,
+    downloadBtnMdm: (n) => `Download ${n} File${n === 1 ? "" : "s"} in MDM`,
+    retryBtn: (n) => `Retry Failed (${n})`,
+    selectedWithSkip: (dl, ex) => `${dl} to download · ${ex} done`,
+    selectedPlain: (s, tot) => `${s} of ${tot} selected`,
+    foundWithOpt: (tot, opt) => `Found ${tot} files (${opt} optional skipped by default)`,
+    foundPlain: (tot) => `Found ${tot} files`,
+    doneToastBuiltin: (q) => `Done! ${q} files downloaded`,
+    doneToast: (q) => `Done! ${q} files sent to IDM`,
+    doneToastMdm: (q) => `Done! ${q} files sent to MDM`,
+    doneFailToastBuiltin: (q, f) => `Downloaded ${q} files · ${f} failed`,
+    doneFailToast: (q, f) => `Sent ${q} files to IDM · ${f} failed`,
+    doneFailToastMdm: (q, f) => `Sent ${q} files to MDM · ${f} failed`,
+    statusMap: {
+      "Downloaded": "Downloaded", "Paused": "Paused", "Waiting": "Waiting", "Getting link…": "Getting link…",
+      "In IDM": "In IDM", "In MDM": "In MDM", "Downloading…": "Downloading…", "Completed": "Completed",
+      "Failed": "Failed", "Verify needed": "Verify needed",
+    },
+    errors: {
+      ERR_EMPTY_INPUT: "Please paste a download link first.",
+      ERR_MISSING_KEY: 'Wrong link copied. Right-click "Filehoster: FuckingFast" and copy the link.',
+      ERR_NO_LINKS: "No downloadable files were found in what you pasted.",
+      ERR_READ_FILE: "Could not read that file. Make sure it is a valid text file.",
+      ERR_PASTE_NETWORK: "Could not reach the server. Check your internet connection and try again.",
+      ERR_PASTE_SERVER: (code) => `The link server had an error (${code || "unavailable"}). Please try again shortly.`,
+      ERR_INVALID_PASTE: 'That is not a valid download list link. Copy the "Filehoster: FuckingFast" link.',
+      ERR_PASTE_EXPIRED: "This download list has expired or been removed from the server.",
+      ERR_PASTE_UNSUPPORTED: "This link format is not supported by the app.",
+      ERR_PASTE_WRONG_KEY: "The link looks incomplete. Copy the full link from the website again.",
+      ERR_PASTE_CORRUPT: "This download list appears damaged and could not be opened.",
+      ERR_PAGE_BLOCKED: 'This website blocked automatic access. Right-click "Filehoster: FuckingFast" in your browser and copy the link instead.',
+      ERR_PAGE_NOT_FOUND: "That webpage was not found. Check the link and try again.",
+      ERR_PAGE_NO_FF: "No FuckingFast download mirror was found on this page.",
+      ERR_IDM_NOT_FOUND: 'IDM was not found on this PC. Click "Locate IDMan.exe" at the top.',
+      ERR_IDM_LAUNCH: "Could not open IDM. Check that Internet Download Manager is installed properly.",
+      ERR_IDM_FAILED: "IDM rejected this file. Check if IDM is running properly and try again.",
+      ERR_MDM_NOT_FOUND: 'Mister Download Manager was not found on this PC. Click "Locate MDM" at the top.',
+      ERR_MDM_LAUNCH: "Could not open Mister Download Manager. Check that MDM is installed properly.",
+      ERR_MDM_FAILED: "Mister Download Manager rejected this file. Check if MDM is running properly and try again.",
+      ERR_FOLDER_CREATE: "Could not create the download folder. Try choosing another folder.",
+      ERR_FOLDER_OPEN: "Could not open the download folder.",
+      ERR_BUSY: "A download is already running. Wait for it to finish or click Stop first.",
+      ERR_NO_SELECTION: "Please select at least one file first.",
+      ERR_ALL_DOWNLOADED: (n) => `All ${n} selected files are already in your download folder.`,
+      ERR_VERIFY_OPEN: "Could not open the verification window. Please try again.",
+      ERR_VERIFY_CLOSED: "Verification window was closed early. Click Download to try again.",
+      ERR_VERIFY_TIMEOUT: "Verification timed out. Click Download and try again.",
+      ERR_VERIFY_FAILED: "Could not read links from the verification window. Please try again.",
+      ERR_RATE_LIMIT: "The file host is temporarily limiting requests. Wait a moment and try again.",
+      ERR_CLIPBOARD_WRITE: "Could not copy to clipboard.",
+      ERR_EXPORT_FAILED: "Could not save the .txt file. Try another location.",
+      ERR_GENERIC: "Something went wrong. Please try again.",
+    },
+  },
+  th: {
+    themeTooltip: "สลับโหมดมืด / โหมดสว่าง",
+    idmMissing: "ไม่พบโปรแกรม IDM ในเครื่องโดยอัตโนมัติ",
+    locateIdm: "เลือกไฟล์ IDMan.exe",
+    idmConnected: "เชื่อมต่อกับ IDM เรียบร้อยแล้ว!",
+    mdmMissing: "ไม่พบโปรแกรม Mister Download Manager ในเครื่องโดยอัตโนมัติ",
+    locateMdm: "เลือกไฟล์ MDM",
+    mdmConnected: "เชื่อมต่อกับ Mister Download Manager เรียบร้อยแล้ว!",
+    dropText: "ลากไฟล์ .txt หรือวางลิงก์ลงตรงนี้ได้เลย",
+    welcomeHeading: "วางลิงก์ดาวน์โหลด",
+    welcomeSub: "วางลิงก์ <strong>FuckingFast</strong> หรือวางลิงก์<strong>หน้าเว็บเกม FitGirl</strong> ได้เลย",
+    linkPlaceholder: "วางลิงก์ที่นี่ หรือกด Ctrl+V...",
+    paste: "วาง",
+    loading: "กำลังโหลด…",
+    load: "โหลด",
+    historyTitle: "ลิงก์ล่าสุด",
+    clearHistory: "ล้างทั้งหมด",
+    historyFiles: (n) => `${n} ไฟล์`,
+    freeSpace: (s) => `ว่าง ${s}`,
+    howStep1: 'คลิกขวาที่ <span class="ff-link-chip">Filehoster: FuckingFast</span> แล้วเลือกคัดลอกลิงก์ (หรือเปิดแล้วก๊อป URL)',
+    howStep2: "กดปุ่ม <strong>วาง</strong> ด้านบน เลือกไฟล์ที่ต้องการ แล้วกด <strong>ดาวน์โหลด</strong>",
+    openBtn: "โฟลเดอร์",
+    openIdmBtn: "เปิด IDM",
+    openMdmBtn: "เปิด MDM",
+    newLink: "เปลี่ยนลิงก์",
+    downloadAnother: "โหลดเกมอื่นต่อ",
+    openFolderBtn: "เปิดโฟลเดอร์",
+    langPacksTitle: "ไฟล์ภาษาเสริม",
+    langPacksHint: "เลือกภาษาที่ต้องการเพิ่ม",
+    optFilesTitle: "ไฟล์เสริม (ไม่จำเป็น)",
+    optFilesHint: "ข้ามให้อัตโนมัติ กดเลือกเฉพาะที่ต้องการ",
+    skipExisting: "ข้ามไฟล์ที่โหลดไว้แล้ว",
+    gameFolder: "แยกโฟลเดอร์ตามชื่อเกม",
+    parallelLabel: "โหลดพร้อมกัน",
+    parallelTooltip: "จำนวนไฟล์ที่ดาวน์โหลดพร้อมกันทีละกี่ไฟล์ (1-5 ไฟล์)",
+    changeFolder: "เปลี่ยนโฟลเดอร์",
+    lowSpaceMsg: (need, free, shortBy, est) =>
+      `พื้นที่ว่างไม่พอ: ต้องใช้ ${est ? "~" : ""}${need} แต่เหลือ ${free} (ขาดอีก ${est ? "~" : ""}${shortBy})`,
+    searchPlaceholder: "ค้นหาไฟล์ (Ctrl+F)...",
+    noSearchMatch: "ไม่พบไฟล์ที่ตรงกับคำค้นหา",
+    gameOnly: "เฉพาะตัวเกม",
+    unfinishedBtn: "ยังไม่เสร็จ",
+    allBtn: "ทั้งหมด",
+    refreshTip: "รีเฟรชสถานะไฟล์ที่โหลดแล้ว (F5)",
+    copyTip: "คัดลอกลิงก์ที่เลือก",
+    exportTip: "บันทึกลิงก์ที่เลือกเป็นไฟล์ .txt",
+    refreshedToast: "อัปเดตสถานะไฟล์เรียบร้อยแล้ว",
+    copiedToast: (n) => `คัดลอกลิงก์ ${n} รายการลงคลิปบอร์ดแล้ว`,
+    exportedToast: (n) => `บันทึกลิงก์ ${n} รายการเป็นไฟล์ .txt แล้ว`,
+    tagGame: "ตัวเกม",
+    tagOptional: "ไฟล์เสริม",
+    engineBuiltin: "ในตัว",
+    engineIdm: "IDM",
+    engineMdm: "MDM",
+    engineTooltip: "ใช้ระบบโหลดความเร็วสูงในตัว, Mister Download Manager (MDM) หรือ IDM",
+    autoLabel: "อัตโนมัติ",
+    modeBatch: "โหลดเร็ว",
+    modeLive: "ลิงก์ใหม่ตลอด",
+    builtinAutoDesc: (act) => act > 0
+      ? `ปรับอัตโนมัติ (กำลังโหลด ${act} ไฟล์) · เตรียมไฟล์ถัดไปล่วงหน้าให้เต็มสปีด`
+      : "ปรับจำนวนไฟล์อัตโนมัติตามขนาดพาร์ท และเริ่มไฟล์ถัดไปล่วงหน้าไม่ให้สปีดตก",
+    builtinManualDesc: (n) => `โหลดความเร็วสูงในตัว · พร้อมกันทีละ ${n} ไฟล์ (หยุดพักและโหลดต่อได้ตลอด)`,
+    modeBatchDesc: (n) => `ส่งทุกไฟล์เข้าคิว IDM ทันที · โหลดพร้อมกันทีละ ${n} ไฟล์`,
+    modeLiveDesc: (n) => `ดึงลิงก์ใหม่เมื่อโหลดเสร็จ · โหลดพร้อมกันทีละ ${n} ไฟล์ (ลิงก์ไม่หมดอายุ)`,
+    mdmBatchDesc: (n) => `ส่งทุกไฟล์เข้าคิว MDM ทันที · โหลดพร้อมกันทีละ ${n} ไฟล์`,
+    mdmLiveDesc: (n) => `ดึงลิงก์ใหม่เมื่อโหลดเสร็จ · โหลดพร้อมกันทีละ ${n} ไฟล์ใน MDM (ลิงก์ไม่หมดอายุ)`,
+    stop: "หยุด",
+    pause: "พักชั่วคราว",
+    nextFile: "ไฟล์ถัดไป →",
+    selectFiles: "กรุณาเลือกไฟล์",
+    verifyTitle: "ต้องยืนยันตัวตนกับเว็บสักครู่",
+    verifyBody: "เว็บ <strong>fuckingfast.co</strong> ขอตรวจสอบเบราว์เซอร์ก่อนให้ลิงก์ดาวน์โหลด กดปุ่มด้านล่างเพื่อเปิดหน้าต่างยืนยันหนึ่งครั้ง หากมีหน้าให้ยืนยันก็กดผ่านได้เลย แล้วโปรแกรมจะเริ่มโหลดให้อัตโนมัติ",
+    notNow: "ไว้ทีหลัง",
+    openVerifyWin: "เปิดหน้าต่างยืนยันตัวตน",
+    ready: "พร้อมใช้งาน",
+    queueFallbackTitle: "รายการดาวน์โหลด",
+    folderUpdated: "เปลี่ยนโฟลเดอร์ปลายทางเรียบร้อยแล้ว",
+    clipboardEmpty: "คลิปบอร์ดว่างอยู่ กรุณาคัดลอกลิงก์ก่อน",
+    stopped: "หยุดการทำงานแล้ว",
+    pausedToast: "หยุดชั่วคราวแล้ว บันทึกความคืบหน้าไว้โหลดต่อได้ทันที",
+    downloadBtnBuiltin: (n) => `ดาวน์โหลด ${n} ไฟล์`,
+    resumeBtnBuiltin: (n) => `โหลดต่อ ${n} ไฟล์`,
+    downloadBtn: (n) => `ดาวน์โหลด ${n} ไฟล์ด้วย IDM`,
+    downloadBtnMdm: (n) => `ดาวน์โหลด ${n} ไฟล์ด้วย MDM`,
+    retryBtn: (n) => `ลองใหม่ที่ล้มเหลว (${n})`,
+    selectedWithSkip: (dl, ex) => `จะโหลด ${dl} · เสร็จแล้ว ${ex}`,
+    selectedPlain: (s, tot) => `เลือก ${s} จาก ${tot} ไฟล์`,
+    foundWithOpt: (tot, opt) => `พบทั้งหมด ${tot} ไฟล์ (ข้ามไฟล์เสริม ${opt} ไฟล์ให้อัตโนมัติ)`,
+    foundPlain: (tot) => `พบทั้งหมด ${tot} ไฟล์`,
+    doneToastBuiltin: (q) => `เสร็จเรียบร้อย! ดาวน์โหลดครบ ${q} ไฟล์แล้ว`,
+    doneToast: (q) => `เสร็จเรียบร้อย! ส่ง ${q} ไฟล์เข้า IDM แล้ว`,
+    doneToastMdm: (q) => `เสร็จเรียบร้อย! ส่ง ${q} ไฟล์เข้า MDM แล้ว`,
+    doneFailToastBuiltin: (q, f) => `ดาวน์โหลดสำเร็จ ${q} ไฟล์ · ล้มเหลว ${f} ไฟล์`,
+    doneFailToast: (q, f) => `ส่งเข้า IDM ${q} ไฟล์ · ล้มเหลว ${f} ไฟล์`,
+    doneFailToastMdm: (q, f) => `ส่งเข้า MDM ${q} ไฟล์ · ล้มเหลว ${f} ไฟล์`,
+    statusMap: {
+      "Downloaded": "โหลดแล้ว", "Paused": "พักไว้", "Waiting": "รอคิว", "Getting link…": "กำลังดึงลิงก์…",
+      "In IDM": "เข้า IDM แล้ว", "In MDM": "เข้า MDM แล้ว", "Downloading…": "กำลังโหลด…", "Completed": "เสร็จสิ้น",
+      "Failed": "ล้มเหลว", "Verify needed": "รอยืนยัน",
+    },
+    errors: {
+      ERR_EMPTY_INPUT: "กรุณาวางลิงก์ดาวน์โหลดก่อน",
+      ERR_MISSING_KEY: 'ลิงก์ยังไม่ถูกต้อง ให้คลิกขวาที่ "Filehoster: FuckingFast" แล้วเลือกคัดลอกลิงก์',
+      ERR_NO_LINKS: "ไม่พบลิงก์สำหรับดาวน์โหลดในข้อความที่วาง",
+      ERR_READ_FILE: "เปิดอ่านไฟล์นี้ไม่ได้ ตรวจสอบว่าเป็นไฟล์ข้อความ (.txt) ที่ถูกต้อง",
+      ERR_PASTE_NETWORK: "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาเช็คอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง",
+      ERR_PASTE_SERVER: (code) => `เซิร์ฟเวอร์ปลายทางขัดข้องชั่วคราว (${code || "ไม่ตอบสนอง"}) กรุณาลองใหม่ภายหลัง`,
+      ERR_INVALID_PASTE: 'ลิงก์นี้ไม่ใช่หน้ารวมลิงก์ดาวน์โหลด กรุณาคัดลอกลิงก์จาก "Filehoster: FuckingFast"',
+      ERR_PASTE_EXPIRED: "รายการดาวน์โหลดนี้หมดอายุหรือถูกลบออกจากเซิร์ฟเวอร์แล้ว",
+      ERR_PASTE_UNSUPPORTED: "รูปแบบลิงก์นี้ยังไม่รองรับ",
+      ERR_PASTE_WRONG_KEY: "ลิงก์ไม่ครบถ้วน กรุณาก๊อปปี้ลิงก์แบบเต็มจากหน้าเว็บใหม่อีกครั้ง",
+      ERR_PASTE_CORRUPT: "ข้อมูลในลิงก์เสียหาย ไม่สามารถเปิดอ่านได้",
+      ERR_PAGE_BLOCKED: 'เว็บนี้ป้องกันการดึงข้อมูลอัตโนมัติ ให้คลิกขวาที่ "Filehoster: FuckingFast" ในเบราว์เซอร์แล้วคัดลอกลิงก์มาวางแทน',
+      ERR_PAGE_NOT_FOUND: "ไม่พบหน้าเว็บนี้ กรุณาตรวจสอบลิงก์แล้วลองใหม่อีกครั้ง",
+      ERR_PAGE_NO_FF: "ไม่พบลิงก์ดาวน์โหลด FuckingFast ในหน้าเว็บนี้",
+      ERR_IDM_NOT_FOUND: 'ไม่พบโปรแกรม IDM ในเครื่อง กดปุ่ม "เลือกไฟล์ IDMan.exe" ด้านบนได้เลย',
+      ERR_IDM_LAUNCH: "เปิดโปรแกรม IDM ไม่สำเร็จ ตรวจสอบว่าติดตั้ง IDM ไว้เรียบร้อยแล้ว",
+      ERR_IDM_FAILED: "IDM ไม่สามารถรับไฟล์นี้ได้ ลองตรวจสอบโปรแกรม IDM แล้วลองใหม่อีกครั้ง",
+      ERR_MDM_NOT_FOUND: 'ไม่พบโปรแกรม Mister Download Manager ในเครื่อง กดปุ่ม "เลือกไฟล์ MDM" ด้านบนได้เลย',
+      ERR_MDM_LAUNCH: "เปิดโปรแกรม Mister Download Manager ไม่สำเร็จ ตรวจสอบว่าติดตั้ง MDM ไว้เรียบร้อยแล้ว",
+      ERR_MDM_FAILED: "Mister Download Manager ไม่สามารถรับไฟล์นี้ได้ ลองตรวจสอบโปรแกรม MDM แล้วลองใหม่อีกครั้ง",
+      ERR_FOLDER_CREATE: "สร้างโฟลเดอร์สำหรับเก็บไฟล์ไม่ได้ ลองเลือกโฟลเดอร์อื่นดูนะ",
+      ERR_FOLDER_OPEN: "เปิดโฟลเดอร์ดาวน์โหลดไม่สำเร็จ",
+      ERR_BUSY: "กำลังดาวน์โหลดอยู่ กรุณารอให้เสร็จหรือกด หยุด ก่อน",
+      ERR_NO_SELECTION: "กรุณาเลือกไฟล์อย่างน้อย 1 ไฟล์ก่อน",
+      ERR_ALL_DOWNLOADED: (n) => `ไฟล์ที่เลือกทั้ง ${n} ไฟล์ถูกดาวน์โหลดไว้ในเครื่องครบแล้ว`,
+      ERR_VERIFY_OPEN: "เปิดหน้าต่างยืนยันตัวตนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+      ERR_VERIFY_CLOSED: "หน้าต่างยืนยันตัวตนถูกปิดก่อนเสร็จ กดปุ่มดาวน์โหลดเพื่อลองใหม่อีกครั้ง",
+      ERR_VERIFY_TIMEOUT: "หมดเวลายืนยันตัวตน กรุณากดดาวน์โหลดแล้วลองใหม่อีกครั้ง",
+      ERR_VERIFY_FAILED: "ดึงลิงก์จากหน้าต่างยืนยันไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+      ERR_RATE_LIMIT: "เว็บฝากไฟล์จำกัดจำนวนคำขอชั่วคราว รอสักครู่แล้วลองใหม่อีกครั้ง",
+      ERR_CLIPBOARD_WRITE: "คัดลอกลงคลิปบอร์ดไม่สำเร็จ",
+      ERR_EXPORT_FAILED: "บันทึกไฟล์ .txt ไม่สำเร็จ ลองเลือกตำแหน่งอื่น",
+      ERR_GENERIC: "เกิดข้อผิดพลาดบางอย่าง กรุณาลองใหม่อีกครั้ง",
+    },
+  },
+};
+
+let state = {
+  theme: "dark", lang: "en", langPrompted: false, saveDir: "", effectiveSaveDir: "",
+  freeSpaceBytes: 0, freeSpaceText: "", sizeEstimated: false,
+  gameSubfolder: true, simultaneous: 2, autoConcurrency: true,
+  activeParallel: 0, engine: "builtin", idmFound: true, mdmFound: true, skipExisting: true,
+  mode: "batch", title: "", items: [], history: [], busy: false, monitoring: false,
+  finishedOk: false, canSkipWait: false, verificationPrompt: false, progressDone: 0,
+  progressTotal: 0, batchDownloaded: 0, batchTotal: 0, batchSizeText: "", batchPercent: 0,
+  speedText: "", failedIndices: [], statusText: "Ready", etaText: "",
+};
+let selected = new Set();
+let lastClickedIdx = null;
+let searchQuery = "";
+let toastTimer = null;
+let dockRaf = null;
+let extrasGroupsCache = [];
+let spaceDismissedKey = "";
+
+function fixThaiKerning(s) {
+  return typeof s === "string" ? s.replace(/([์่้๊๋])([โไใ])/g, "$1\u200A$2") : s;
+}
+function tr(k) {
+  const d = I18N[state.lang] || I18N.en;
+  const val = d[k] !== undefined ? d[k] : I18N.en[k];
+  return state.lang === "th" ? fixThaiKerning(val) : val;
+}
+function translateStatus(t) {
+  const res = (t && ((I18N[state.lang] || I18N.en).statusMap || {})[t]) || t || "";
+  return state.lang === "th" ? fixThaiKerning(res) : res;
+}
+
+function formatError(raw) {
+  const errs = (I18N[state.lang] || I18N.en).errors;
+  const s = String(raw || "").trim();
+  if (!s) return fixThaiKerning(errs.ERR_GENERIC);
+
+  const clean = s.startsWith("Error: ") ? s.slice(7).trim() : s;
+  const colonIdx = clean.indexOf(":");
+  const code = colonIdx > 0 ? clean.slice(0, colonIdx) : clean;
+  const arg = colonIdx > 0 ? clean.slice(colonIdx + 1) : "";
+
+  if (errs[code] !== undefined) {
+    const entry = errs[code];
+    const msg = typeof entry === "function" ? entry(arg) : entry;
+    return state.lang === "th" ? fixThaiKerning(msg) : msg;
+  }
+
+  const low = clean.toLowerCase();
+  let mapped = errs.ERR_GENERIC;
+  if (low.includes("missing #key") || low.includes("missing the #key")) mapped = errs.ERR_MISSING_KEY;
+  else if (low.includes("unlock this paste") || low.includes("invalid character") || low.includes("key is invalid")) mapped = errs.ERR_PASTE_WRONG_KEY;
+  else if (low.includes("expired") || low.includes("does not exist")) mapped = errs.ERR_PASTE_EXPIRED;
+  else if (low.includes("connect") || low.includes("network") || low.includes("dns") || low.includes("timed out")) mapped = errs.ERR_PASTE_NETWORK;
+  else if (low.includes("no downloadable")) mapped = errs.ERR_NO_LINKS;
+  else if (low.includes("idman") || low.includes("download manager")) mapped = errs.ERR_IDM_NOT_FOUND;
+  else if (low.includes("rate limit") || low.includes("429")) mapped = errs.ERR_RATE_LIMIT;
+  else if (low.includes("already downloaded")) mapped = errs.ERR_ALL_DOWNLOADED(clean.match(/\d+/)?.[0] || "");
+  else if (low.includes("verification") && low.includes("closed")) mapped = errs.ERR_VERIFY_CLOSED;
+  else if (low.includes("verification") && low.includes("timed out")) mapped = errs.ERR_VERIFY_TIMEOUT;
+  else if (low.includes("already running")) mapped = errs.ERR_BUSY;
+  return state.lang === "th" ? fixThaiKerning(mapped) : mapped;
+}
+
+function translateBackendStatusLine(text) {
+  if (!text) return tr("ready");
+  if (text.startsWith("Error: ")) return formatError(text);
+  if (state.lang !== "th") return text;
+
+  let out = text;
+  if (text === "Ready") out = "พร้อมใช้งาน";
+  else if (text === "Stopping...") out = "กำลังหยุดการทำงาน...";
+  else if (text === "Website verification needed to continue") out = "ต้องยืนยันตัวตนกับเว็บไซต์เพื่อดำเนินการต่อ";
+  else if (text === "Complete the check in the verification window to continue...") out = "กรุณายืนยันตัวตนในหน้าต่างที่เปิดขึ้นมาเพื่อดำเนินการต่อ...";
+  else if (text === "Rate limited, slowing down slightly...") out = "เว็บจำกัดความเร็วชั่วคราว กำลังชะลอความเร็วเล็กน้อย...";
+  else {
+    let m = text.match(/^Ready • (\d+) files found$/);
+    if (m) out = `พร้อมโหลด • พบ ${m[1]} ไฟล์`;
+    else if ((m = text.match(/^Getting download links \((\d+) files\)\.\.\.$/))) out = `กำลังดึงลิงก์ดาวน์โหลด (${m[1]} ไฟล์)...`;
+    else if ((m = text.match(/^Sent (\d+) of (\d+) to (IDM|MDM)$/))) out = `ส่งเข้า ${m[3]} แล้ว ${m[1]} จาก ${m[2]} ไฟล์`;
+    else if ((m = text.match(/^Downloading in (IDM|MDM) · (\d+) of (\d+) completed$/))) out = `กำลังโหลดใน ${m[1]} · เสร็จแล้ว ${m[2]} จาก ${m[3]} ไฟล์`;
+    else if ((m = text.match(/^Downloading (\d+) files at once \((\d+)\/(\d+) done\)$/))) out = `กำลังโหลดพร้อมกัน ${m[1]} ไฟล์ (เสร็จแล้ว ${m[2]}/${m[3]})`;
+    else if ((m = text.match(/^Downloading (.+) \((\d+)\/(\d+) done\)$/))) out = `กำลังโหลด ${m[1]} (เสร็จแล้ว ${m[2]}/${m[3]})`;
+    else if ((m = text.match(/^Downloaded (\d+) of (\d+) files$/))) out = `ดาวน์โหลดเสร็จแล้ว ${m[1]} จาก ${m[2]} ไฟล์`;
+    else if ((m = text.match(/^All (\d+) files downloaded!$/))) out = `ดาวน์โหลดครบทั้ง ${m[1]} ไฟล์เรียบร้อยแล้ว!`;
+    else if ((m = text.match(/^Paused \((\d+) of (\d+) done\)$/))) out = `หยุดชั่วคราวแล้ว (เสร็จแล้ว ${m[1]} จาก ${m[2]} ไฟล์)`;
+    else if ((m = text.match(/^Stopped \((\d+) sent to (IDM|MDM)\)$/))) out = `หยุดแล้ว (ส่งเข้า ${m[2]} ไปแล้ว ${m[1]} ไฟล์)`;
+    else if ((m = text.match(/^Finished · (\d+) sent · (\d+) failed$/))) out = `เสร็จสิ้น · ส่งแล้ว ${m[1]} · ล้มเหลว ${m[2]}`;
+  }
+  return fixThaiKerning(out);
+}
+
+function translateEta(eta) {
+  if (state.lang !== "th" || !eta) return eta;
+  return eta.replace(/^~/, "เหลือประมาณ ").replace(/h /, " ชม. ").replace(/m /, " นาที ")
+    .replace(/m left$/, " นาที").replace(/s left$/, " วินาที");
+}
+
+function showToast(msg, kind = "info") {
+  const el = $("toast");
+  const isErr = kind === true || kind === "error";
+  const isOk = kind === "success";
+  const text = isErr && /^ERR_|Error:/i.test(String(msg)) ? formatError(msg) : String(msg);
+  $("toastIcon").innerHTML = isErr ? ICON_ERR : (isOk ? ICON_OK : ICON_INFO);
+  $("toastText").textContent = state.lang === "th" ? fixThaiKerning(text) : text;
+  el.className = "toast show" + (isErr ? " error" : (isOk ? " success" : ""));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), isErr ? 4600 : 3000);
+}
+$("toast").onclick = () => $("toast").classList.remove("show");
+
+/* ==================== ZERO-REFLOW SLIDING INDICATORS (100% PURE CSS TRANSFORMS, ZERO OFFSETLEFT READS) ==================== */
+function syncLangThumb() {
+  $("langThumb").style.transform = state.lang === "th" ? "translateX(100%)" : "translateX(0)";
+}
+function syncEngineThumb() {
+  const pos = state.engine === "mdm" ? "100%" : (state.engine === "idm" ? "200%" : "0");
+  $("engineThumb").style.transform = `translateX(${pos})`;
+}
+function syncModeThumb() {
+  $("modeThumb").style.transform = state.mode === "live" ? "translateX(100%)" : "translateX(0)";
+}
+function syncParallelThumb() {
+  const idx = Math.max(0, Math.min(4, (state.simultaneous || 2) - 1));
+  $("parallelThumb").style.transform = `translateX(calc(${idx} * (100% + 0.14rem)))`;
+}
+
+/* ==================== RENDERING ==================== */
+function applyLangStatic() {
+  const lang = state.lang === "th" ? "th" : "en";
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  $("langEnBtn").classList.toggle("active", lang === "en");
+  $("langThBtn").classList.toggle("active", lang === "th");
+  requestAnimationFrame(syncLangThumb);
+
+  const themeTip = tr("themeTooltip");
+  $("themeBtn").title = themeTip;
+  $("themeBtn").setAttribute("aria-label", themeTip);
+  syncManagerChrome();
+  $("dropOverlay").textContent = tr("dropText");
+  $("welcomeHeading").textContent = tr("welcomeHeading");
+  $("welcomeSub").innerHTML = tr("welcomeSub");
+  $("linkInput").placeholder = tr("linkPlaceholder");
+  if (!$("pasteBtn").disabled) $("pasteBtn").textContent = tr("paste");
+  $("loadBtn").textContent = tr("load");
+  $("historyTitle").textContent = tr("historyTitle");
+  $("clearHistoryBtn").textContent = tr("clearHistory");
+  $("howStep1").innerHTML = tr("howStep1");
+  $("howStep2").innerHTML = tr("howStep2");
+  $("openFolderBtn").textContent = tr("openBtn");
+  $("newLinkBtn").textContent = tr("newLink");
+  $("doneOpenFolderBtn").textContent = tr("openFolderBtn");
+  $("doneNewLinkBtn").textContent = tr("downloadAnother");
+  $("spaceChangeFolderBtn").textContent = tr("changeFolder");
+  $("skipExistingLabel").textContent = tr("skipExisting");
+  $("gameFolderLabel").textContent = tr("gameFolder");
+  $("parallelLabel").textContent = tr("parallelLabel");
+  $("parallelBox").title = tr("parallelTooltip");
+  $("searchInput").placeholder = tr("searchPlaceholder");
+  $("btnSelectMain").textContent = tr("gameOnly");
+  $("btnSelectUnfinished").textContent = tr("unfinishedBtn");
+  $("btnSelectAll").textContent = tr("allBtn");
+  $("btnRefresh").title = tr("refreshTip");
+  $("btnCopyLinks").title = tr("copyTip");
+  $("btnExportLinks").title = tr("exportTip");
+  $("engineBuiltin").textContent = tr("engineBuiltin");
+  $("engineIdm").textContent = tr("engineIdm");
+  $("engineMdm").textContent = tr("engineMdm");
+  $("engineSeg").title = tr("engineTooltip");
+  $("parallelAutoBtn").textContent = tr("autoLabel");
+  $("modeBatch").textContent = tr("modeBatch");
+  $("modeLive").textContent = tr("modeLive");
+  $("stopBtn").textContent = state.engine === "builtin" ? tr("pause") : tr("stop");
+  $("skipWaitBtn").textContent = tr("nextFile");
+  $("verifyTitle").textContent = tr("verifyTitle");
+  $("verifyBody").innerHTML = tr("verifyBody");
+  $("verifyCancelBtn").textContent = tr("notNow");
+  $("verifyProceedBtn").textContent = tr("openVerifyWin");
+}
+
+/* True 32-bit float WebGL backdrop rendered ONCE at native screen resolution with exact +-0.5/255
+   Interleaved Gradient Noise (Jimenez IGN):
+   - Mathematically ZERO 8-bit banding (evaluated in 32-bit float, never quantized mid-blend)
+   - Mathematically ZERO visible grain (1:1 native pixels, +-0.5 LSB is below human visibility threshold)
+   - 0.00ms resize cost (drawn once on startup/theme switch, never re-runs during window drag-resize) */
+let bgGlCache = null;
+
+function initBgWebGL(canvas) {
+  if (bgGlCache) return bgGlCache;
+  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true });
+  if (!gl) return null;
+
+  const vsSrc = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      vUv.y = 1.0 - vUv.y;
+      gl_Position = vec4(aPos, 0.0, 1.0);
+    }
+  `;
+  const fsSrc = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform float uLight;
+
+    float orb(vec2 uv, vec2 center, vec2 radii, float angle) {
+      vec2 d = uv - center;
+      float c = cos(angle), s = sin(angle);
+      vec2 r = vec2(c * d.x - s * d.y, s * d.x + c * d.y) / radii;
+      float dist2 = dot(r, r);
+      // Smooth C-infinity Gaussian falloff (zero circular rings or step discontinuities)
+      return exp(-dist2 * 2.35);
+    }
+
+    // Jorge Jimenez Interleaved Gradient Noise in [-0.5, +0.5] LSB (invisible at 1:1 native pixels)
+    float ign(vec2 p) {
+      return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))) - 0.5;
+    }
+
+    void main() {
+      vec2 uv = vUv;
+      vec3 col;
+      if (uLight > 0.5) {
+        // Crisp sunlit white-pearl Frutiger Aero base
+        col = mix(vec3(0.980, 0.988, 1.000), vec3(0.957, 0.973, 0.988), uv.x * 0.45 + uv.y * 0.55);
+        col = mix(col, vec3(0.220, 0.741, 0.973), orb(uv, vec2(0.16, 0.10), vec2(0.54, 0.38), -0.24) * 0.21);
+        col = mix(col, vec3(0.376, 0.647, 0.980), orb(uv, vec2(0.84, 0.14), vec2(0.46, 0.34),  0.20) * 0.15);
+        col = mix(col, vec3(0.176, 0.831, 0.749), orb(uv, vec2(0.84, 0.88), vec2(0.46, 0.34), -0.18) * 0.12);
+        col = mix(col, vec3(0.655, 0.545, 0.980), orb(uv, vec2(0.14, 0.86), vec2(0.42, 0.32),  0.26) * 0.09);
+        col = mix(col, vec3(0.996, 0.941, 0.541), orb(uv, vec2(0.52, 0.96), vec2(0.38, 0.24),  0.00) * 0.13);
+      } else {
+        // Deep velvet obsidian-black Gen X Soft Club base with #7F00FF Electric Violet prism
+        col = mix(vec3(0.016, 0.016, 0.024), vec3(0.027, 0.027, 0.041), uv.x * 0.45 + uv.y * 0.55);
+        col += vec3(0.498, 0.000, 1.000) * (orb(uv, vec2(0.17, 0.12), vec2(0.52, 0.38), -0.26) * 0.21);
+        col += vec3(0.220, 0.741, 0.973) * (orb(uv, vec2(0.85, 0.16), vec2(0.44, 0.34),  0.22) * 0.085);
+        col += vec3(0.310, 0.275, 0.898) * (orb(uv, vec2(0.20, 0.88), vec2(0.48, 0.36),  0.20) * 0.11);
+        col += vec3(0.753, 0.149, 0.827) * (orb(uv, vec2(0.80, 0.86), vec2(0.46, 0.34), -0.24) * 0.095);
+        col += vec3(0.886, 0.910, 0.941) * (orb(uv, vec2(0.50, 0.46), vec2(0.46, 0.32), -0.10) * 0.024);
+      }
+      // Sub-LSB ordered dither (+-0.5/255): zero banding, zero grain!
+      col += ign(gl_FragCoord.xy) / 255.0;
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }
+  `;
+
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+    return s;
+  };
+  const vs = compile(gl.VERTEX_SHADER, vsSrc);
+  const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  bgGlCache = { gl, prog, uLight: gl.getUniformLocation(prog, "uLight") };
+  return bgGlCache;
+}
+
+function paintBackdropCanvas(theme) {
+  const c = $("bgCanvas");
+  if (!c) return;
+  // Size once to native display resolution (capped at 2560x1440 for tiny VRAM footprint & 1:1 sharpness)
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetW = Math.min(2560, Math.max(1280, Math.round((window.screen.width || 1920) * dpr)));
+  const targetH = Math.min(1440, Math.max(720, Math.round((window.screen.height || 1080) * dpr)));
+  if (c.width !== targetW || c.height !== targetH) {
+    c.width = targetW;
+    c.height = targetH;
+  }
+
+  const webgl = initBgWebGL(c);
+  if (webgl) {
+    const { gl, prog, uLight } = webgl;
+    gl.viewport(0, 0, c.width, c.height);
+    gl.useProgram(prog);
+    gl.uniform1f(uLight, theme === "light" ? 1.0 : 0.0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    return;
+  }
+
+  // Fallback (if WebGL is unavailable): clean undithered high-res 2D canvas
+  const ctx = c.getContext("2d", { alpha: false });
+  if (!ctx) return;
+  ctx.fillStyle = theme === "light" ? "#F6F8FB" : "#060609";
+  ctx.fillRect(0, 0, c.width, c.height);
+}
+
+let resizeFreezeTimer = null;
+window.addEventListener("resize", () => {
+  if (!document.documentElement.classList.contains("is-resizing")) {
+    document.documentElement.classList.add("is-resizing");
+  }
+  clearTimeout(resizeFreezeTimer);
+  resizeFreezeTimer = setTimeout(() => {
+    document.documentElement.classList.remove("is-resizing");
+  }, 140);
+}, { passive: true });
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("themeIcon").innerHTML = theme === "dark" ? ICON_MOON : ICON_SUN;
+  $("metaThemeColor").content = theme === "dark" ? "#060609" : "#F6F8FB";
+  paintBackdropCanvas(theme);
+}
+
+function shortFolder(path) {
+  if (!path) return "Downloads";
+  const parts = path.split(/[\\/]/).filter(Boolean);
+  return parts.length <= 2 ? path : "…\\" + parts.slice(-2).join("\\");
+}
+
+function initDefaultSelection(items) {
+  selected = new Set();
+  lastClickedIdx = null;
+  for (const item of items) if (item.category === "main") selected.add(item.idx);
+}
+
+function toQueueCount() {
+  let count = 0;
+  for (const item of state.items) {
+    if (!selected.has(item.idx)) continue;
+    if (state.skipExisting && item.exists) continue;
+    count++;
+  }
+  return count;
+}
+
+function formatBytesClient(bytes) {
+  if (!bytes || bytes <= 0) return "";
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let val = Number(bytes);
+  let u = 0;
+  while (val >= 1024 && u < units.length - 1) { val /= 1024; u++; }
+  return u >= 3 ? `${val.toFixed(1)} ${units[u]}` : `${Math.round(val)} ${units[u]}`;
+}
+
+function computeSelectedDownloadBytes() {
+  let total = 0;
+  for (const item of state.items) {
+    if (!selected.has(item.idx)) continue;
+    if (state.skipExisting && item.exists) continue;
+    const sz = Number(item.sizeBytes || 0);
+    if (sz <= 0) continue;
+    if (item.status === "Paused" && item.percent > 0 && item.percent < 100) {
+      total += Math.round(sz * (1 - item.percent / 100));
+    } else {
+      total += sz;
+    }
+  }
+  return total;
+}
+
+function updateSizeAndSpaceIndicators() {
+  const needBytes = computeSelectedDownloadBytes();
+  const sizeBadge = $("totalSizeBadge");
+  if (needBytes > 0) {
+    const prefix = state.sizeEstimated ? "~" : "";
+    sizeBadge.textContent = prefix + formatBytesClient(needBytes);
+    sizeBadge.classList.remove("hidden");
+  } else {
+    sizeBadge.classList.add("hidden");
+  }
+
+  const freeBytes = Number(state.freeSpaceBytes || 0);
+  const notEnough = !state.busy && !state.finishedOk && needBytes > 0 && freeBytes > 0 && needBytes > freeBytes;
+  $("loadedDiskTag").classList.toggle("warn", notEnough);
+
+  const key = `${state.effectiveSaveDir || state.saveDir}|${Math.round(needBytes / (1024 * 1024 * 100))}`;
+  const showBanner = notEnough && spaceDismissedKey !== key;
+  $("spaceBanner").classList.toggle("hidden", !showBanner);
+  if (showBanner) {
+    const shortBy = Math.max(1, needBytes - freeBytes);
+    const msg = tr("lowSpaceMsg")(
+      formatBytesClient(needBytes),
+      state.freeSpaceText || formatBytesClient(freeBytes),
+      formatBytesClient(shortBy),
+      Boolean(state.sizeEstimated)
+    );
+    $("spaceBannerText").textContent = state.lang === "th" ? fixThaiKerning(msg) : msg;
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* Wraps ASCII digits in equal-width Prompt spans so 01, 11, 25 align to the exact same pixel */
+function tabularPromptDigits(str) {
+  return escapeHtml(str).replace(/\d/g, (d) => `<span class="num-d">${d}</span>`);
+}
+
+/* Clean, crystal-clear filename display:
+   - Readable Prompt font (never terminal monospace)
+   - Properly dims _--_fitgirl-repacks.site_--_
+   - Pulls .part01.rar (or .bin/.rar/.zip) into a dedicated equal-width aligned badge so every row aligns cleanly */
+function splitFilenameParts(name) {
+  let rest = name;
+  let partBadge = "";
+  let isPart = false;
+
+  const partMatch = rest.match(/(\.part\d+\.[a-z0-9]+)$/i);
+  if (partMatch) {
+    partBadge = partMatch[1].slice(1); // e.g. "part01.rar"
+    rest = rest.slice(0, -partMatch[1].length);
+    isPart = true;
+  } else {
+    const extMatch = rest.match(/(\.[a-z0-9]{2,5})$/i);
+    if (extMatch) {
+      partBadge = extMatch[1]; // e.g. ".bin"
+      rest = rest.slice(0, -extMatch[1].length);
+    }
+  }
+
+  // Properly dim FitGirl site tag (supports dots like fitgirl-repacks.site!)
+  let nameHtml;
+  const fgMatch = rest.match(/^(.*?)(_--_.+?_--_)(.*)$/);
+  if (fgMatch) {
+    const prettyMain = fgMatch[1].replace(/_/g, " ").replace(/\s+/g, " ").trim();
+    const tail = fgMatch[3] ? escapeHtml(fgMatch[3]) : "";
+    nameHtml =
+      `<span class="file-base">${escapeHtml(prettyMain || fgMatch[1])}</span>` +
+      `<span class="file-dim">  ${escapeHtml(fgMatch[2].replace(/^_--_|_--_$/g, ""))}</span>${tail}`;
+  } else {
+    nameHtml = `<span class="file-base">${escapeHtml(rest)}</span>`;
+  }
+
+  const badgeHtml = partBadge
+    ? `<span class="file-part${isPart ? "" : " ext-only"}">${tabularPromptDigits(partBadge)}</span>`
+    : "";
+
+  return { nameHtml, badgeHtml };
+}
+
+function renderHistory() {
+  const list = state.history || [];
+  const card = $("historyCard");
+  if (!list.length || state.items.length > 0) {
+    card.classList.add("hidden");
+    return;
+  }
+  card.classList.remove("hidden");
+  const container = $("historyList");
+  container.innerHTML = "";
+  for (const entry of list) {
+    const row = document.createElement("div");
+    row.className = "history-item";
+    row.innerHTML =
+      `<div class="history-main">` +
+        `<span class="history-name">${escapeHtml(entry.title || tr("queueFallbackTitle"))}</span>` +
+        `<span class="history-meta">${escapeHtml(tr("historyFiles")(entry.fileCount || 0))}</span>` +
+      `</div>` +
+      `<button class="history-del" title="Remove" aria-label="Remove">✕</button>`;
+    row.onclick = (e) => {
+      if (e.target.closest(".history-del")) return;
+      doLoadSource(entry.source);
+    };
+    row.querySelector(".history-del").onclick = async (e) => {
+      e.stopPropagation();
+      try { state = await invoke("remove_history", { source: entry.source }); renderHistory(); } catch {}
+    };
+    container.appendChild(row);
+  }
+}
+
+function syncManagerChrome() {
+  const isIdm = state.engine === "idm";
+  const isMdm = state.engine === "mdm";
+  const showMissing = (isIdm && !state.idmFound) || (isMdm && !state.mdmFound);
+  $("idmBanner").classList.toggle("hidden", !showMissing);
+  if (isMdm) {
+    $("idmBannerText").textContent = tr("mdmMissing");
+    $("locateIdmBtn").textContent = tr("locateMdm");
+  } else {
+    $("idmBannerText").textContent = tr("idmMissing");
+    $("locateIdmBtn").textContent = tr("locateIdm");
+  }
+
+  const showOpenMgr = (isIdm && state.idmFound) || (isMdm && state.mdmFound);
+  $("openIdmBtn").classList.toggle("hidden", !showOpenMgr);
+  $("openIdmBtn").textContent = isMdm ? tr("openMdmBtn") : tr("openIdmBtn");
+}
+
+function renderAll() {
+  applyLangStatic();
+  applyTheme(state.theme);
+  syncManagerChrome();
+  $("verifyModal").classList.toggle("hidden", !state.verificationPrompt);
+
+  const showWhisper = !state.langPrompted && state.lang === "en" && state.items.length === 0;
+  $("langWhisper").classList.toggle("hidden", !showWhisper);
+
+  $("welcomeFolderText").textContent = shortFolder(state.saveDir);
+  $("welcomeFolderBtn").title = state.saveDir;
+  const shownDir = state.effectiveSaveDir || state.saveDir;
+  $("loadedFolderText").textContent = shortFolder(shownDir);
+  $("loadedFolderBtn").title = shownDir;
+
+  const freeText = state.freeSpaceText ? tr("freeSpace")(state.freeSpaceText) : "";
+  $("welcomeDiskTag").textContent = freeText;
+  $("welcomeDiskTag").classList.toggle("hidden", !freeText);
+  $("loadedDiskTag").textContent = freeText;
+  $("loadedDiskTag").classList.toggle("hidden", !freeText);
+
+  const hasItems = state.items.length > 0;
+  $("welcomeView").classList.toggle("hidden", hasItems);
+  $("loadedView").classList.toggle("hidden", !hasItems);
+
+  renderHistory();
+  if (!hasItems) return;
+
+  $("doneBanner").classList.toggle("hidden", !state.finishedOk || state.busy || state.monitoring);
+  if (state.finishedOk) $("doneBannerText").textContent = translateBackendStatusLine(state.statusText);
+
+  $("gameTitle").textContent = state.title || tr("queueFallbackTitle");
+  $("skipSwitch").classList.toggle("on", state.skipExisting);
+  $("gameFolderSwitch").classList.toggle("on", state.gameSubfolder);
+  $("searchWrap").classList.toggle("hidden", state.items.length <= 6);
+
+  renderExtrasShelf();
+  renderFileList();
+  renderDock();
+  requestAnimationFrame(() => { syncModeThumb(); syncParallelThumb(); });
+}
+
+function syncExtrasChipStates() {
+  for (const g of extrasGroupsCache) {
+    const allOn = g.indices.every((i) => selected.has(i));
+    g.btn.className = "chip" + (allOn ? " " + g.onClass : "");
+    g.btn.disabled = state.busy;
+    const dot = g.btn.querySelector(".chip-dot");
+    if (allOn && !dot) {
+      const span = document.createElement("span");
+      span.className = "chip-dot";
+      g.btn.prepend(span);
+    } else if (!allOn && dot) {
+      dot.remove();
+    }
+  }
+}
+
+function renderExtrasShelf() {
+  const shelf = $("extrasShelf");
+  const optGroups = new Map();
+  const selGroups = new Map();
+  extrasGroupsCache = [];
+  for (const item of state.items) {
+    if (item.category === "optional") {
+      if (!optGroups.has(item.tag)) optGroups.set(item.tag, { label: item.label, indices: [] });
+      optGroups.get(item.tag).indices.push(item.idx);
+    } else if (item.category === "selective") {
+      if (!selGroups.has(item.tag)) selGroups.set(item.tag, { label: item.label, indices: [] });
+      selGroups.get(item.tag).indices.push(item.idx);
+    }
+  }
+  if (!optGroups.size && !selGroups.size) {
+    shelf.classList.add("hidden");
+    shelf.innerHTML = "";
+    $("workspaceGrid").classList.add("no-extras");
+    return;
+  }
+  $("workspaceGrid").classList.remove("no-extras");
+  shelf.classList.remove("hidden");
+  shelf.innerHTML = "";
+
+  const addSection = (title, hint, groups, onClass) => {
+    if (!groups.size) return;
+    const row = document.createElement("div");
+    row.className = "shelf-row";
+    row.innerHTML = `<div class="shelf-title">${escapeHtml(title)} <span class="shelf-hint">${escapeHtml(hint)}</span></div>`;
+    const wrap = document.createElement("div");
+    wrap.className = "chip-wrap";
+    for (const [tag, info] of groups) {
+      const allOn = info.indices.every((i) => selected.has(i));
+      const btn = document.createElement("button");
+      btn.className = "chip" + (allOn ? " " + onClass : "");
+      btn.disabled = state.busy;
+      const suffix = info.indices.length > 1 ? ` (${info.indices.length})` : "";
+      btn.innerHTML = (allOn ? `<span class="chip-dot"></span>` : "") + escapeHtml(info.label + suffix);
+      btn.onclick = () => {
+        if (state.busy) return;
+        const turnOn = !info.indices.every((i) => selected.has(i));
+        for (const i of info.indices) turnOn ? selected.add(i) : selected.delete(i);
+        syncExtrasChipStates();
+        syncVisibleRowChecks(info.indices);
+        renderDock();
+      };
+      extrasGroupsCache.push({ tag, onClass, indices: info.indices, btn });
+      wrap.appendChild(btn);
+    }
+    row.appendChild(wrap);
+    shelf.appendChild(row);
+  };
+  addSection(tr("langPacksTitle"), tr("langPacksHint"), selGroups, "on-sel");
+  addSection(tr("optFilesTitle"), tr("optFilesHint"), optGroups, "on-opt");
+}
+
+function syncVisibleRowChecks(indices) {
+  const list = $("fileList");
+  for (const idx of indices) {
+    const row = list.querySelector(`.file-row[data-idx="${idx}"]`);
+    if (!row) continue;
+    const isOn = selected.has(idx);
+    row.classList.toggle("unchecked", !isOn);
+    const chk = row.querySelector(".chk");
+    chk.className = "chk" + (isOn ? " on pop" : "");
+    chk.innerHTML = isOn ? ICON_CHK : "";
+  }
+}
+
+function getVisibleItems() {
+  const q = searchQuery.trim().toLowerCase();
+  if (!q) return state.items;
+  return state.items.filter((it) => it.filename.toLowerCase().includes(q) || it.label.toLowerCase().includes(q));
+}
+
+function formatRowStatusLabel(status, percent, speedText) {
+  if (!status) return "";
+  if (status === "Downloading…" && (percent > 0 || speedText)) {
+    return speedText ? `${percent}% · ${speedText}` : `${percent}%`;
+  }
+  if (status === "Paused" && percent > 0 && percent < 100) {
+    return `${translateStatus(status)} · ${percent}%`;
+  }
+  return translateStatus(status);
+}
+
+function renderFileList() {
+  const list = $("fileList");
+  const visible = getVisibleItems();
+  const anyStatus = state.busy || state.items.some((it) => Boolean(it.status));
+  const padDigits = state.items.length >= 100 ? 3 : 2;
+  const frag = document.createDocumentFragment();
+
+  if (!visible.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-search";
+    empty.textContent = tr("noSearchMatch");
+    frag.appendChild(empty);
+  } else {
+    for (const item of visible) {
+      const isOn = selected.has(item.idx);
+      const row = document.createElement("div");
+      row.className = "file-row" + (isOn ? "" : " unchecked");
+      row.dataset.idx = item.idx;
+
+      const idxLabel = tabularPromptDigits(String(item.idx + 1).padStart(padDigits, "0"));
+      const { nameHtml, badgeHtml } = splitFilenameParts(item.filename);
+      const tagCls = item.category === "main" ? "tag-main" : (item.category === "selective" ? "tag-selective" : "tag-optional");
+      const tagText = item.category === "main" ? tr("tagGame") : (item.category === "selective" ? item.label : tr("tagOptional"));
+      const pct = item.percent || 0;
+      const fillPct = (item.status === "Downloading…" || item.status === "Paused") && pct > 0 && pct < 100 ? pct : 0;
+      const stLabel = formatRowStatusLabel(item.status, pct, item.speedText || "");
+      const stHtml = item.status
+        ? `<span class="st-badge st-${escapeHtml(item.statusKind || "exists")}">${escapeHtml(stLabel)}</span>`
+        : (anyStatus ? `<span class="st-badge empty">-</span>` : "");
+
+      row.innerHTML =
+        `<div class="file-row-fill" style="width:${fillPct}%"></div>` +
+        `<div class="chk ${isOn ? "on" : ""}">${isOn ? ICON_CHK : ""}</div>` +
+        `<span class="file-idx">${idxLabel}</span>` +
+        `<div class="file-name" title="${escapeHtml(item.filename)}">${nameHtml}</div>` +
+        badgeHtml +
+        `<span class="tag-badge ${tagCls}">${escapeHtml(tagText)}</span>` + stHtml;
+
+      row.onclick = (e) => {
+        if (state.busy) return;
+        const nowOn = !selected.has(item.idx);
+        const changed = [item.idx];
+
+        if (e.shiftKey && lastClickedIdx !== null && lastClickedIdx !== item.idx) {
+          const visIds = visible.map((v) => v.idx);
+          const a = visIds.indexOf(lastClickedIdx);
+          const b = visIds.indexOf(item.idx);
+          if (a !== -1 && b !== -1) {
+            const lo = Math.min(a, b), hi = Math.max(a, b);
+            for (let k = lo; k <= hi; k++) {
+              const id = visIds[k];
+              nowOn ? selected.add(id) : selected.delete(id);
+              changed.push(id);
+            }
+          }
+        } else {
+          nowOn ? selected.add(item.idx) : selected.delete(item.idx);
+        }
+        lastClickedIdx = item.idx;
+        syncVisibleRowChecks(changed);
+        syncExtrasChipStates();
+        renderDock();
+      };
+      frag.appendChild(row);
+    }
+  }
+  list.innerHTML = "";
+  list.appendChild(frag);
+}
+
+function updateRowStatusDom(idx, status, statusKind, percent = 0, speedText = "") {
+  const item = state.items[idx];
+  if (!item) return;
+  item.status = status; item.statusKind = statusKind; item.percent = percent; item.speedText = speedText;
+  const row = $("fileList").querySelector(`.file-row[data-idx="${idx}"]`);
+  if (!row) return;
+  const fill = row.querySelector(".file-row-fill");
+  if (fill) {
+    const showFill = (status === "Downloading…" || status === "Paused") && percent > 0 && percent < 100;
+    fill.style.width = showFill ? (percent + "%") : "0%";
+  }
+  let badge = row.querySelector(".st-badge");
+  if (!status) { if (badge) badge.remove(); return; }
+  if (!badge) { badge = document.createElement("span"); row.appendChild(badge); }
+  badge.className = "st-badge st-" + (statusKind || "exists");
+  badge.textContent = formatRowStatusLabel(status, percent, speedText);
+}
+
+function scheduleDockRender() {
+  if (dockRaf) return;
+  dockRaf = requestAnimationFrame(() => { dockRaf = null; renderDock(); });
+}
+
+function renderDock() {
+  const isIdm = state.engine === "idm";
+  const isMdm = state.engine === "mdm";
+  const isBuiltin = !isIdm && !isMdm;
+  const toDl = toQueueCount();
+  const existingSel = state.items.filter((it) => selected.has(it.idx) && it.exists).length;
+  const hasPausedSel = state.items.some((it) => selected.has(it.idx) && it.status === "Paused");
+  $("selectedBadge").textContent =
+    state.skipExisting && existingSel > 0
+      ? tr("selectedWithSkip")(toDl, existingSel)
+      : tr("selectedPlain")(selected.size, state.items.length);
+
+  // Engine toggle (Built-in | IDM | MDM)
+  $("engineBuiltin").classList.toggle("active", isBuiltin);
+  $("engineIdm").classList.toggle("active", isIdm);
+  $("engineMdm").classList.toggle("active", isMdm);
+  $("engineBuiltin").disabled = state.busy;
+  $("engineIdm").disabled = state.busy;
+  $("engineMdm").disabled = state.busy;
+  syncEngineThumb();
+  syncManagerChrome();
+
+  // External manager Fast / Fresh Links toggle
+  $("modeSeg").classList.toggle("hidden", isBuiltin);
+  $("modeBatch").classList.toggle("active", state.mode === "batch");
+  $("modeLive").classList.toggle("active", state.mode === "live");
+  $("modeBatch").disabled = state.busy;
+  $("modeLive").disabled = state.busy;
+  syncModeThumb();
+
+  // Concurrency controls (Auto + 1..5 in Built-in; 1..5 in MDM and IDM across all modes!)
+  const sim = state.simultaneous || 2;
+  const isAuto = isBuiltin && state.autoConcurrency;
+  $("parallelBox").classList.remove("hidden");
+  $("parallelAutoBtn").classList.toggle("hidden", !isBuiltin);
+  $("parallelAutoBtn").classList.toggle("active", isAuto);
+  $("parallelAutoBtn").disabled = state.busy;
+  $("parallelNums").classList.toggle("is-auto", isAuto);
+
+  for (const btn of $("parallelNums").querySelectorAll("button")) {
+    const n = Number(btn.dataset.n);
+    btn.classList.toggle("active-accent", !isAuto && n === sim);
+    btn.disabled = state.busy;
+  }
+  syncParallelThumb();
+
+  $("modeCaption").textContent = isBuiltin
+    ? (isAuto ? tr("builtinAutoDesc")(state.busy ? (state.activeParallel || 0) : 0) : tr("builtinManualDesc")(sim))
+    : isMdm
+      ? (state.mode === "batch" ? tr("mdmBatchDesc")(sim) : tr("mdmLiveDesc")(sim))
+      : (state.mode === "batch" ? tr("modeBatchDesc")(sim) : tr("modeLiveDesc")(sim));
+
+  updateSizeAndSpaceIndicators();
+
+  $("newLinkBtn").disabled = state.busy;
+  $("btnSelectMain").disabled = state.busy;
+  $("btnSelectUnfinished").disabled = state.busy;
+  $("btnSelectAll").disabled = state.busy;
+  $("btnRefresh").disabled = state.busy;
+  $("startBtn").classList.toggle("hidden", state.busy);
+  $("stopBtn").classList.toggle("hidden", !state.busy);
+  $("stopBtn").textContent = isBuiltin ? tr("pause") : tr("stop");
+  $("skipWaitBtn").classList.toggle("hidden", !(state.busy && state.canSkipWait));
+  $("retryBtn").classList.toggle("hidden", state.busy || !state.failedIndices.length);
+  $("retryBtn").textContent = tr("retryBtn")(state.failedIndices.length);
+
+  $("startBtn").disabled = toDl === 0;
+  $("startBtn").textContent = toDl > 0
+    ? (isBuiltin
+        ? (hasPausedSel ? tr("resumeBtnBuiltin")(toDl) : tr("downloadBtnBuiltin")(toDl))
+        : (isMdm ? tr("downloadBtnMdm")(toDl) : tr("downloadBtn")(toDl)))
+    : tr("selectFiles");
+
+  let pct = 0, isComplete = false;
+  const hasBatch = state.batchTotal > 0 && (state.monitoring || isBuiltin || state.mode === "live" || state.finishedOk);
+  if (hasBatch && (state.busy || state.monitoring || state.finishedOk || state.batchPercent > 0)) {
+    pct = Math.max(0, Math.min(100, state.batchPercent || 0));
+    isComplete = pct >= 100 && !state.busy;
+  } else if (state.progressTotal > 0 && state.busy) {
+    pct = Math.round(Math.min(100, (state.progressDone / state.progressTotal) * 100));
+  } else if (state.items.length > 0 && selected.size > 0) {
+    const selItems = state.items.filter((it) => selected.has(it.idx));
+    const already = selItems.filter((it) => it.exists).length;
+    pct = already > 0 ? Math.round((already / selItems.length) * 100) : 0;
+    isComplete = already === selItems.length && selItems.length > 0;
+  }
+
+  const fill = $("progressFill");
+  fill.style.width = pct + "%";
+  fill.classList.toggle("done", isComplete);
+
+  const isIdle = pct === 0 && !state.busy && !state.monitoring;
+  const pctEl = $("pctReadout");
+  pctEl.className = "pct-readout" + (isComplete ? " done" : (isIdle ? " idle" : ""));
+  pctEl.innerHTML = tabularPromptDigits(pct + "%");
+
+  const speedPill = $("speedPill");
+  const showSpeed = Boolean(state.speedText && state.busy);
+  if (showSpeed) {
+    speedPill.textContent = state.speedText;
+    speedPill.classList.remove("hidden");
+  } else {
+    speedPill.classList.add("hidden");
+  }
+
+  const sizePill = $("sizePill");
+  const showSize = Boolean(state.batchSizeText && (state.busy || state.monitoring || state.mode === "live" || state.finishedOk));
+  if (showSize) {
+    sizePill.textContent = state.batchSizeText;
+    sizePill.classList.remove("hidden");
+  } else {
+    sizePill.classList.add("hidden");
+  }
+
+  const etaTag = $("etaTag");
+  const etaStr = state.etaText ? translateEta(state.etaText) : "";
+  if (etaStr) {
+    etaTag.textContent = etaStr;
+    etaTag.classList.remove("hidden");
+  } else {
+    etaTag.classList.add("hidden");
+  }
+
+  $("telemetryRow").classList.toggle("hidden", !(showSpeed || showSize || etaStr));
+  $("statusLine").textContent = translateBackendStatusLine(state.statusText);
+}
+
+function setLanguage(lang) {
+  if (state.lang === lang) return;
+  state.lang = lang;
+  state.langPrompted = true;
+  applyLangStatic();
+  applyTheme(state.theme);
+  $("langWhisper").classList.add("hidden");
+  const freeText = state.freeSpaceText ? tr("freeSpace")(state.freeSpaceText) : "";
+  $("welcomeDiskTag").textContent = freeText;
+  $("loadedDiskTag").textContent = freeText;
+  renderHistory();
+
+  if (state.items.length > 0) {
+    if (state.finishedOk) $("doneBannerText").textContent = translateBackendStatusLine(state.statusText);
+    $("gameTitle").textContent = state.title || tr("queueFallbackTitle");
+    renderExtrasShelf();
+    const list = $("fileList");
+    for (const item of state.items) {
+      const row = list.querySelector(`.file-row[data-idx="${item.idx}"]`);
+      if (!row) continue;
+      const tb = row.querySelector(".tag-badge");
+      if (tb) tb.textContent = item.category === "main" ? tr("tagGame") : (item.category === "selective" ? item.label : tr("tagOptional"));
+      const sb = row.querySelector(".st-badge");
+      if (sb && item.status) sb.textContent = formatRowStatusLabel(item.status, item.percent || 0, item.speedText || "");
+    }
+    renderDock();
+  }
+  invoke("update_settings", { patch: { lang, langPrompted: true } }).catch(() => {});
+}
+
+function dismissLangWhisper() {
+  if (state.langPrompted) return;
+  state.langPrompted = true;
+  $("langWhisper").classList.add("hidden");
+  invoke("update_settings", { patch: { langPrompted: true } }).catch(() => {});
+}
+
+async function doLoadSource(source) {
+  const trimmed = (source || "").trim();
+  if (!trimmed) { showToast("ERR_EMPTY_INPUT", "error"); return; }
+  if (!state.langPrompted) dismissLangWhisper();
+  $("loadBtn").disabled = true; $("pasteBtn").disabled = true; $("pasteBtn").textContent = tr("loading");
+  try {
+    state = await invoke("load_source", { source: trimmed, currentSelected: Array.from(selected) });
+    initDefaultSelection(state.items);
+    searchQuery = ""; $("searchInput").value = "";
+    renderAll();
+    const optCount = state.items.filter((i) => i.category !== "main").length;
+    showToast(optCount > 0 ? tr("foundWithOpt")(state.items.length, optCount) : tr("foundPlain")(state.items.length), "success");
+  } catch (err) {
+    showToast(formatError(err), "error");
+  } finally {
+    $("loadBtn").disabled = false; $("pasteBtn").disabled = false; $("pasteBtn").textContent = tr("paste");
+  }
+}
+
+async function pasteAndLoad() {
+  try {
+    const clip = String(await invoke("read_clipboard") || "").trim();
+    if (!clip) { showToast(tr("clipboardEmpty"), "error"); return; }
+    $("linkInput").value = clip.includes("\n") ? clip.split(/\r?\n/)[0] + " …" : clip;
+    await doLoadSource(clip);
+  } catch (err) { showToast(formatError(err), "error"); }
+}
+
+async function refreshFiles(silent = false) {
+  if (state.busy || !state.items.length) return;
+  try {
+    state = await invoke("refresh_status");
+    renderAll();
+    if (!silent) showToast(tr("refreshedToast"), "info");
+  } catch (err) { showToast(formatError(err), "error"); }
+}
+
+function getSelectedUrls() {
+  return state.items
+    .filter((it) => selected.has(it.idx))
+    .map((it) => it.url ? `${it.url}#${it.filename}` : it.filename);
+}
+
+/* ==================== UI & WINDOW EVENTS ==================== */
+$("winMinBtn").onclick = () => invoke("win_minimize");
+$("winMaxBtn").onclick = () => invoke("win_toggle_maximize");
+$("winCloseBtn").onclick = () => invoke("win_close");
+$("topbar").addEventListener("dblclick", (e) => { if (!e.target.closest("button")) invoke("win_toggle_maximize"); });
+
+$("langEnBtn").onclick = () => setLanguage("en");
+$("langThBtn").onclick = () => setLanguage("th");
+$("whisperSwitchTh").onclick = () => setLanguage("th");
+$("whisperDismiss").onclick = () => dismissLangWhisper();
+
+$("themeBtn").onclick = () => {
+  const next = state.theme === "dark" ? "light" : "dark";
+  const ico = $("themeIcon");
+  ico.classList.remove("spin"); void ico.offsetWidth; ico.classList.add("spin");
+  state.theme = next; applyTheme(next);
+  invoke("update_settings", { patch: { theme: next } }).catch(() => {});
+};
+
+$("locateIdmBtn").onclick = async () => {
+  try {
+    const isMdm = state.engine === "mdm";
+    const res = await invoke(isMdm ? "browse_mdm" : "browse_idm");
+    if (res.state) {
+      state = res.state;
+      renderAll();
+      if (isMdm && state.mdmFound) showToast(tr("mdmConnected"), "success");
+      else if (!isMdm && state.idmFound) showToast(tr("idmConnected"), "success");
+    }
+  } catch (err) { showToast(formatError(err), "error"); }
+};
+
+$("pasteBtn").onclick = pasteAndLoad;
+$("loadBtn").onclick = () => doLoadSource($("linkInput").value);
+$("linkInput").addEventListener("keydown", (e) => { if (e.key === "Enter") doLoadSource($("linkInput").value); });
+$("linkInput").addEventListener("paste", () => {
+  setTimeout(() => {
+    const val = $("linkInput").value.trim();
+    if (val.startsWith("http://") || val.startsWith("https://")) doLoadSource(val);
+  }, 30);
+});
+
+window.addEventListener("keydown", (e) => {
+  const inInput = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
+  if (e.key === "Escape") {
+    if (state.verificationPrompt) $("verifyCancelBtn").click();
+    else if (searchQuery) { searchQuery = ""; $("searchInput").value = ""; renderFileList(); }
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") {
+    if (state.items.length === 0 && !inInput) { e.preventDefault(); pasteAndLoad(); }
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+    if (state.items.length > 0 && !$("searchWrap").classList.contains("hidden")) {
+      e.preventDefault(); $("searchInput").focus(); $("searchInput").select();
+    }
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+    if (state.items.length > 0 && !inInput && !state.busy) {
+      e.preventDefault();
+      for (const it of getVisibleItems()) selected.add(it.idx);
+      syncExtrasChipStates(); syncVisibleRowChecks(state.items.map((i) => i.idx)); renderDock();
+    }
+  } else if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "r")) {
+    if (state.items.length > 0) { e.preventDefault(); refreshFiles(); }
+  } else if (e.altKey && e.key === "ArrowLeft") {
+    e.preventDefault(); handleNav("back");
+  } else if (e.altKey && e.key === "ArrowRight") {
+    e.preventDefault(); handleNav("forward");
+  }
+});
+
+$("fileInput").onchange = async (e) => {
+  const file = e.target.files[0]; e.target.value = "";
+  if (file) await doLoadSource(await file.text());
+};
+
+$("clearHistoryBtn").onclick = async () => {
+  try { state = await invoke("clear_history"); renderHistory(); } catch {}
+};
+
+async function browseFolder() {
+  try {
+    const res = await invoke("browse_folder");
+    if (res.saveDir) { spaceDismissedKey = ""; state = res.state; renderAll(); showToast(tr("folderUpdated"), "success"); }
+  } catch (err) { showToast(formatError(err), "error"); }
+}
+$("welcomeFolderBtn").onclick = browseFolder;
+$("loadedFolderBtn").onclick = browseFolder;
+$("spaceChangeFolderBtn").onclick = browseFolder;
+$("spaceDismissBtn").onclick = () => {
+  const needBytes = computeSelectedDownloadBytes();
+  spaceDismissedKey = `${state.effectiveSaveDir || state.saveDir}|${Math.round(needBytes / (1024 * 1024 * 100))}`;
+  $("spaceBanner").classList.add("hidden");
+};
+
+async function openFolder() { try { await invoke("open_folder"); } catch (err) { showToast(formatError(err), "error"); } }
+$("openFolderBtn").onclick = openFolder;
+$("doneOpenFolderBtn").onclick = openFolder;
+
+$("openIdmBtn").onclick = async () => {
+  try { await invoke(state.engine === "mdm" ? "launch_mdm" : "launch_idm"); } catch (err) { showToast(formatError(err), "error"); }
+};
+
+async function resetToNewLink() {
+  if (state.busy) return;
+  try {
+    state = await invoke("clear_source", { currentSelected: Array.from(selected) });
+    selected.clear(); lastClickedIdx = null; $("linkInput").value = "";
+    renderAll(); $("linkInput").focus();
+  } catch (err) { showToast(formatError(err), "error"); }
+}
+
+/* ==================== MOUSE M4 (BACK) & M5 (FORWARD) + ALT+LEFT/RIGHT NAVIGATION ==================== */
+let lastNavTs = 0;
+let navInFlight = false;
+
+async function handleNav(dir) {
+  const now = performance.now();
+  if (navInFlight || now - lastNavTs < 140) return;
+  lastNavTs = now;
+
+  if (dir === "back" && state.verificationPrompt) {
+    $("verifyCancelBtn").click();
+    return;
+  }
+  if (state.busy) return;
+
+  navInFlight = true;
+  try {
+    const res = await invoke(dir === "back" ? "nav_back" : "nav_forward", {
+      currentSelected: Array.from(selected),
+    });
+    if (res && res.moved && res.state) {
+      state = res.state;
+      searchQuery = ""; $("searchInput").value = "";
+      lastClickedIdx = null;
+      if (Array.isArray(res.selectedIndices)) {
+        selected = new Set(res.selectedIndices);
+      } else if (state.items.length > 0) {
+        initDefaultSelection(state.items);
+      } else {
+        selected.clear();
+      }
+      renderAll();
+      if (state.items.length === 0) $("linkInput").focus();
+    }
+  } catch {} finally {
+    navInFlight = false;
+  }
+}
+
+window.addEventListener("mousedown", (e) => {
+  if (e.button === 3 || e.button === 4) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+window.addEventListener("mouseup", (e) => {
+  if (e.button === 3) { e.preventDefault(); e.stopPropagation(); handleNav("back"); }
+  else if (e.button === 4) { e.preventDefault(); e.stopPropagation(); handleNav("forward"); }
+}, true);
+window.addEventListener("auxclick", (e) => {
+  if (e.button === 3 || e.button === 4) { e.preventDefault(); e.stopPropagation(); }
+}, true);
+
+// Guard WebView2 native WM_APPCOMMAND browser back/forward using a 3-slot sentinel history
+function setupHistorySentinel() {
+  try {
+    history.replaceState({ slot: -1 }, "");
+    history.pushState({ slot: 0 }, "");
+    history.pushState({ slot: 1 }, "");
+    history.back(); // park at slot 0 so both Back (-1) and Forward (+1) are valid
+  } catch {}
+}
+window.addEventListener("popstate", (e) => {
+  const slot = e.state && typeof e.state.slot === "number" ? e.state.slot : 0;
+  if (slot === -1) {
+    history.forward();
+    handleNav("back");
+  } else if (slot === 1) {
+    history.back();
+    handleNav("forward");
+  }
+});
+$("newLinkBtn").onclick = resetToNewLink;
+$("doneNewLinkBtn").onclick = resetToNewLink;
+
+$("skipExistingToggle").onclick = () => {
+  if (state.busy) return;
+  state.skipExisting = !state.skipExisting;
+  $("skipSwitch").classList.toggle("on", state.skipExisting);
+  renderDock();
+  invoke("update_settings", { patch: { skipExisting: state.skipExisting } }).catch(() => {});
+};
+
+$("gameFolderToggle").onclick = async () => {
+  if (state.busy) return;
+  state.gameSubfolder = !state.gameSubfolder;
+  $("gameFolderSwitch").classList.toggle("on", state.gameSubfolder);
+  try { state = await invoke("update_settings", { patch: { gameSubfolder: state.gameSubfolder } }); renderAll(); } catch {}
+};
+
+$("engineBuiltin").onclick = () => {
+  if (state.busy || state.engine === "builtin") return;
+  state.engine = "builtin"; renderDock();
+  invoke("update_settings", { patch: { engine: "builtin" } }).catch(() => {});
+};
+$("engineIdm").onclick = () => {
+  if (state.busy || state.engine === "idm") return;
+  state.engine = "idm"; renderDock();
+  invoke("update_settings", { patch: { engine: "idm" } }).catch(() => {});
+};
+$("engineMdm").onclick = () => {
+  if (state.busy || state.engine === "mdm") return;
+  state.engine = "mdm"; renderDock();
+  invoke("update_settings", { patch: { engine: "mdm" } }).catch(() => {});
+};
+$("parallelAutoBtn").onclick = () => {
+  if (state.busy || state.autoConcurrency) return;
+  state.autoConcurrency = true; renderDock();
+  invoke("update_settings", { patch: { autoConcurrency: true } }).catch(() => {});
+};
+
+for (const btn of $("parallelNums").querySelectorAll("button")) {
+  btn.onclick = () => {
+    if (state.busy) return;
+    const n = Number(btn.dataset.n);
+    if (n !== state.simultaneous || state.autoConcurrency) {
+      state.simultaneous = n;
+      state.autoConcurrency = false;
+      renderDock();
+      invoke("update_settings", { patch: { simultaneous: n, autoConcurrency: false } }).catch(() => {});
+    }
+  };
+}
+
+$("searchInput").oninput = (e) => { searchQuery = e.target.value; renderFileList(); };
+$("btnSelectMain").onclick = () => {
+  if (state.busy) return;
+  initDefaultSelection(state.items);
+  syncExtrasChipStates();
+  syncVisibleRowChecks(state.items.map((i) => i.idx));
+  renderDock();
+};
+$("btnSelectUnfinished").onclick = () => {
+  if (state.busy) return;
+  selected = new Set(state.items.filter((i) => i.category === "main" && !i.exists).map((i) => i.idx));
+  syncExtrasChipStates();
+  syncVisibleRowChecks(state.items.map((i) => i.idx));
+  renderDock();
+};
+$("btnSelectAll").onclick = () => {
+  if (state.busy) return;
+  selected = new Set(state.items.map((i) => i.idx));
+  syncExtrasChipStates();
+  syncVisibleRowChecks(state.items.map((i) => i.idx));
+  renderDock();
+};
+$("btnRefresh").onclick = () => refreshFiles(false);
+
+$("btnCopyLinks").onclick = async () => {
+  const urls = getSelectedUrls();
+  if (!urls.length) { showToast("ERR_NO_SELECTION", "error"); return; }
+  try {
+    await invoke("copy_text", { text: urls.join("\n") });
+    showToast(tr("copiedToast")(urls.length), "success");
+  } catch (err) { showToast(formatError(err), "error"); }
+};
+
+$("btnExportLinks").onclick = async () => {
+  const urls = getSelectedUrls();
+  if (!urls.length) { showToast("ERR_NO_SELECTION", "error"); return; }
+  try {
+    const saved = await invoke("export_links", { urls, defaultName: state.title || "download-links" });
+    if (saved) showToast(tr("exportedToast")(urls.length), "success");
+  } catch (err) { showToast(formatError(err), "error"); }
+};
+
+$("modeBatch").onclick = () => {
+  if (state.busy || state.mode === "batch") return;
+  state.mode = "batch"; renderDock();
+  invoke("update_settings", { patch: { mode: "batch" } }).catch(() => {});
+};
+$("modeLive").onclick = () => {
+  if (state.busy || state.mode === "live") return;
+  state.mode = "live"; renderDock();
+  invoke("update_settings", { patch: { mode: "live" } }).catch(() => {});
+};
+
+$("startBtn").onclick = async () => { try { state = await invoke("start_download", { indices: Array.from(selected) }); renderAll(); } catch (err) { showToast(formatError(err), "error"); } };
+$("retryBtn").onclick = async () => { try { state = await invoke("start_download", { indices: state.failedIndices }); renderAll(); } catch (err) { showToast(formatError(err), "error"); } };
+$("stopBtn").onclick = () => invoke("cancel_download").catch(() => {});
+$("skipWaitBtn").onclick = () => invoke("skip_wait").catch(() => {});
+$("verifyProceedBtn").onclick = async () => { try { state = await invoke("confirm_verify"); renderAll(); } catch (err) { showToast(formatError(err), "error"); } };
+$("verifyCancelBtn").onclick = async () => { try { state = await invoke("dismiss_verify"); renderAll(); } catch {} };
+
+let dragDepth = 0;
+window.addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; $("dropOverlay").classList.add("show"); });
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("dragleave", () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $("dropOverlay").classList.remove("show"); });
+window.addEventListener("drop", async (e) => {
+  e.preventDefault(); dragDepth = 0; $("dropOverlay").classList.remove("show");
+  const file = e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) { await doLoadSource(await file.text()); return; }
+  const txt = e.dataTransfer.getData("text/plain");
+  if (txt) await doLoadSource(txt);
+});
+
+async function init() {
+  await listen("state", (e) => {
+    const snap = e.payload;
+    const prevCount = state.items.length;
+    state = snap;
+    if (prevCount === 0 && state.items.length > 0 && selected.size === 0) initDefaultSelection(state.items);
+    renderAll();
+  });
+  await listen("row", (e) => updateRowStatusDom(e.payload.idx, e.payload.status, e.payload.statusKind, e.payload.percent || 0, e.payload.speedText || ""));
+  await listen("sizes", (e) => {
+    const { sizes, estimated } = e.payload || {};
+    if (Array.isArray(sizes)) {
+      for (const [idx, bytes] of sizes) {
+        if (state.items[idx]) state.items[idx].sizeBytes = bytes;
+      }
+      if (typeof estimated === "boolean") state.sizeEstimated = estimated;
+      updateSizeAndSpaceIndicators();
+    }
+  });
+  await listen("progress", (e) => { Object.assign(state, e.payload); scheduleDockRender(); });
+  await listen("verify_needed", (e) => { Object.assign(state, e.payload); $("verifyModal").classList.toggle("hidden", !state.verificationPrompt); renderDock(); });
+  await listen("done", (e) => {
+    const d = e.payload;
+    Object.assign(state, d);
+    renderAll();
+    const isIdm = state.engine === "idm";
+    const isMdm = state.engine === "mdm";
+    const isBuiltin = !isIdm && !isMdm;
+    if (d.error) showToast(formatError(d.error), "error");
+    else if (d.cancelled) showToast(isBuiltin ? tr("pausedToast") : tr("stopped"), "info");
+    else if (d.failedCount > 0) {
+      const fn = isBuiltin ? tr("doneFailToastBuiltin") : (isMdm ? tr("doneFailToastMdm") : tr("doneFailToast"));
+      showToast(fn(d.queuedCount, d.failedCount), "error");
+    } else {
+      const fn = isBuiltin ? tr("doneToastBuiltin") : (isMdm ? tr("doneToastMdm") : tr("doneToast"));
+      showToast(fn(d.queuedCount), "success");
+    }
+  });
+
+  if (tauriApi) {
+    state = await invoke("get_state");
+  }
+  renderAll();
+  setupHistorySentinel();
+  $("linkInput").focus();
+  // Reveal native window only after first complete themed paint -> zero startup white flash/flicker
+  if (tauriApi) {
+    requestAnimationFrame(() => requestAnimationFrame(() => invoke("win_ready").catch(() => {})));
+  }
+}
+
+init().catch((err) => showToast(formatError(err), "error"));
+</script>
+</body>
+</html>

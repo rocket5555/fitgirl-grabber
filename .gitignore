@@ -1,0 +1,22 @@
+# Rust & Tauri build artifacts
+/target/
+/gen/schemas/
+**/*.rs.bk
+*.pdb
+
+# Compiled binaries & installers (distributed via GitHub Releases)
+*.exe
+*.msi
+*.nsis
+
+# Local partial download files
+*.flgpart
+*.flgmeta
+*.flgmeta.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
