@@ -58,12 +58,8 @@ Click [**Download Fitgirl Grabber (.exe)**](https://github.com/rocket5555/fitgir
 Move `Fitgirl.Grabber.exe` anywhere you like (Desktop, Downloads, etc.) and double-click it. No installation required.
 
 > [!NOTE]
-> **If Windows shows a blue "Windows protected your PC" popup:**
-> This is normal for free indie apps that don't pay for a Microsoft publisher certificate.
-> 1. Click **More info**
-> 2. Click **Run anyway**
->
-> Every release is automatically built by GitHub straight from the public code here so anyone can verify it is safe ([view build history](https://github.com/rocket5555/fitgirl-grabber/actions)).
+> **If Windows shows "Windows protected your PC":**
+> Windows shows this for most new apps downloaded from GitHub. Click **More info** → **Run anyway** to open it. *(All source code is public here and every release is built automatically by [GitHub Actions](https://github.com/rocket5555/fitgirl-grabber/actions).)*
 
 ### 3. Paste a link and download
 1. Right-click **Filehoster: FuckingFast** on the FitGirl page and choose **Copy link** *(or just copy the full FitGirl game page URL; the app finds the links automatically)*.
